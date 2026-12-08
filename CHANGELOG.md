@@ -2,6 +2,8 @@
 
 ## [2.2.0]
 
+> **First DVX release.** DVX is C-Tunnel 2.2.0 renamed and rebranded by DigitalVortex: commands, services and setup links now use `dvx`, installs come from [DIGITALVORTEX-TEAM/DVX-TUNNEL](https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL), and the sponsor slot shows NetGuard DNS. Based on C-Tunnel by CIAUB — https://github.com/CIAUB/C-Tunnel
+
 ### Added
 
 - **Stream encryption.** Pinned TLS 1.3 protects TCP and its mux variants. Protected WS and WSS exchange ephemeral X25519 shares after the standard HTTP Upgrade, verify the pinned listener identity, and use ChaCha20-Poly1305 for authentication and data. WSS keeps its outer TLS layer. Direct and reverse L4 tunnels and supported TCP/WS TUN carriers can use this protection.
