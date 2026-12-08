@@ -13,7 +13,7 @@ import (
 
 const (
 	versionCacheTTL = 30 * time.Minute
-	releaseAPIURL   = "https://api.github.com/repos/DigitalVortex/DVX/releases/latest"
+	releaseAPIURL   = "https://api.github.com/repos/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/latest"
 )
 
 type versionStatus struct {

@@ -364,7 +364,7 @@ func TestVersionEndpoint(t *testing.T) {
 	}
 	latest := fmt.Sprintf("v%d.%d.%d", current[0], current[1], current[2]+1)
 	fetchLatestRelease = func() (releaseResponse, error) {
-		return releaseResponse{TagName: latest, HTMLURL: "https://github.com/DigitalVortex/DVX/releases/tag/" + latest}, nil
+		return releaseResponse{TagName: latest, HTMLURL: "https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/tag/" + latest}, nil
 	}
 	res, out := c.do("GET", "/api/version", nil)
 	if res.StatusCode != http.StatusOK || out["current"] != version.Version || out["update_available"] != true || out["latest"] != latest {

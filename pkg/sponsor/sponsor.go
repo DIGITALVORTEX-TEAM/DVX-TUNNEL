@@ -72,12 +72,12 @@ const (
 
 // ManifestURL points to the published JSON manifest {"image","media","link","title"}.
 // Empty disables remote network refreshes while keeping any local fallback/cache.
-var ManifestURL = "https://raw.githubusercontent.com/DigitalVortex/DVX/main/assets/sponsor.json"
+var ManifestURL = "https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/assets/sponsor.json"
 
 // AssetsAPIURL points to the GitHub Contents API directory listing for assets/
 // so any sponsor* or sponser* media file uploaded to assets/ is discovered
 // automatically without editing sponsor.json. Empty disables API discovery.
-var AssetsAPIURL = "https://api.github.com/repos/DigitalVortex/DVX/contents/assets"
+var AssetsAPIURL = "https://api.github.com/repos/DIGITALVORTEX-TEAM/DVX-TUNNEL/contents/assets"
 
 // LocalAssetsDir is an optional local assets directory scanned for sponsor*/sponser*
 // media files when non-empty (primarily for local deployments and tests).

@@ -556,7 +556,7 @@ func DecodeSetupLink(link string) (TunnelConfig, error) {
 	return tc, nil
 }
 
-const DefaultInstallScriptURL = "https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh"
+const DefaultInstallScriptURL = "https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/install.sh"
 
 // ValidSetupLink reports whether link has the strict dvx://<base64url>
 // shape safe to embed inside single quotes in a shell one-liner.
@@ -654,7 +654,7 @@ type Store struct {
 }
 
 const (
-	DefaultGitHubRepo = "https://github.com/DigitalVortex/DVX"
+	DefaultGitHubRepo = "https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL"
 	DefaultPanelPort  = 6969
 )
 

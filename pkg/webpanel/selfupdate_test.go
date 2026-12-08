@@ -41,7 +41,7 @@ func TestSelfUpdateStartsOnceAndReportsTheResult(t *testing.T) {
 	c.login(st.PanelCode)
 
 	res, body := c.do("POST", "/api/self-update", nil)
-	if res.StatusCode != http.StatusAccepted || *started != "DigitalVortex/DVX" || body["started"] != true {
+	if res.StatusCode != http.StatusAccepted || *started != "DIGITALVORTEX-TEAM/DVX-TUNNEL" || body["started"] != true {
 		t.Fatalf("start: %d %v, slug %q", res.StatusCode, body, *started)
 	}
 	if res, _ := c.do("POST", "/api/self-update", nil); res.StatusCode != http.StatusConflict {
@@ -79,8 +79,8 @@ func TestSelfUpdateRefusesAStrangeRepository(t *testing.T) {
 }
 
 func TestUpdateScriptEndsWithAResultLine(t *testing.T) {
-	s := updateScript("DigitalVortex/DVX")
-	for _, want := range []string{"https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh", "DVX_NO_MENU=1", updateOK, updateFailed, "exec >" + updateLog} {
+	s := updateScript("DIGITALVORTEX-TEAM/DVX-TUNNEL")
+	for _, want := range []string{"https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/install.sh", "DVX_NO_MENU=1", updateOK, updateFailed, "exec >" + updateLog} {
 		if !strings.Contains(s, want) {
 			t.Fatalf("script lacks %q:\n%s", want, s)
 		}
@@ -106,7 +106,7 @@ func TestPartialUpgradeReturnsActualDiskVersionAndService(t *testing.T) {
 func TestUpdateReportsTempFileFailure(t *testing.T) {
 	stubUpdate(t)
 	t.Setenv("TMPDIR", filepath.Join(t.TempDir(), "missing"))
-	if err := exec.Command("bash", "-c", updateScript("DigitalVortex/DVX")).Run(); err == nil {
+	if err := exec.Command("bash", "-c", updateScript("DIGITALVORTEX-TEAM/DVX-TUNNEL")).Run(); err == nil {
 		t.Fatal("update unexpectedly succeeded")
 	}
 	st := readUpdateStatus()

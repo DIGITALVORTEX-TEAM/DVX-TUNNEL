@@ -32,7 +32,7 @@ func TestMethodMenuListsEveryActiveMethodOnceAndHidesLegacy(t *testing.T) {
 
 // The update runs the repository in a shell command: only owner/name passes.
 func TestRepoSlugRefusesShell(t *testing.T) {
-	for _, ok := range []string{"DigitalVortex/DVX", "a_b/c.d-e"} {
+	for _, ok := range []string{"DIGITALVORTEX-TEAM/DVX-TUNNEL", "a_b/c.d-e"} {
 		if !repoSlugRe.MatchString(ok) {
 			t.Errorf("refused %q", ok)
 		}

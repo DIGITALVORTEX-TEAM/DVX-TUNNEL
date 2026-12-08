@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/DigitalVortex/DVX"><img src="assets/dvx-hero.svg" alt="DVX — DigitalVortex Tunnel" width="960"></a>
+  <a href="https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL"><img src="assets/dvx-hero.svg" alt="DVX — DigitalVortex Tunnel" width="960"></a>
 </p>
 
 <h3 align="center">Быстрые зашифрованные туннели Иран ⇄ Kharej с живой веб-панелью</h3>
@@ -7,15 +7,15 @@
 <p align="center"><a href="README.md">English</a> · <a href="README_FA.md">فارسی</a> · <b>Русский</b></p>
 
 <p align="center">
-  <a href="https://github.com/DigitalVortex/DVX/releases/latest"><img src="https://img.shields.io/github/v/release/DigitalVortex/DVX?style=for-the-badge&color=22d3ee&labelColor=0d1028&label=release" alt="Release"></a>
-  <a href="https://github.com/DigitalVortex/DVX/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DigitalVortex/DVX/ci.yml?style=for-the-badge&labelColor=0d1028&label=CI" alt="CI"></a>
+  <a href="https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/latest"><img src="https://img.shields.io/github/v/release/DIGITALVORTEX-TEAM/DVX-TUNNEL?style=for-the-badge&color=22d3ee&labelColor=0d1028&label=release" alt="Release"></a>
+  <a href="https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DIGITALVORTEX-TEAM/DVX-TUNNEL/ci.yml?style=for-the-badge&labelColor=0d1028&label=CI" alt="CI"></a>
   <img src="https://img.shields.io/badge/Go-1.26-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=0d1028" alt="Go 1.26">
   <img src="https://img.shields.io/badge/Linux-amd64%20%7C%20arm64%20%7C%20armv7-a78bfa?style=for-the-badge&logo=linux&logoColor=white&labelColor=0d1028" alt="Linux amd64 | arm64 | armv7">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-ec4899?style=for-the-badge&labelColor=0d1028" alt="AGPL-3.0"></a>
   <a href="https://t.me/DIGITALVORTEX_team"><img src="https://img.shields.io/badge/Telegram-DIGITALVORTEX__team-26A5E4?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0d1028" alt="Telegram"></a>
 </p>
 
-<p align="center"><sub>Forked from <a href="https://github.com/CIAUB/C-Tunnel">CIAUB/C-Tunnel</a> · rebuilt and maintained by <a href="https://github.com/DigitalVortex">DigitalVortex</a></sub></p>
+<p align="center"><sub>Forked from <a href="https://github.com/CIAUB/C-Tunnel">CIAUB/C-Tunnel</a> · rebuilt and maintained by <a href="https://github.com/DIGITALVORTEX-TEAM">DigitalVortex</a></sub></p>
 
 # DVX
 
@@ -26,7 +26,7 @@
 Выполните команды **на обоих серверах**. Нужны Linux с systemd и права root. На обоих концах разрешите порт или IP-протокол выбранного транспорта.
 
 ```bash
-curl -fsSLo install.sh https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh &&
+curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/install.sh &&
   sudo bash install.sh &&
   sudo dvx
 ```
@@ -79,7 +79,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DigitalVortex/DVX/main/
 
 На устройстве с интернетом скачайте архив для архитектуры целевого сервера и перенесите его на сервер. Выполните команды в новом каталоге с архивом. В примере используется amd64. Для ARM замените имя файла.
 
-[amd64](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-amd64.zip) · [arm64](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-arm64.zip) · [armv7](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-armv7.zip)
+[amd64](https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/latest/download/dvx-offline-amd64.zip) · [arm64](https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/latest/download/dvx-offline-arm64.zip) · [armv7](https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/latest/download/dvx-offline-armv7.zip)
 
 ```bash
 unzip -q dvx-offline-amd64.zip &&
@@ -395,7 +395,7 @@ journalctl -u dvx@t1 -u dvx-engine@t1 -n 50
 <summary>Сборка из исходников</summary>
 
 ```bash
-git clone https://github.com/DigitalVortex/DVX.git
+git clone https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL.git
 cd DVX
 go test ./...
 sudo bash install.sh                  # build and install from this checkout
@@ -432,4 +432,4 @@ https://github.com/CIAUB/C-Tunnel
 
 ## Сообщество
 
-[Telegram](https://t.me/DIGITALVORTEX_team) · [GitHub Issues](https://github.com/DigitalVortex/DVX/issues) · [Спонсор: NetGuard DNS](https://netguard.ir/new-site/)
+[Telegram](https://t.me/DIGITALVORTEX_team) · [GitHub Issues](https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/issues) · [Спонсор: NetGuard DNS](https://netguard.ir/new-site/)

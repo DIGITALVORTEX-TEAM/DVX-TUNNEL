@@ -175,7 +175,7 @@ const server = createServer(async (req, res) => {
   }
   if (route === '/api/version' && req.method === 'GET') {
    if (preview) { send(200, { current: displayVersion, update_available: false }); return; }
-   send(200, { current: displayVersion, latest: fixtureNextVersion, update_available: true, url: 'https://github.com/DigitalVortex/DVX/releases/tag/' + fixtureNextVersion, checked_at: new Date().toISOString() }); return;
+   send(200, { current: displayVersion, latest: fixtureNextVersion, update_available: true, url: 'https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/tag/' + fixtureNextVersion, checked_at: new Date().toISOString() }); return;
   }
   if (route === '/api/tunnels') {
    state.createCalls++; state.lastCreate = body;

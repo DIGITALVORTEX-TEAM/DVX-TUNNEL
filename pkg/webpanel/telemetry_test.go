@@ -71,7 +71,7 @@ func TestVersionComparisonAndCache(t *testing.T) {
 	calls := 0
 	fetchLatestRelease = func() (releaseResponse, error) {
 		calls++
-		return releaseResponse{TagName: "v9.9.9", HTMLURL: "https://github.com/DigitalVortex/DVX/releases/tag/v9.9.9"}, nil
+		return releaseResponse{TagName: "v9.9.9", HTMLURL: "https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/tag/v9.9.9"}, nil
 	}
 	s := &Server{}
 	first := s.versionStatus()

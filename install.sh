@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # DVX installer.
 #
-#   sudo bash -c "$(curl -sL https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh)"
+#   sudo bash -c "$(curl -sL https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/install.sh)"
 #
 # A trailing version also works with bash -c (where it becomes $0):
-#   sudo bash -c "$(curl -sL https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh)" v2.2.0
+#   sudo bash -c "$(curl -sL https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/install.sh)" v2.2.0
 # To install and immediately apply a setup link on a peer server:
-#   sudo bash -c "$(curl -sL https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh)" -- --apply-link 'dvx://...'
+#   sudo bash -c "$(curl -sL https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/install.sh)" -- --apply-link 'dvx://...'
 # Offline installation (no GitHub / internet access required):
 #   sudo bash dvx-offline/install.sh
 #   sudo bash install.sh --offline dvx-offline.zip
@@ -15,7 +15,7 @@
 # When run from an extracted offline bundle, offline mode is enabled automatically.
 set -euo pipefail
 
-REPO="${DVX_REPO:-DigitalVortex/DVX}"
+REPO="${DVX_REPO:-DIGITALVORTEX-TEAM/DVX-TUNNEL}"
 GO_VERSION="${DVX_GO_VERSION:-}"
 [[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "invalid repository" >&2; exit 1; }
 

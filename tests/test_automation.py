@@ -275,7 +275,7 @@ else exit '''+ ('1' if fail else '0') + '\nfi')
         self.tool('curl', '''url=''; for arg; do [[ "$arg" == https://* ]] && url="$arg"; done
 printf '%s\\n' "$url" >> "$FIXTURE/urls"
 if [[ "$url" == */releases/latest ]]; then
-    printf '%s' 'https://github.com/DigitalVortex/DVX/releases/tag/v0.2.2'
+    printf '%s' 'https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/tag/v0.2.2'
 else
     [[ "$url" == */releases/download/v0.2.2/* ]] || exit 1
     while [[ "$1" != -o ]]; do shift; done
@@ -285,13 +285,13 @@ fi''')
         helper=script[script.index('fetch_release() {'):script.index('\n# Go publishes')]
         code='set -euo pipefail\ndie() { echo "$*" >&2; exit 1; }\nASSETS=(binary)\n'+helper+'\nfetch_release\n'
         result=subprocess.run(['bash','-c',code], env=dict(self.env, WORK=str(work),
-                              FIXTURE=str(fixture), VERSION='latest', REPO='DigitalVortex/DVX'),
+                              FIXTURE=str(fixture), VERSION='latest', REPO='DIGITALVORTEX-TEAM/DVX-TUNNEL'),
                               capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual((fixture/'urls').read_text().splitlines(), [
-            'https://github.com/DigitalVortex/DVX/releases/latest',
-            'https://github.com/DigitalVortex/DVX/releases/download/v0.2.2/SHA256SUMS',
-            'https://github.com/DigitalVortex/DVX/releases/download/v0.2.2/binary'])
+            'https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/latest',
+            'https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/download/v0.2.2/SHA256SUMS',
+            'https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/releases/download/v0.2.2/binary'])
     def test_release_checksums_reject_duplicates_and_corruption(self):
         import hashlib
         fixture=self.d/'fixture'; fixture.mkdir()
@@ -302,7 +302,7 @@ fi''')
         script=(ROOT/'install.sh').read_text()
         fn=script[script.index('fetch_release() {'):script.index('\n# use_checkout')]
         self.tool('curl', 'while [[ "$1" != -o ]]; do shift; done; cp "$FIXTURE/${2##*/}" "$2"')
-        env=dict(self.env, WORK=str(work),FIXTURE=str(fixture),VERSION='v1.0',REPO='DigitalVortex/DVX')
+        env=dict(self.env, WORK=str(work),FIXTURE=str(fixture),VERSION='v1.0',REPO='DIGITALVORTEX-TEAM/DVX-TUNNEL')
         code='set -euo pipefail\ndie() { echo "$*" >&2; exit 1; }\nASSETS=(binary)\n'+fn+'\nfetch_release\n'
         for content,expected in [(checksum,0),(checksum*2,1),('0'*64+'  binary\n',1),('',1)]:
             (fixture/'SHA256SUMS').write_text(content)

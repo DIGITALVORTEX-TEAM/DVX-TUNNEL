@@ -1385,7 +1385,7 @@ button.ov-message:hover{text-decoration:underline;text-underline-offset:3px}
   </main>
   </div>
   <footer class="foot-links">
-    <a href="https://github.com/DigitalVortex/DVX" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+    <a href="https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
     <a href="https://t.me/DIGITALVORTEX_team" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
   </footer>
 </div>
@@ -1761,7 +1761,7 @@ button.ov-message:hover{text-decoration:underline;text-underline-offset:3px}
   <div class="dbody">
     <div class="dhead"><div><h3 id="u-title">Update available</h3><p>This panel runs <code id="u-current">—</code>. The latest stable release is <code id="u-latest">—</code>.</p></div><button class="btn icon sm" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div><label for="u-command">Run on the server</label>
-      <div class="copy-row"><input id="u-command" class="mono" readonly value="sudo bash -c &quot;$(curl -sL https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh)&quot;"><button id="u-copy" class="btn" type="button">Copy</button></div></div>
+      <div class="copy-row"><input id="u-command" class="mono" readonly value="sudo bash -c &quot;$(curl -sL https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/install.sh)&quot;"><button id="u-copy" class="btn" type="button">Copy</button></div></div>
     <p class="hint">The installer verifies the release checksum and restarts the panel. Update the Iran server before the Kharej servers.</p>
     <pre id="u-log" class="out" hidden></pre>
     <p id="u-state" class="hint" role="status"></p>
@@ -4023,7 +4023,7 @@ $("peer-form").addEventListener("submit", async e => {
 function buildInstallCmd(link, setupCmd) {
   if (setupCmd) return setupCmd;
   if (typeof link === "string" && /^dvx:\/\/[A-Za-z0-9_-]{1,8192}$/.test(link)) {
-    return 'sudo bash -c "$(curl -sL https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh)" -- --apply-link \'' + link + "'";
+    return 'sudo bash -c "$(curl -sL https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-TUNNEL/main/install.sh)" -- --apply-link \'' + link + "'";
   }
   return "";
 }

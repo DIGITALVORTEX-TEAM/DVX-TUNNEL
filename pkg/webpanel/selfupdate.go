@@ -126,7 +126,7 @@ func (s *Server) handleSelfUpdate(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, readUpdateStatus())
 		return
 	}
-	slug := "DigitalVortex/DVX"
+	slug := "DIGITALVORTEX-TEAM/DVX-TUNNEL"
 	if st, err := s.store(); err == nil && st.GitHubRepo != "" {
 		slug = strings.TrimSuffix(strings.TrimPrefix(strings.TrimSpace(st.GitHubRepo), "https://github.com/"), "/")
 	}
