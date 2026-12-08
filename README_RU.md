@@ -31,7 +31,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
   sudo dvx
 ```
 
-Установщик выбирает последний стабильный выпуск и сверяет файлы с его SHA256SUMS. Чтобы установить именно эту версию, выполните `sudo bash install.sh v2.2.1`.
+Установщик выбирает последний стабильный выпуск и сверяет файлы с его SHA256SUMS. Чтобы установить именно эту версию, выполните `sudo bash install.sh v2.2.2`.
 
 ## Соединение серверов
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.2]
+
+### Changed
+
+- The terminal menu shows a new DVX-TUNNEL banner in the colors of the DVX logo.
+
 ## [2.2.1]
 
 ### Fixed

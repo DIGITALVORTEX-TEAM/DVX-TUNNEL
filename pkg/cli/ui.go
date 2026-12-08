@@ -34,15 +34,43 @@ func Clear() {
 	fmt.Print("\033[2J\033[H")
 }
 
+// logoArt is "DVX-TUNNEL" in the figlet slant font.
+var logoArt = []string{
+	`    ____ _    ___  __    ________  ___   ___   __________`,
+	`   / __ \ |  / / |/ /   /_  __/ / / / | / / | / / ____/ /`,
+	`  / / / / | / /|   /_____/ / / / / /  |/ /  |/ / __/ / / `,
+	` / /_/ /| |/ //   /_____/ / / /_/ / /|  / /|  / /___/ /___`,
+	`/_____/ |___//_/|_|    /_/  \____/_/ |_/_/ |_/_____/_____/`,
+}
+
+// logoGradient follows the DVX logo colors: cyan, blue, violet, pink, orange
+// (xterm 256-color indexes).
+var logoGradient = []int{51, 45, 39, 69, 99, 135, 171, 205, 204, 209, 214}
+
+// gradientLine colors each column of line by its position across width.
+func gradientLine(line string, width int) string {
+	var b strings.Builder
+	for i, r := range []rune(line) {
+		if r == ' ' {
+			b.WriteRune(r)
+			continue
+		}
+		c := logoGradient[i*len(logoGradient)/width]
+		fmt.Fprintf(&b, "\033[38;5;%dm%c", c, r)
+	}
+	return b.String()
+}
+
 func Logo() {
-	logo := `
-   ______     ______                        __
-  / ____/    /_  __/_  ______  ____  ___  / /
- / /  ______  / / / / / / __ \/ __ \/ _ \/ / 
-/ /__/_____/ / / / /_/ / / / / / / /  __/ /  
-\____/      /_/  \__,_/_/ /_/_/ /_/\___/_/   `
-	fmt.Printf("%s%s%s%s\n", Bold, Red, logo, Reset)
-	fmt.Printf(" %sDVX v%s — kernel and encrypted UDP tunnels, one iran to many kharej%s\n", Gray, version.Version, Reset)
+	width := 1
+	for _, l := range logoArt {
+		width = max(width, len([]rune(l)))
+	}
+	fmt.Println()
+	for _, l := range logoArt {
+		fmt.Printf("%s%s%s\n", Bold, gradientLine(l, width), Reset)
+	}
+	fmt.Printf(" %sDVX-TUNNEL v%s — kernel and encrypted UDP tunnels, one iran to many kharej%s\n", Gray, version.Version, Reset)
 	fmt.Printf(" %sTelegram: %s%s\n\n", Gray, version.Telegram, Reset)
 }
 
