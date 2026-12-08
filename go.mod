@@ -1,4 +1,4 @@
-module ctunnel
+module dvx
 
 go 1.26.0
 

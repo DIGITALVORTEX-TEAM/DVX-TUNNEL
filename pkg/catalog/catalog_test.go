@@ -52,7 +52,7 @@ func TestQUICSetupLinkRequiresProtectedEnvelope(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := DecodeSetupLink("ctunnel://" + base64.RawURLEncoding.EncodeToString(flat)); err == nil {
+	if _, err := DecodeSetupLink("dvx://" + base64.RawURLEncoding.EncodeToString(flat)); err == nil {
 		t.Fatal("accepted a QUIC link without its protected envelope")
 	}
 	link, err := EncodeSetupLink(tc)
@@ -202,12 +202,12 @@ func TestOneLineInstallCommand(t *testing.T) {
 	}
 	for _, bad := range []string{
 		"",
-		"ctunnel://",
+		"dvx://",
 		"http://example.com/x",
-		"ctunnel://abc'def",
-		"ctunnel://abc;id",
-		"ctunnel://abc def",
-		"ctunnel://" + strings.Repeat("a", 8200),
+		"dvx://abc'def",
+		"dvx://abc;id",
+		"dvx://abc def",
+		"dvx://" + strings.Repeat("a", 8200),
 	} {
 		if got := OneLineInstallCommand(bad); got != "" {
 			t.Fatalf("OneLineInstallCommand accepted unsafe link %q -> %q", bad, got)

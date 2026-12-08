@@ -7,13 +7,13 @@ import (
 	"syscall"
 )
 
-// LockDir holds the per-tunnel lock files shared with ctunnel-kernel.
+// LockDir holds the per-tunnel lock files shared with dvx-kernel.
 var LockDir = "/run"
 
-// lockTunnel takes /run/ctunnel-<name>.lock, the lock ctunnel-kernel holds
+// lockTunnel takes /run/dvx-<name>.lock, the lock dvx-kernel holds
 // while it brings the tunnel up or down.
 func lockTunnel(name string) (func(), error) {
-	return lockFile(LockDir + "/ctunnel-" + name + ".lock")
+	return lockFile(LockDir + "/dvx-" + name + ".lock")
 }
 
 func lockFile(path string) (func(), error) {

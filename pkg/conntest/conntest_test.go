@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/speedtest"
+	"dvx/pkg/catalog"
+	"dvx/pkg/speedtest"
 )
 
 func TestLinkRoundTrip(t *testing.T) {
@@ -18,7 +18,7 @@ func TestLinkRoundTrip(t *testing.T) {
 	if err != nil || got != l {
 		t.Fatalf("DecodeLink = %+v, %v", got, err)
 	}
-	if _, err := DecodeLink("ctunnel://abc"); err == nil {
+	if _, err := DecodeLink("dvx://abc"); err == nil {
 		t.Fatal("setup link accepted as test link")
 	}
 }

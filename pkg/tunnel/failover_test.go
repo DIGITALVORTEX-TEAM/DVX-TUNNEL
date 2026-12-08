@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/catalog"
 )
 
 func TestNormalizeChecksTheBackupMethod(t *testing.T) {
@@ -55,7 +55,7 @@ func TestBackupConfigUsesTheBackupMethodDefaults(t *testing.T) {
 func TestSwitchMethodRunsTheBackupAndBack(t *testing.T) {
 	dir := t.TempDir()
 	FailoverDir = t.TempDir()
-	defer func() { FailoverDir = "/etc/ctunnel/failover" }()
+	defer func() { FailoverDir = "/etc/dvx/failover" }()
 	st, _ := catalog.LoadStore(dir)
 	orig := Run
 	var calls []string
@@ -78,10 +78,10 @@ func TestSwitchMethodRunsTheBackupAndBack(t *testing.T) {
 		t.Fatal(err)
 	}
 	env, _ := ParseEnv(EnvPath(dir, "t1"))
-	if !OnBackup("t1") || env["KIND"] != "game-dtls" || Unit(tc) != "ctunnel-engine@t1.service" {
+	if !OnBackup("t1") || env["KIND"] != "game-dtls" || Unit(tc) != "dvx-engine@t1.service" {
 		t.Fatalf("on backup: state=%v env=%v unit=%s", OnBackup("t1"), env["KIND"], Unit(tc))
 	}
-	if !contains(calls, "systemctl disable --now ctunnel@t1.service") || !contains(calls, "systemctl restart ctunnel-engine@t1.service") {
+	if !contains(calls, "systemctl disable --now dvx@t1.service") || !contains(calls, "systemctl restart dvx-engine@t1.service") {
 		t.Fatalf("switch to backup: %v", calls)
 	}
 	if s := statusFor(tc, "active"); s.Method != "game-dtls" || !s.OnBackup {
@@ -92,7 +92,7 @@ func TestSwitchMethodRunsTheBackupAndBack(t *testing.T) {
 		t.Fatal(err)
 	}
 	env, _ = ParseEnv(EnvPath(dir, "t1"))
-	if OnBackup("t1") || env["KIND"] != "gre" || !contains(calls, "systemctl restart ctunnel@t1.service") {
+	if OnBackup("t1") || env["KIND"] != "gre" || !contains(calls, "systemctl restart dvx@t1.service") {
 		t.Fatalf("back to primary: state=%v env=%v calls=%v", OnBackup("t1"), env["KIND"], calls)
 	}
 	// An edit always starts on the primary method.

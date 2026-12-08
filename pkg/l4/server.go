@@ -20,7 +20,7 @@ import (
 
 	"github.com/xtaci/smux"
 
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/catalog"
 )
 
 const (

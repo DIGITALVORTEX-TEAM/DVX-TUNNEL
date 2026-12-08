@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/sponsor"
+	"dvx/pkg/sponsor"
 )
 
 func TestSponsorFridayWindowTehran(t *testing.T) {
@@ -97,9 +97,9 @@ func TestSponsorWeeklyDedupAndFileIDReuse(t *testing.T) {
 }
 
 func TestSanitizeTelegramHTML(t *testing.T) {
-	in := `<b>عنوان</b> & <u>زیرخط</u> <i>کج</i> <s>خط</s> <tg-spoiler>مخفی</tg-spoiler> <code>@CiAsAgent</code> <blockquote expandable>نقل‌قول</blockquote> <a href="https://t.me/CiAsAgent?a=1&b=2">لینک</a>`
+	in := `<b>عنوان</b> & <u>زیرخط</u> <i>کج</i> <s>خط</s> <tg-spoiler>مخفی</tg-spoiler> <code>@DIGITALVORTEX_team</code> <blockquote expandable>نقل‌قول</blockquote> <a href="https://t.me/DIGITALVORTEX_team?a=1&b=2">لینک</a>`
 	got := sanitizeTelegramHTML(in)
-	want := `<b>عنوان</b> &amp; <u>زیرخط</u> <i>کج</i> <s>خط</s> <tg-spoiler>مخفی</tg-spoiler> <code>@CiAsAgent</code> <blockquote expandable>نقل‌قول</blockquote> <a href="https://t.me/CiAsAgent?a=1&amp;b=2">لینک</a>`
+	want := `<b>عنوان</b> &amp; <u>زیرخط</u> <i>کج</i> <s>خط</s> <tg-spoiler>مخفی</tg-spoiler> <code>@DIGITALVORTEX_team</code> <blockquote expandable>نقل‌قول</blockquote> <a href="https://t.me/DIGITALVORTEX_team?a=1&amp;b=2">لینک</a>`
 	if got != want {
 		t.Fatalf("sanitizeTelegramHTML:\n got: %s\nwant: %s", got, want)
 	}

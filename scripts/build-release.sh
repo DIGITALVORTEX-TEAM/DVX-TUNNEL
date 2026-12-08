@@ -13,7 +13,7 @@ if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([+-][A-Za-z0-9][A-Za-z0-9.-]*)?$
     printf 'Invalid release version: %s\n' "${VERSION}" >&2
     exit 2
 fi
-LDFLAGS="-s -w -X ctunnel/pkg/version.Version=${VERSION}"
+LDFLAGS="-s -w -X dvx/pkg/version.Version=${VERSION}"
 
 rm -rf dist
 mkdir -p dist
@@ -21,16 +21,16 @@ mkdir -p dist
 for target in "amd64 amd64 -" "arm64 arm64 -" "armv7 arm 7"; do
     read -r name goarch goarm <<< "${target}"
     [[ "${goarm}" == "-" ]] && goarm=""
-    CGO_ENABLED=0 GOOS=linux GOARCH="${goarch}" GOARM="${goarm}" go build -trimpath -ldflags="${LDFLAGS}" -o "dist/ctunnel-linux-${name}" ./cmd/ctunnel
-    CGO_ENABLED=0 GOOS=linux GOARCH="${goarch}" GOARM="${goarm}" go build -trimpath -ldflags="${LDFLAGS}" -o "dist/ctunnel-engine-linux-${name}" ./cmd/ctunnel-engine
+    CGO_ENABLED=0 GOOS=linux GOARCH="${goarch}" GOARM="${goarm}" go build -trimpath -ldflags="${LDFLAGS}" -o "dist/dvx-linux-${name}" ./cmd/dvx
+    CGO_ENABLED=0 GOOS=linux GOARCH="${goarch}" GOARM="${goarm}" go build -trimpath -ldflags="${LDFLAGS}" -o "dist/dvx-engine-linux-${name}" ./cmd/dvx-engine
 done
-cp scripts/ctunnel-kernel.sh systemd/*.service pkg/localproxy/ctunnel-proxy.service install.sh dist/
-(cd dist && sha256sum ctunnel-linux-* ctunnel-engine-linux-* ctunnel-kernel.sh ./*.service install.sh | sed 's#  \./#  #' > SHA256SUMS)
+cp scripts/dvx-kernel.sh systemd/*.service pkg/localproxy/dvx-proxy.service install.sh dist/
+(cd dist && sha256sum dvx-linux-* dvx-engine-linux-* dvx-kernel.sh ./*.service install.sh | sed 's#  \./#  #' > SHA256SUMS)
 
 pack_zip() {
     local stage_dir="$1" out_zip="$2"
     if command -v zip >/dev/null 2>&1; then
-        (cd "${stage_dir}" && zip -9 -rq "${out_zip}" ctunnel-offline)
+        (cd "${stage_dir}" && zip -9 -rq "${out_zip}" dvx-offline)
     else
         python3 - "${stage_dir}" "${out_zip}" <<'PYTHON'
 import os
@@ -39,12 +39,12 @@ import sys
 import zipfile
 
 stage, out_zip = sys.argv[1], sys.argv[2]
-root = os.path.join(stage, "ctunnel-offline")
+root = os.path.join(stage, "dvx-offline")
 with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
     for name in sorted(os.listdir(root)):
         full = os.path.join(root, name)
         st = os.stat(full)
-        zi = zipfile.ZipInfo(f"ctunnel-offline/{name}")
+        zi = zipfile.ZipInfo(f"dvx-offline/{name}")
         zi.compress_type = zipfile.ZIP_DEFLATED
         zi.external_attr = (stat.S_IMODE(st.st_mode) & 0xFFFF) << 16
         with open(full, "rb") as fh:
@@ -58,41 +58,41 @@ make_offline_bundle() {
     shift 3
     local stage bundle_dir
     stage="$(mktemp -d)"
-    bundle_dir="${stage}/ctunnel-offline"
+    bundle_dir="${stage}/dvx-offline"
     mkdir -p "${bundle_dir}"
-    cp dist/ctunnel-kernel.sh dist/*.service dist/install.sh LICENSE NOTICE "${bundle_dir}/"
+    cp dist/dvx-kernel.sh dist/*.service dist/install.sh LICENSE NOTICE "${bundle_dir}/"
     local a
     for a in "$@"; do
-        cp "dist/ctunnel-linux-${a}" "dist/ctunnel-engine-linux-${a}" "${bundle_dir}/"
+        cp "dist/dvx-linux-${a}" "dist/dvx-engine-linux-${a}" "${bundle_dir}/"
     done
-    chmod 0755 "${bundle_dir}"/ctunnel-linux-* "${bundle_dir}"/ctunnel-engine-linux-* "${bundle_dir}/ctunnel-kernel.sh" "${bundle_dir}/install.sh"
+    chmod 0755 "${bundle_dir}"/dvx-linux-* "${bundle_dir}"/dvx-engine-linux-* "${bundle_dir}/dvx-kernel.sh" "${bundle_dir}/install.sh"
     chmod 0644 "${bundle_dir}"/*.service
     cat > "${bundle_dir}/OFFLINE.txt" <<EOF
-C-Tunnel v${VERSION} — Offline Bundle (${label})
+DVX v${VERSION} — Offline Bundle (${label})
 
 Install or update (no GitHub / internet access required):
-  sudo bash ctunnel-offline/install.sh
+  sudo bash dvx-offline/install.sh
 
 Install and immediately connect a tunnel from a setup link:
-  sudo bash ctunnel-offline/install.sh --apply-link 'ctunnel://...'
+  sudo bash dvx-offline/install.sh --apply-link 'dvx://...'
 
 The built-in proxy is configured from Manage > Built-in Proxy on the exit server.
 Upgrade both peers before reconnecting a WS/WSS tunnel with Stream encryption enabled.
 EOF
-    (cd "${bundle_dir}" && sha256sum ctunnel-linux-* ctunnel-engine-linux-* ctunnel-kernel.sh ./*.service install.sh OFFLINE.txt LICENSE NOTICE | sed 's#  \./#  #' > SHA256SUMS)
+    (cd "${bundle_dir}" && sha256sum dvx-linux-* dvx-engine-linux-* dvx-kernel.sh ./*.service install.sh OFFLINE.txt LICENSE NOTICE | sed 's#  \./#  #' > SHA256SUMS)
     pack_zip "${stage}" "${PWD}/dist/${zip_name}"
     if [[ -n "${tgz_name}" ]]; then
-        tar -C "${stage}" -czf "${PWD}/dist/${tgz_name}" ctunnel-offline
+        tar -C "${stage}" -czf "${PWD}/dist/${tgz_name}" dvx-offline
     fi
     rm -rf "${stage}"
 }
 
 # Lightweight per-architecture offline bundles.
-make_offline_bundle "linux/amd64" "ctunnel-offline-amd64.zip" "ctunnel-offline-amd64.tar.gz" amd64
-make_offline_bundle "linux/arm64" "ctunnel-offline-arm64.zip" "" arm64
-make_offline_bundle "linux/armv7" "ctunnel-offline-armv7.zip" "" armv7
+make_offline_bundle "linux/amd64" "dvx-offline-amd64.zip" "dvx-offline-amd64.tar.gz" amd64
+make_offline_bundle "linux/arm64" "dvx-offline-arm64.zip" "" arm64
+make_offline_bundle "linux/armv7" "dvx-offline-armv7.zip" "" armv7
 # Universal all-architecture bundle for mixed/unknown CPUs.
-make_offline_bundle "linux/amd64, linux/arm64, linux/armv7" "ctunnel-offline.zip" "ctunnel-offline.tar.gz" amd64 arm64 armv7
+make_offline_bundle "linux/amd64, linux/arm64, linux/armv7" "dvx-offline.zip" "dvx-offline.tar.gz" amd64 arm64 armv7
 
-(cd dist && sha256sum ctunnel-offline-*.zip ctunnel-offline-*.tar.gz ctunnel-offline.zip ctunnel-offline.tar.gz >> SHA256SUMS)
+(cd dist && sha256sum dvx-offline-*.zip dvx-offline-*.tar.gz dvx-offline.zip dvx-offline.tar.gz >> SHA256SUMS)
 cat dist/SHA256SUMS

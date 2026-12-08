@@ -20,7 +20,7 @@ const html = preview ? sourceHTML
  : sourceHTML;
 const hash = tag => "'sha256-" + createHash('sha256').update(html.split(`<${tag}>`)[1].split(`</${tag}>`)[0].replace(/\r\n?/g, '\n')).digest('base64') + "'";
 const fixtureCode = 'local-browser-fixture';
-const assetsDir = process.env.CTUNNEL_PREVIEW_ASSETS || fileURLToPath(new URL('../assets/', import.meta.url));
+const assetsDir = process.env.DVX_PREVIEW_ASSETS || fileURLToPath(new URL('../assets/', import.meta.url));
 const manifest = JSON.parse(await readFile(resolve(assetsDir, 'sponsor.json'), 'utf8'));
 const [sponsorLink, sponsorLabel] = (await readFile(resolve(assetsDir, 'sponlink.txt'), 'utf8')).trim().split(/\r?\n/);
 const sponsorItems = await Promise.all([
@@ -100,7 +100,7 @@ const overview = () => ({ csrf_token: 'fixture-csrf', version: displayVersion, p
  { Name: 'faketcp', Title: 'FakeTCP', Family: 'Stealth', SupportsFRP: false },
  { Name: 'game-fec', Title: 'Gaming FEC', Family: 'Gaming', Overhead: 65, SupportsFRP: false }
 ], system: { hostname: 'edge-01', os: 'Ubuntu 24.04 LTS', ipv4: '198.51.100.10', ipv6: '', uptime_sec: 281520, cores: 8, cpu_pct: 18, mem_total: 8589934592, mem_used: 2147483648, disk_total: 85899345920, disk_used: 12884901888, swap_total: 0, swap_used: 0, ...hostRates(), rx_total: 120259084288, tx_total: 75161927680, load: [0.4, 0.5, 0.3] }, tunnels: state.tunnels, telemetry: telemetry(), total_traffic: { recorded_bytes: recordedTraffic() } });
-const makeTunnel = payload => ({ ...payload, name: 't' + (state.nextID = (state.nextID || 0) + 1), method: payload.method || 'gre', role: payload.role || 'iran', remote_ip: payload.remote_ip || '203.0.113.8', tun_local4: '10.77.1.1', tun_remote4: '10.77.1.2', token: 'fixture-token', setup_link: 'ctunnel://fixture', ports: payload.ports || [], state: 'up', status: { service: 'active', link_up: true, rx_bytes: 1048576, tx_bytes: 524288 }, mikrotik: '' });
+const makeTunnel = payload => ({ ...payload, name: 't' + (state.nextID = (state.nextID || 0) + 1), method: payload.method || 'gre', role: payload.role || 'iran', remote_ip: payload.remote_ip || '203.0.113.8', tun_local4: '10.77.1.1', tun_remote4: '10.77.1.2', token: 'fixture-token', setup_link: 'dvx://fixture', ports: payload.ports || [], state: 'up', status: { service: 'active', link_up: true, rx_bytes: 1048576, tx_bytes: 524288 }, mikrotik: '' });
 const directResult = { method: 'gre', family: 'L3-Direct', mode: 'DIRECT', sent: 10, received: 10, rtt_ms: 4, jitter_ms: 1.2, down_mbps: 200, up_mbps: 180 };
 const reverseResult = { method: 'rev+dtls-1.3', family: 'UDP-Crypt', mode: 'REVERSE', sent: 10, received: 10, rtt_ms: 6, jitter_ms: 2, down_mbps: 120, up_mbps: 110 };
 const incompleteResult = { ...directResult, method: 'fixture-partial', error: 'download throughput failed', download_status: 'failed', upload_status: 'ok', down_mbps: 0, up_mbps: 80 };
@@ -157,7 +157,7 @@ const server = createServer(async (req, res) => {
    send(200, { ok: true }); return;
   }
   if (route === '/api/settings?totp_setup=1') { send(200, { secret: 'FIXTURE', otpauth_uri: 'otpauth://totp/fixture' }); return; }
-  if (route === '/api/backup') { send(200, { format: 'ctunnel-backup/1', tunnels: state.tunnels }); return; }
+  if (route === '/api/backup') { send(200, { format: 'dvx-backup/1', tunnels: state.tunnels }); return; }
   if (route === '/api/proxy') {
    state.proxy ||= { enabled: false, running: false, type: 'socks5', port: 0, bind_scope: 'loopback', username: '', has_password: false };
    if (req.method === 'POST') {
@@ -175,7 +175,7 @@ const server = createServer(async (req, res) => {
   }
   if (route === '/api/version' && req.method === 'GET') {
    if (preview) { send(200, { current: displayVersion, update_available: false }); return; }
-   send(200, { current: displayVersion, latest: fixtureNextVersion, update_available: true, url: 'https://github.com/CIAUB/C-Tunnel/releases/tag/' + fixtureNextVersion, checked_at: new Date().toISOString() }); return;
+   send(200, { current: displayVersion, latest: fixtureNextVersion, update_available: true, url: 'https://github.com/DigitalVortex/DVX/releases/tag/' + fixtureNextVersion, checked_at: new Date().toISOString() }); return;
   }
   if (route === '/api/tunnels') {
    state.createCalls++; state.lastCreate = body;
@@ -187,7 +187,7 @@ const server = createServer(async (req, res) => {
    send(200, { ...tunnel, ok: !state.failStart, error: state.failStart ? 'Saved, but starting failed' : undefined }); return;
   }
   if (route === '/api/import' && req.method === 'POST') {
-   assert.equal(body.link, 'ctunnel://listener-return');
+   assert.equal(body.link, 'dvx://listener-return');
    const tunnel = state.tunnels[0];
    Object.assign(tunnel, { pending_peer_identity: false, state: 'up', stream_pin: 'a'.repeat(64) });
    send(200, { ...tunnel, ok: true }); return;
@@ -216,7 +216,7 @@ const server = createServer(async (req, res) => {
   if (route === tunnelPath + '/stop' && req.method === 'POST') { state.stopCalls++; tunnel.state = 'inactive'; tunnel.status.service = 'inactive'; tunnel.status.link_up = false; delete tunnel.status.uptime_sec; send(200, { ok: true }); return; }
   if (route === tunnelPath + '/start' && req.method === 'POST') { state.startCalls++; tunnel.state = 'up'; tunnel.status = { ...tunnel.status, service: 'active', link_up: true, uptime_sec: 0 }; send(200, { ok: true }); return; }
   if (route.startsWith(tunnelPath + '/logs?lines=') && req.method === 'GET') {
-   send(200, { name: tunnel.name, unit: 'ctunnel@' + tunnel.name + '.service', since: 'Sun 2026-11-01 20:00:00 UTC', lines: ['2026-11-01T20:00:01+0000 edge ctunnel[1]: tunnel t1 up', '2026-11-01T20:00:02+0000 edge ctunnel-engine[2]: error: write device: input/output error'] }); return;
+   send(200, { name: tunnel.name, unit: 'dvx@' + tunnel.name + '.service', since: 'Sun 2026-11-01 20:00:00 UTC', lines: ['2026-11-01T20:00:01+0000 edge dvx[1]: tunnel t1 up', '2026-11-01T20:00:02+0000 edge dvx-engine[2]: error: write device: input/output error'] }); return;
   }
   if (route === '/api/health' && req.method === 'GET') {
    send(200, { counts: { ok: 1, fail: 1 }, checks: [{ group: 'System', name: 'systemd', detail: 'available', level: 'ok' }, { group: 'Tunnel: t1', name: 'State', detail: 'failed', fix: 'Start, then Live Log if it stops', level: 'fail' }] }); return;
@@ -227,10 +227,10 @@ const server = createServer(async (req, res) => {
   }
   if (route === '/api/linktest/server/start' && req.method === 'POST') {
    state.listener = true;
-   send(200, { active: true, link: 'ctunnel-test://fixture-link', host: '127.0.0.1', udp_port: 7712, tcp_port: 7711, raw_open: [4, 41, 47, 50, 97, 115], expires_at: new Date(Date.now() + 900000).toISOString(), rows: [] }); return;
+   send(200, { active: true, link: 'dvx-test://fixture-link', host: '127.0.0.1', udp_port: 7712, tcp_port: 7711, raw_open: [4, 41, 47, 50, 97, 115], expires_at: new Date(Date.now() + 900000).toISOString(), rows: [] }); return;
   }
   if (route === '/api/linktest/server' && req.method === 'GET') {
-   send(200, state.listener ? { active: true, link: 'ctunnel-test://fixture-link', host: '127.0.0.1', udp_port: 7712, tcp_port: 7711, raw_open: [4, 41, 47, 50, 97, 115], expires_at: new Date(Date.now() + 900000).toISOString(), rows: resultRows, report_text: 'FIXTURE VERDICT\\nDIRECT gre 200 Mbps' } : { active: false }); return;
+   send(200, state.listener ? { active: true, link: 'dvx-test://fixture-link', host: '127.0.0.1', udp_port: 7712, tcp_port: 7711, raw_open: [4, 41, 47, 50, 97, 115], expires_at: new Date(Date.now() + 900000).toISOString(), rows: resultRows, report_text: 'FIXTURE VERDICT\\nDIRECT gre 200 Mbps' } : { active: false }); return;
   }
   if (route === '/api/linktest/server/stop' && req.method === 'POST') { state.listener = false; send(200, { ok: true }); return; }
   if (route === '/api/linktest/jobs' && req.method === 'POST') { state.jobStarted = true; send(202, { test_id: 'fixture-job', status: 'running' }); return; }
@@ -262,9 +262,9 @@ const server = createServer(async (req, res) => {
   send(404, {});
  } catch (err) { res.writeHead(500); res.end(JSON.stringify({ error: err.message })); }
 });
-const portOption = preview ? process.env.CTUNNEL_PREVIEW_PORT : undefined;
+const portOption = preview ? process.env.DVX_PREVIEW_PORT : undefined;
 if (portOption !== undefined && (!/^\d{1,5}$/.test(portOption) || Number(portOption) < 1 || Number(portOption) > 65535)) {
- throw new Error('CTUNNEL_PREVIEW_PORT must be an integer from 1 to 65535');
+ throw new Error('DVX_PREVIEW_PORT must be an integer from 1 to 65535');
 }
 await new Promise(resolve => server.listen(Number(portOption || 0), '127.0.0.1', resolve));
 const port = server.address().port;
@@ -524,7 +524,7 @@ async function exerciseLoadingFeedback() {
   await listener.continue();
   await busy('#t-iran-panel').waitFor({ state: 'hidden' });
   await page.locator('#t-mode-kharej').click();
-  await page.locator('#t-link').fill('ctunnel-test://fixture-link');
+  await page.locator('#t-link').fill('dvx-test://fixture-link');
   const firstJob = await hold('**/api/linktest/jobs');
   await page.locator('#t-btn').click();
   const rejectedJob = await firstJob.request;
@@ -717,7 +717,7 @@ async function exerciseTunnelControls(locale, viewport) {
   await first.locator('.port-more:focus').waitFor();
   await page.goto(origin + state.path + '/#/t/edge-gre/link');
   await page.locator('#dlg-link').waitFor();
-  for (const id of ['d-copy','d-link']) await copyAndRead(page, page.locator('#' + id), 'ctunnel://fixture', copied);
+  for (const id of ['d-copy','d-link']) await copyAndRead(page, page.locator('#' + id), 'dvx://fixture', copied);
   await page.keyboard.press('Escape');
   await page.locator('#dlg-link').waitFor({state:'hidden'});
   await page.locator('#nav-tunnels').click();
@@ -985,7 +985,7 @@ async function exerciseOverviewTraffic() {
    firstOffset > middleOffset && middleOffset > 0 && Math.abs(lastOffset) < 0.1 &&
    firstOffset <= motion.width * (4000 / 240000) + 0.1,
   `the wave must settle within one sampling step: ${JSON.stringify(motion)}`);
-  if (process.env.CTUNNEL_CHART_MEASURE) {
+  if (process.env.DVX_CHART_MEASURE) {
    const cdp = await context.newCDPSession(page);
    await cdp.send('Performance.enable');
    const metrics = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(({name,value}) => [name,value]));
@@ -1301,12 +1301,12 @@ try {
  await page.getByRole('tab', { name: 'Connection test', exact: true }).click();
  await page.getByRole('button', { name: 'Start listener', exact: true }).click();
  await page.locator('#t-iran-link').waitFor({ state: 'visible' });
- assert.match(await page.locator('#t-iran-link').inputValue(), /^ctunnel-test:\/\//);
+ assert.match(await page.locator('#t-iran-link').inputValue(), /^dvx-test:\/\//);
  assert.equal(state.listener, true);
  await page.getByRole('button', { name: 'Stop listener', exact: true }).click();
  await page.locator('#t-iran-status').waitFor({ state: 'hidden' });
  await page.getByRole('tab', { name: /Kharej/ }).click();
- await page.locator('#t-link').fill('ctunnel-test://fixture');
+ await page.locator('#t-link').fill('dvx-test://fixture');
  await page.getByRole('button', { name: 'Run connection test', exact: true }).click();
  await page.getByRole('button', { name: /^Deploy Best Direct \(/ }).waitFor();
  const partial = page.locator('#t-job-progress tbody tr').filter({ hasText: 'fixture-partial' });
@@ -1355,7 +1355,7 @@ try {
  await proxyDialog.waitFor({ state: 'hidden' });
  assert.equal(state.proxy.enabled, false);
  assert.match(await page.locator('#btn-backup').getAttribute('href'), /\/api\/backup$/);
- await page.locator('#restore-file').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ format: 'ctunnel-backup/1', tunnels: [{ name: 'r1', role: 'iran', method: 'gre', remote_ip: '203.0.113.9' }] })) });
+ await page.locator('#restore-file').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ format: 'dvx-backup/1', tunnels: [{ name: 'r1', role: 'iran', method: 'gre', remote_ip: '203.0.113.9' }] })) });
  await page.locator('#c-ok').click();
  await page.locator('#toast').filter({ hasText: '1 created' }).waitFor();
  assert.equal(state.restoreCalls, 1); assert.equal(state.lastRestore.tunnels[0].name, 'r1');
@@ -1434,7 +1434,7 @@ try {
  assert.equal(await streamPage.getByRole('button', { name: 'Restart', exact: true }).isVisible(), false);
  assert.equal(await streamPage.locator('#tunnels .tun').evaluate(e => e.scrollWidth <= e.clientWidth), true);
  await streamPage.getByRole('button', { name: 'Add from link', exact: true }).click();
- await streamPage.getByLabel('Setup link', { exact: true }).fill('ctunnel://listener-return');
+ await streamPage.getByLabel('Setup link', { exact: true }).fill('dvx://listener-return');
  await streamPage.locator('#import-form [type=submit]').click();
  await streamPage.getByRole('heading', { name: 'Setup link for t1' }).waitFor();
  await streamPage.locator('#dlg-link .dfoot [data-close]').click();

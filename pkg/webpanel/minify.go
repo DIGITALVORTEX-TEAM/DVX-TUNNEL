@@ -11,7 +11,7 @@ import (
 	"strings"
 	"sync"
 
-	"ctunnel/pkg/version"
+	"dvx/pkg/version"
 )
 
 type preparedPanel struct {

@@ -18,10 +18,10 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/conntest"
-	"ctunnel/pkg/tunnel"
-	"ctunnel/pkg/version"
+	"dvx/pkg/catalog"
+	"dvx/pkg/conntest"
+	"dvx/pkg/tunnel"
+	"dvx/pkg/version"
 )
 
 func TestPanelPathPersistsAndRootIsHidden(t *testing.T) {
@@ -364,7 +364,7 @@ func TestVersionEndpoint(t *testing.T) {
 	}
 	latest := fmt.Sprintf("v%d.%d.%d", current[0], current[1], current[2]+1)
 	fetchLatestRelease = func() (releaseResponse, error) {
-		return releaseResponse{TagName: latest, HTMLURL: "https://github.com/CIAUB/C-Tunnel/releases/tag/" + latest}, nil
+		return releaseResponse{TagName: latest, HTMLURL: "https://github.com/DigitalVortex/DVX/releases/tag/" + latest}, nil
 	}
 	res, out := c.do("GET", "/api/version", nil)
 	if res.StatusCode != http.StatusOK || out["current"] != version.Version || out["update_available"] != true || out["latest"] != latest {
@@ -475,7 +475,7 @@ func TestTestServerStartStatusStop(t *testing.T) {
 		t.Fatalf("start listener: %d %v", res.StatusCode, out)
 	}
 	link, _ := out["link"].(string)
-	if !strings.HasPrefix(link, "ctunnel-test://") || out["udp_port"].(float64) <= 0 || out["tcp_port"].(float64) <= 0 {
+	if !strings.HasPrefix(link, "dvx-test://") || out["udp_port"].(float64) <= 0 || out["tcp_port"].(float64) <= 0 {
 		t.Fatalf("invalid listener view: %v", out)
 	}
 	_, status := c.do("GET", "/api/linktest/server", nil)

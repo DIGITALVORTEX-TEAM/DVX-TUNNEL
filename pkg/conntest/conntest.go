@@ -30,10 +30,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/dpi"
-	"ctunnel/pkg/eoip"
-	"ctunnel/pkg/speedtest"
+	"dvx/pkg/catalog"
+	"dvx/pkg/dpi"
+	"dvx/pkg/eoip"
+	"dvx/pkg/speedtest"
 )
 
 const (
@@ -63,15 +63,15 @@ type Link struct {
 
 func EncodeLink(l Link) string {
 	b, _ := json.Marshal(l)
-	return "ctunnel-test://" + base64.RawURLEncoding.EncodeToString(b)
+	return "dvx-test://" + base64.RawURLEncoding.EncodeToString(b)
 }
 
 func DecodeLink(s string) (Link, error) {
 	s = strings.Trim(strings.TrimSpace(s), "'\"")
-	if len(s) > 2048 || !strings.HasPrefix(s, "ctunnel-test://") {
-		return Link{}, errors.New("not a ctunnel-test:// link")
+	if len(s) > 2048 || !strings.HasPrefix(s, "dvx-test://") {
+		return Link{}, errors.New("not a dvx-test:// link")
 	}
-	b, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(s, "ctunnel-test://"))
+	b, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(s, "dvx-test://"))
 	if err != nil {
 		return Link{}, errors.New("corrupt test link")
 	}
@@ -1134,7 +1134,7 @@ func CheckOnly(only []string) error {
 	for _, n := range only {
 		m, ok := catalog.LookupMethod(n)
 		if !ok {
-			return fmt.Errorf("unknown method %q (see: ctunnel catalog)", n)
+			return fmt.Errorf("unknown method %q (see: dvx catalog)", n)
 		}
 		if m.Legacy {
 			return fmt.Errorf("method %q is deprecated and removed from connection test", m.Name)
@@ -1620,7 +1620,7 @@ func RunOnly(ctx context.Context, l Link, progress Progress, only []string) ([]R
 		switch {
 		case l.L4Port == 0:
 			set(ci, func(r *Result) {
-				r.Skipped, r.Phase = "the Iran server runs an older C-Tunnel; update it to test layer 4", ""
+				r.Skipped, r.Phase = "the Iran server runs an older DVX; update it to test layer 4", ""
 			})
 		case !udpOpen:
 			set(ci, func(r *Result) { r.Skipped, r.Phase = "UDP "+strconv.Itoa(l.UDPPort)+" closed on the iran server", "" })

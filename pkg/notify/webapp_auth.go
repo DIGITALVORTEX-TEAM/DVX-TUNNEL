@@ -124,7 +124,7 @@ func VerifyInitData(initData, botToken string, admins []int64, now time.Time, ma
 }
 
 func panelLoginKey(botToken string) []byte {
-	m := hmac.New(sha256.New, []byte("CTunnelPanelLogin"))
+	m := hmac.New(sha256.New, []byte("DVXPanelLogin"))
 	m.Write([]byte(botToken))
 	return m.Sum(nil)
 }

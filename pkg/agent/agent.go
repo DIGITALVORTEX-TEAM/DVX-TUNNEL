@@ -1,4 +1,4 @@
-// Package agent is the background service (ctunnel agent) that runs on both
+// Package agent is the background service (dvx agent) that runs on both
 // servers next to the tunnels: it serves the tunnel benchmark responder, relays
 // Telegram traffic from Iran servers through Kharej servers, sends Telegram
 // alerts, and switches tunnels with a backup method when both passive and
@@ -14,12 +14,12 @@ import (
 	"sync"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/notify"
-	"ctunnel/pkg/speedtest"
-	"ctunnel/pkg/tgrelay"
-	"ctunnel/pkg/tunlisten"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/notify"
+	"dvx/pkg/speedtest"
+	"dvx/pkg/tgrelay"
+	"dvx/pkg/tunlisten"
+	"dvx/pkg/tunnel"
 )
 
 // BenchPort is where the benchmark responder listens, on the tunnel IPs and

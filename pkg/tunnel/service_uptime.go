@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/catalog"
 )
 
 // GetStatusesWithUptime reads the panel's service states and start times in one

@@ -15,7 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"ctunnel/pkg/hostip"
+	"dvx/pkg/hostip"
 )
 
 type client struct {

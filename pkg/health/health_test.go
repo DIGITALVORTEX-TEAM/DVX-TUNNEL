@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/tunnel"
 )
 
 func TestTunnelChecksRunSideBySideInOrder(t *testing.T) {

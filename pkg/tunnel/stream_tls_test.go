@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/streamtls"
+	"dvx/pkg/catalog"
+	"dvx/pkg/streamtls"
 )
 
 func TestProtectedStreamSetupFromDialer(t *testing.T) {
@@ -76,7 +76,7 @@ func streamSetupPeer(t *testing.T, tc catalog.TunnelConfig) catalog.TunnelConfig
 	if err != nil {
 		t.Fatal(err)
 	}
-	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(link, "ctunnel://"))
+	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(link, "dvx://"))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,8 +1,8 @@
 // Package version holds the release version, overridable at build time with
-// -ldflags "-X ctunnel/pkg/version.Version=2.2.0".
+// -ldflags "-X dvx/pkg/version.Version=2.2.0".
 package version
 
 var Version = "2.2.0"
 
 // Telegram is the project channel shown in the CLI and the web panel.
-const Telegram = "https://t.me/CiAUB_CH"
+const Telegram = "https://t.me/DIGITALVORTEX_team"

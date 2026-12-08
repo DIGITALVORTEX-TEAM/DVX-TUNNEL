@@ -182,7 +182,7 @@ func TestTunnelInputCannotReachShellOrPaths(t *testing.T) {
 func TestOversizedBodyRefused(t *testing.T) {
 	c, st, _ := setup(t)
 	c.login(st.PanelCode)
-	big := map[string]any{"format": "ctunnel-backup/1", "tunnels": []any{}, "pad": strings.Repeat("a", maxBody+1)}
+	big := map[string]any{"format": "dvx-backup/1", "tunnels": []any{}, "pad": strings.Repeat("a", maxBody+1)}
 	if res, _ := c.do("POST", "/api/backup/restore", big); res.StatusCode == http.StatusOK {
 		t.Fatal("a body over the limit was accepted")
 	}

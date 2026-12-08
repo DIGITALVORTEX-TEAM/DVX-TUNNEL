@@ -17,9 +17,9 @@ import (
 )
 
 var (
-	ErrAuthFailed   = errors.New("ctunnel: authentication or integrity check failed")
-	ErrReplayPacket = errors.New("ctunnel: packet replay detected")
-	ErrShortPacket  = errors.New("ctunnel: packet too short")
+	ErrAuthFailed   = errors.New("dvx: authentication or integrity check failed")
+	ErrReplayPacket = errors.New("dvx: packet replay detected")
+	ErrShortPacket  = errors.New("dvx: packet too short")
 )
 
 // SeqHeaderLen is the size of the obfuscated sequence number that prefixes every sealed packet.
@@ -33,7 +33,7 @@ func DeriveSubkey(secretHex, label string) [32]byte {
 		raw = []byte(secretHex)
 	}
 	mac := hmac.New(sha256.New, raw)
-	mac.Write([]byte("ctunnel-v1|" + label))
+	mac.Write([]byte("dvx-v1|" + label))
 	var out [32]byte
 	copy(out[:], mac.Sum(nil))
 	return out

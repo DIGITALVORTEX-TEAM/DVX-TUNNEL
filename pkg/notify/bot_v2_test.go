@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/tunnel"
 )
 
 func TestBotMultiAdminMiniAppBackupRestoreAndQuota(t *testing.T) {
@@ -139,7 +139,7 @@ func TestBotMultiAdminMiniAppBackupRestoreAndQuota(t *testing.T) {
 		t.Fatal("admin failed to add 3003")
 	}
 
-	// 4. Manual Backup via callback sends valid ctunnel-backup/2 document with 11 GiB traffic.
+	// 4. Manual Backup via callback sends valid dvx-backup/2 document with 11 GiB traffic.
 	n.Handle(context.Background(), bot, Update{
 		Callback: &Callback{ID: "cb1", From: &User{ID: 2002}, Message: &Message{MessageID: 1, Chat: Chat{ID: 2002}}, Data: "bk-now:"},
 	})

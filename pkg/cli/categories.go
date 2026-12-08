@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/tunnel"
 )
 
 // TunnelCategory identifies the primary architectural group of a configured tunnel.

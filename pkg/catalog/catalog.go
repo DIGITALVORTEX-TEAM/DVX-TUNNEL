@@ -1,5 +1,5 @@
 // Package catalog holds the list of supported tunnel methods, the tunnel
-// configuration model, the persisted state file and the ctunnel:// setup links.
+// configuration model, the persisted state file and the dvx:// setup links.
 package catalog
 
 import (
@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"strings"
 
-	"ctunnel/pkg/atomicfile"
+	"dvx/pkg/atomicfile"
 )
 
 type Family string
@@ -128,7 +128,7 @@ type MethodSpec struct {
 	NeedsPort     bool // always uses a UDP or TCP port
 	SupportsLanes bool // parallel ECMP lanes
 	IPv6Underlay  bool // LOCAL_IP / REMOTE_IP must be IPv6
-	Userspace     bool // carried by ctunnel-engine instead of a kernel driver
+	Userspace     bool // carried by dvx-engine instead of a kernel driver
 	MikroTik      bool // RouterOS commands can be generated for the peer
 	Legacy        bool // deprecated for new tunnels; existing tunnels remain manageable
 }
@@ -309,7 +309,7 @@ type TunnelConfig struct {
 	FakeTCPHandshake bool   `json:"faketcp_handshake,omitempty"`
 	FakeTCPRSTGuard  *bool  `json:"faketcp_rst_guard,omitempty"` // nil keeps the default guard enabled
 	// BackupMethod is the method both servers switch to when this one stops
-	// carrying traffic (ctunnel agent); empty means no failover. BackupPort is
+	// carrying traffic (dvx agent); empty means no failover. BackupPort is
 	// its port, 0 for the method's default.
 	BackupMethod string `json:"backup_method,omitempty"`
 	BackupPort   int    `json:"backup_port,omitempty"`
@@ -425,7 +425,7 @@ func TokenFromSecret(s string) (string, error) {
 	if len(s) < 8 {
 		return "", errors.New("secret must be at least 8 characters")
 	}
-	sum := sha256.Sum256([]byte("ctunnel-secret|" + s))
+	sum := sha256.Sum256([]byte("dvx-secret|" + s))
 	return hex.EncodeToString(sum[:]), nil
 }
 
@@ -452,7 +452,7 @@ func (tc TunnelConfig) requiresTransportSetupV1() bool {
 	return mode == FECAdaptive || tc.FakeTCPHandshake
 }
 
-// EncodeSetupLink creates the ctunnel:// link that configures the other server.
+// EncodeSetupLink creates the dvx:// link that configures the other server.
 func EncodeSetupLink(tc TunnelConfig) (string, error) {
 	peer := PeerConfig(tc)
 	if m, ok := LookupMethod(peer.Method); ok && m.Name == MethodQUICDatagram {
@@ -484,7 +484,7 @@ func EncodeSetupLink(tc TunnelConfig) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return "ctunnel://" + base64.RawURLEncoding.EncodeToString(raw), nil
+	return "dvx://" + base64.RawURLEncoding.EncodeToString(raw), nil
 }
 
 func DecodeSetupLink(link string) (TunnelConfig, error) {
@@ -492,10 +492,10 @@ func DecodeSetupLink(link string) (TunnelConfig, error) {
 	if len(s) > 8192 {
 		return TunnelConfig{}, errors.New("setup link is too large")
 	}
-	if !strings.HasPrefix(s, "ctunnel://") {
-		return TunnelConfig{}, errors.New("invalid link: must start with ctunnel://")
+	if !strings.HasPrefix(s, "dvx://") {
+		return TunnelConfig{}, errors.New("invalid link: must start with dvx://")
 	}
-	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(s, "ctunnel://"))
+	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(s, "dvx://"))
 	if err != nil {
 		return TunnelConfig{}, fmt.Errorf("corrupt setup link: %w", err)
 	}
@@ -556,15 +556,15 @@ func DecodeSetupLink(link string) (TunnelConfig, error) {
 	return tc, nil
 }
 
-const DefaultInstallScriptURL = "https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/install.sh"
+const DefaultInstallScriptURL = "https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh"
 
-// ValidSetupLink reports whether link has the strict ctunnel://<base64url>
+// ValidSetupLink reports whether link has the strict dvx://<base64url>
 // shape safe to embed inside single quotes in a shell one-liner.
 func ValidSetupLink(link string) bool {
-	if !strings.HasPrefix(link, "ctunnel://") || len(link) <= len("ctunnel://") || len(link) > 8192 {
+	if !strings.HasPrefix(link, "dvx://") || len(link) <= len("dvx://") || len(link) > 8192 {
 		return false
 	}
-	for _, r := range link[len("ctunnel://"):] {
+	for _, r := range link[len("dvx://"):] {
 		if !((r >= 'A' && r <= 'Z') || (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '-' || r == '_') {
 			return false
 		}
@@ -573,7 +573,7 @@ func ValidSetupLink(link string) bool {
 }
 
 // OneLineInstallCommand returns a copy-pasteable shell command for the peer
-// server that downloads/installs C-Tunnel from GitHub and automatically applies
+// server that downloads/installs DVX from GitHub and automatically applies
 // the setup link. Returns "" if link fails strict syntax validation.
 func OneLineInstallCommand(link string) string {
 	link = strings.TrimSpace(link)
@@ -654,7 +654,7 @@ type Store struct {
 }
 
 const (
-	DefaultGitHubRepo = "https://github.com/CIAUB/C-Tunnel"
+	DefaultGitHubRepo = "https://github.com/DigitalVortex/DVX"
 	DefaultPanelPort  = 6969
 )
 

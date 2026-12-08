@@ -3,9 +3,9 @@ package tunnel
 import (
 	"testing"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/crypto"
-	"ctunnel/pkg/dpi"
+	"dvx/pkg/catalog"
+	"dvx/pkg/crypto"
+	"dvx/pkg/dpi"
 )
 
 // Every UDP-Crypt / Gaming method's catalog Overhead must cover the real
@@ -132,7 +132,7 @@ func TestNoInterfacePreservesLegacyTUNBackups(t *testing.T) {
 	defer func() { Run = prevRun }()
 	dir := t.TempDir()
 	oldBackup := []byte(`{
-		"format": "ctunnel-backup/2",
+		"format": "dvx-backup/2",
 		"version": "2.0.1",
 		"created": "2026-11-20T00:00:00Z",
 		"tunnels": [

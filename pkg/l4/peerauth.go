@@ -18,7 +18,7 @@ import (
 	"syscall"
 	"time"
 
-	"ctunnel/pkg/atomicfile"
+	"dvx/pkg/atomicfile"
 )
 
 // Peer authentication and target-header sealing for layer-4 transports.
@@ -50,7 +50,7 @@ type sessionAuth struct {
 
 func deriveAuthKey(token string) [32]byte {
 	m := hmac.New(sha256.New, []byte(token))
-	m.Write([]byte("ctunnel/l4-auth/v3"))
+	m.Write([]byte("dvx/l4-auth/v3"))
 	var k [32]byte
 	copy(k[:], m.Sum(nil))
 	return k
@@ -168,7 +168,7 @@ func NewPeerGuard(token string, strict bool, pinPath string) *PeerGuard {
 }
 
 func (g *PeerGuard) pinValue() string {
-	sum := sha256.Sum256([]byte("ctunnel/l4-auth/pin:" + g.token))
+	sum := sha256.Sum256([]byte("dvx/l4-auth/pin:" + g.token))
 	return hex.EncodeToString(sum[:8])
 }
 

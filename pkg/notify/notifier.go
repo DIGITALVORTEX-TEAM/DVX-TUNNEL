@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/tgrelay"
-	"ctunnel/pkg/tunnel"
-	"ctunnel/pkg/version"
+	"dvx/pkg/catalog"
+	"dvx/pkg/tgrelay"
+	"dvx/pkg/tunnel"
+	"dvx/pkg/version"
 )
 
 const (

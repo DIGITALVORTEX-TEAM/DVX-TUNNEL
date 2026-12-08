@@ -24,8 +24,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"ctunnel/pkg/socks"
-	"ctunnel/pkg/tunlisten"
+	"dvx/pkg/socks"
+	"dvx/pkg/tunlisten"
 )
 
 // Kind is which proxy protocol to serve on the port.
@@ -63,7 +63,7 @@ type Config struct {
 }
 
 // Dir is where the config lives; a variable so tests can point it elsewhere.
-var Dir = "/etc/ctunnel"
+var Dir = "/etc/dvx"
 
 func path() string { return filepath.Join(Dir, "proxy.json") }
 

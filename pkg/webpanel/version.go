@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"ctunnel/pkg/version"
+	"dvx/pkg/version"
 )
 
 const (
 	versionCacheTTL = 30 * time.Minute
-	releaseAPIURL   = "https://api.github.com/repos/CIAUB/C-Tunnel/releases/latest"
+	releaseAPIURL   = "https://api.github.com/repos/DigitalVortex/DVX/releases/latest"
 )
 
 type versionStatus struct {
@@ -35,7 +35,7 @@ var fetchLatestRelease = func() (releaseResponse, error) {
 	if err != nil {
 		return releaseResponse{}, err
 	}
-	req.Header.Set("User-Agent", "ctunnel-webpanel")
+	req.Header.Set("User-Agent", "dvx-webpanel")
 	req.Header.Set("Accept", "application/vnd.github+json")
 	res, err := client.Do(req)
 	if err != nil {

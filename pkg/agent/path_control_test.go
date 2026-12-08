@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/netscore"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/netscore"
+	"dvx/pkg/tunnel"
 )
 
 func controlConfig(t *testing.T) catalog.TunnelConfig {

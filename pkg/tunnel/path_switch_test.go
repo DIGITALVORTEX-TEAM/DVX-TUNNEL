@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/catalog"
 )
 
 func TestSwitchPathWritesRuntimeAndKeepsPrimaryOnDisk(t *testing.T) {

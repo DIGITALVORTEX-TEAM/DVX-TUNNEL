@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"ctunnel/pkg/atomicfile"
-	"ctunnel/pkg/sponsor"
+	"dvx/pkg/atomicfile"
+	"dvx/pkg/sponsor"
 )
 
 const (

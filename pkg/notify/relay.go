@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"ctunnel/pkg/tgrelay"
+	"dvx/pkg/tgrelay"
 )
 
 // RelayRoutes returns all candidate routes through which an Iran server can

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/catalog"
 )
 
 func TestStreamOptionsExplainCostsBeforeJitter(t *testing.T) {

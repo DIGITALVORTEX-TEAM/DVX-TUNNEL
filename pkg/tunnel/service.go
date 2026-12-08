@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/streamtls"
+	"dvx/pkg/catalog"
+	"dvx/pkg/streamtls"
 )
 
-const KernelHelper = "/usr/local/lib/ctunnel/ctunnel-kernel"
+const KernelHelper = "/usr/local/lib/dvx/dvx-kernel"
 
 var (
 	ErrStreamPeerIdentityRequired = errors.New("import the listener's setup link to verify its fingerprint before starting")
@@ -31,16 +31,16 @@ var Run = func(name string, args ...string) (string, error) {
 func Unit(tc catalog.TunnelConfig) string {
 	tc = Effective(tc)
 	if m, ok := catalog.LookupMethod(tc.Method); ok && (m.Userspace || ((tc.Reverse || tc.Carrier) && m.Name != "wireguard")) {
-		return "ctunnel-engine@" + tc.Name + ".service"
+		return "dvx-engine@" + tc.Name + ".service"
 	}
-	return "ctunnel@" + tc.Name + ".service"
+	return "dvx@" + tc.Name + ".service"
 }
 
 func otherUnit(tc catalog.TunnelConfig) string {
-	if strings.HasPrefix(Unit(tc), "ctunnel-engine@") {
-		return "ctunnel@" + tc.Name + ".service"
+	if strings.HasPrefix(Unit(tc), "dvx-engine@") {
+		return "dvx@" + tc.Name + ".service"
 	}
-	return "ctunnel-engine@" + tc.Name + ".service"
+	return "dvx-engine@" + tc.Name + ".service"
 }
 
 func systemctl(args ...string) error {

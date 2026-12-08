@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/version"
+	"dvx/pkg/version"
 )
 
 // Run with Playwright and Chromium installed:

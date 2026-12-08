@@ -11,8 +11,8 @@ import (
 )
 
 const (
-	quicALPN          = "ctunnel-quic-datagram/1"
-	quicFECALPN       = "ctunnel-quic-datagram-fec/1"
+	quicALPN          = "dvx-quic-datagram/1"
+	quicFECALPN       = "dvx-quic-datagram-fec/1"
 	quicInitialPacket = 1200
 	quicControlStream = 0
 )

@@ -1,0 +1,21 @@
+[Unit]
+Description=DVX engine tunnel %i
+After=network-online.target
+Wants=network-online.target
+
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/usr/local/lib/dvx/dvx-kernel up %i
+ExecStart=/usr/local/bin/dvx-engine -config /etc/dvx/tunnels/%i.env
+ExecStopPost=/usr/local/lib/dvx/dvx-kernel down %i
+Restart=always
+RestartSec=5
+TimeoutStartSec=90
+TimeoutStopSec=30
+LimitNOFILE=1048576
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=multi-user.target

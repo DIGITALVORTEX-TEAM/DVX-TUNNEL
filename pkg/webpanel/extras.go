@@ -4,12 +4,12 @@ import (
 	"net/http"
 	"time"
 
-	"ctunnel/pkg/localproxy"
-	"ctunnel/pkg/schedule"
+	"dvx/pkg/localproxy"
+	"dvx/pkg/schedule"
 )
 
 // What the Auto Refresh and Built-in Proxy cards change on the machine.
-// ctunnel-local and the tests replace them.
+// dvx-local and the tests replace them.
 var (
 	AutoRefreshHours = schedule.AutoRefreshHours
 	SetAutoRefresh   = schedule.SetAutoRefresh

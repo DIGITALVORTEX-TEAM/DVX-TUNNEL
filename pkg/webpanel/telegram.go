@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"ctunnel/pkg/notify"
+	"dvx/pkg/notify"
 )
 
 type telegramView struct {

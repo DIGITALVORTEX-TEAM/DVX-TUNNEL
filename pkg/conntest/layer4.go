@@ -15,9 +15,9 @@ import (
 	"sync"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/l4"
-	"ctunnel/pkg/speedtest"
+	"dvx/pkg/catalog"
+	"dvx/pkg/l4"
+	"dvx/pkg/speedtest"
 )
 
 // DefaultL4Port is where the Iran responder runs the layer-4 test tunnels.
@@ -47,7 +47,7 @@ const (
 )
 
 func l4Token(token []byte) string {
-	sum := sha256.Sum256(append([]byte("ctunnel-conntest-l4|"), token...))
+	sum := sha256.Sum256(append([]byte("dvx-conntest-l4|"), token...))
 	return hex.EncodeToString(sum[:])
 }
 

@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/socks"
-	"ctunnel/pkg/tunlisten"
+	"dvx/pkg/socks"
+	"dvx/pkg/tunlisten"
 )
 
 func TestTunnelIPsReadsLocalTunnelAddresses(t *testing.T) {

@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/streamtls"
+	"dvx/pkg/streamtls"
 )
 
 func TestEnsureIdentityConcurrent(t *testing.T) {

@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"ctunnel/pkg/atomicfile"
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/atomicfile"
+	"dvx/pkg/catalog"
 )
 
 // ProfileDir holds the live runtime tier ("eco", "turbo", or "hyper") chosen by
-// ctunnel-agent for each tunnel configured with Profile == "auto". Tests override it.
-var ProfileDir = "/etc/ctunnel/profile"
+// dvx-agent for each tunnel configured with Profile == "auto". Tests override it.
+var ProfileDir = "/etc/dvx/profile"
 
 func liveProfilePath(name string) string {
 	return filepath.Join(ProfileDir, SanitizeName(name))
@@ -111,7 +111,7 @@ func ApplyAutoProfile(storeDir string, tc catalog.TunnelConfig, tier string) err
 	if err := WriteEnv(storeDir, eff); err != nil {
 		return err
 	}
-	if strings.HasPrefix(Unit(tc), "ctunnel-engine@") {
+	if strings.HasPrefix(Unit(tc), "dvx-engine@") {
 		return systemctl("restart", Unit(tc))
 	}
 	return Apply(tc)

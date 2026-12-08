@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/hostip"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/hostip"
+	"dvx/pkg/tunnel"
 )
 
 func publicIPv4() string                      { return hostip.Public4() }
@@ -21,7 +21,7 @@ func usableForTunnels(ifc net.Interface) bool { return hostip.UsableForTunnels(i
 
 // defaultLocalIP picks this server's address when left blank in the create/deploy
 // form. L4 and Reverse/Carrier tunnels bind wildcard :port and only use LocalIP
-// to advertise this server in the ctunnel:// setup link, so on a 1:1 NAT VPS
+// to advertise this server in the dvx:// setup link, so on a 1:1 NAT VPS
 // (RFC1918 interface address) the public IPv4 is preferred so the peer dials a
 // reachable address.
 func defaultLocalIP(tc catalog.TunnelConfig) string {

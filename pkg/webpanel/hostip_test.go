@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/hostip"
+	"dvx/pkg/catalog"
+	"dvx/pkg/hostip"
 )
 
 func answer(body string, hits *atomic.Int32) *httptest.Server {

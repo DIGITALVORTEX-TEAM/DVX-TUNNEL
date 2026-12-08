@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/notify"
+	"dvx/pkg/catalog"
+	"dvx/pkg/notify"
 )
 
 const tgToken = "123456789:AAEexampleexampleexampleexample123"

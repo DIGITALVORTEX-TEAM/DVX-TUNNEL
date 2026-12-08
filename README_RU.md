@@ -1,17 +1,23 @@
-<p align="center"><img src="assets/ctunnel-hero.svg" alt="C-Tunnel" width="960"></p>
+<p align="center">
+  <a href="https://github.com/DigitalVortex/DVX"><img src="assets/dvx-hero.svg" alt="DVX — DigitalVortex Tunnel" width="960"></a>
+</p>
+
+<h3 align="center">Быстрые зашифрованные туннели Иран ⇄ Kharej с живой веб-панелью</h3>
 
 <p align="center"><a href="README.md">English</a> · <a href="README_FA.md">فارسی</a> · <b>Русский</b></p>
 
 <p align="center">
-  <a href="https://github.com/CIAUB/C-Tunnel/releases/latest"><img src="https://img.shields.io/github/v/release/CIAUB/C-Tunnel?color=b91c1c&label=release" alt="Release"></a>
-  <a href="https://github.com/CIAUB/C-Tunnel/actions/workflows/ci.yml"><img src="https://github.com/CIAUB/C-Tunnel/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white" alt="Go 1.26">
-  <img src="https://img.shields.io/badge/Linux-amd64%20%7C%20arm64%20%7C%20armv7-333?logo=linux&logoColor=white" alt="Linux amd64 | arm64 | armv7">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-525252" alt="AGPL-3.0"></a>
-  <a href="https://t.me/CiAUB_CH"><img src="https://img.shields.io/badge/Telegram-@CiAUB__CH-26A5E4?logo=telegram&logoColor=white" alt="Telegram"></a>
+  <a href="https://github.com/DigitalVortex/DVX/releases/latest"><img src="https://img.shields.io/github/v/release/DigitalVortex/DVX?style=for-the-badge&color=22d3ee&labelColor=0d1028&label=release" alt="Release"></a>
+  <a href="https://github.com/DigitalVortex/DVX/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DigitalVortex/DVX/ci.yml?style=for-the-badge&labelColor=0d1028&label=CI" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Go-1.26-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=0d1028" alt="Go 1.26">
+  <img src="https://img.shields.io/badge/Linux-amd64%20%7C%20arm64%20%7C%20armv7-a78bfa?style=for-the-badge&logo=linux&logoColor=white&labelColor=0d1028" alt="Linux amd64 | arm64 | armv7">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-ec4899?style=for-the-badge&labelColor=0d1028" alt="AGPL-3.0"></a>
+  <a href="https://t.me/DIGITALVORTEX_team"><img src="https://img.shields.io/badge/Telegram-DIGITALVORTEX__team-26A5E4?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0d1028" alt="Telegram"></a>
 </p>
 
-# C-Tunnel
+<p align="center"><sub>Forked from <a href="https://github.com/CIAUB/C-Tunnel">CIAUB/C-Tunnel</a> · rebuilt and maintained by <a href="https://github.com/DigitalVortex">DigitalVortex</a></sub></p>
+
+# DVX
 
 Перенаправляйте порты с одного сервера в Иране на один или несколько зарубежных серверов (Kharej). Для каждого узла создаются отдельные туннель, маршруты и служба. Настройте оба конца в терминале и следите за связью и трафиком в веб-панели.
 
@@ -20,18 +26,18 @@
 Выполните команды **на обоих серверах**. Нужны Linux с systemd и права root. На обоих концах разрешите порт или IP-протокол выбранного транспорта.
 
 ```bash
-curl -fsSLo install.sh https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/install.sh &&
+curl -fsSLo install.sh https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh &&
   sudo bash install.sh &&
-  sudo ctunnel
+  sudo dvx
 ```
 
 Установщик выбирает последний стабильный выпуск и сверяет файлы с его SHA256SUMS. Чтобы установить именно эту версию, выполните `sudo bash install.sh v2.2.0`.
 
 ## Соединение серверов
 
-1. Откройте `sudo ctunnel` и выберите **Setup Iran**. Укажите метод, IP второго узла и порты для переадресации.
+1. Откройте `sudo dvx` и выберите **Setup Iran**. Укажите метод, IP второго узла и порты для переадресации.
 2. Передайте ссылку настройки по закрытому каналу. На втором сервере выберите **Setup Kharej** и вставьте ссылку.
-3. Проверьте состояние службы и трафик командой `sudo ctunnel status`. Чтобы проверить весь маршрут, подключитесь через перенаправленный порт.
+3. Проверьте состояние службы и трафик командой `sudo dvx status`. Чтобы проверить весь маршрут, подключитесь через перенаправленный порт.
 
 ### Резервные IP-адреса и переключение
 
@@ -51,7 +57,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/ins
 
 Включите **Stream encryption** на обоих узлах. TCP и его вариант с мультиплексированием используют TLS 1.3 с закреплением ключа. Защищённые WS/WSS используют X25519 и ChaCha20-Poly1305 после HTTP Upgrade. WSS сохраняет внешний слой TLS. Сначала настройте принимающую сторону (Иран в обратном режиме, Kharej в прямом), затем импортируйте её ссылку на инициаторе соединения. Ссылка содержит токен туннеля.
 
-Обновляйте оба конца защищённых WS/WSS до 2.2.0 одновременно. При переносе принимающего узла восстановите закрытый файл `/etc/ctunnel/transport-identity.pem` с доступом только для владельца перед импортом резервной копии JSON.
+Обновляйте оба конца защищённых WS/WSS до 2.2.0 одновременно. При переносе принимающего узла восстановите закрытый файл `/etc/dvx/transport-identity.pem` с доступом только для владельца перед импортом резервной копии JSON.
 
 ### Встроенный прокси
 
@@ -59,7 +65,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/ins
 
 ## Веб-панель
 
-В меню `sudo ctunnel` выберите **Web Panel → Start**. Для входа используйте адрес и код, которые напечатает меню. Изначально панель работает по HTTP. Используйте доверенное соединение или настройте HTTPS до ввода кода через публичную сеть.
+В меню `sudo dvx` выберите **Web Panel → Start**. Для входа используйте адрес и код, которые напечатает меню. Изначально панель работает по HTTP. Используйте доверенное соединение или настройте HTTPS до ввода кода через публичную сеть.
 
 ### Обзор
 
@@ -73,11 +79,11 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/ins
 
 На устройстве с интернетом скачайте архив для архитектуры целевого сервера и перенесите его на сервер. Выполните команды в новом каталоге с архивом. В примере используется amd64. Для ARM замените имя файла.
 
-[amd64](https://github.com/CIAUB/C-Tunnel/releases/latest/download/ctunnel-offline-amd64.zip) · [arm64](https://github.com/CIAUB/C-Tunnel/releases/latest/download/ctunnel-offline-arm64.zip) · [armv7](https://github.com/CIAUB/C-Tunnel/releases/latest/download/ctunnel-offline-armv7.zip)
+[amd64](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-amd64.zip) · [arm64](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-arm64.zip) · [armv7](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-armv7.zip)
 
 ```bash
-unzip -q ctunnel-offline-amd64.zip &&
-  sudo bash ctunnel-offline/install.sh
+unzip -q dvx-offline-amd64.zip &&
+  sudo bash dvx-offline/install.sh
 ```
 
 Установщик из архива проверяет SHA256SUMS локально. Если unzip недоступен, распакуйте соответствующий архив tar.gz с помощью tar. Установите необходимые системные утилиты до отключения сервера от сети.
@@ -113,7 +119,7 @@ unzip -q ctunnel-offline-amd64.zip &&
 | Шифрование на скорости ядра | `xfrm-ipsec`, `wireguard` |
 | На другой стороне MikroTik | `gre`, `ipip`, `eoip`, `vxlan`, `wireguard` |
 
-Не уверены? Сначала запустите **0) Connection Test** на иранском сервере (он выведет ссылку `ctunnel-test://`), затем вставьте ссылку на зарубежном сервере. Живая таблица показывает, какой метод сейчас проверяется. Каждый метод получает отметку `ok`, `unstable` или `blocked`; измеряются скорость каждого рабочего метода, MTU пути и скорость TCP, и рекомендуется метод с подходящим MTU:
+Не уверены? Сначала запустите **0) Connection Test** на иранском сервере (он выведет ссылку `dvx-test://`), затем вставьте ссылку на зарубежном сервере. Живая таблица показывает, какой метод сейчас проверяется. Каждый метод получает отметку `ok`, `unstable` или `blocked`; измеряются скорость каждого рабочего метода, MTU пути и скорость TCP, и рекомендуется метод с подходящим MTU:
 
 ```text
 RESULT  FAMILY     METHOD        STATUS    ECHOES  PROGRESS
@@ -199,11 +205,11 @@ TCP upload       431.0 Mbps     4 TCP streams, bytes confirmed by the receiver
 
 #### Сквозное шифрование потоков
 
-Включите **Stream encryption** в CLI или панели на обеих сторонах. Сначала настройте слушателя, затем импортируйте его ссылку на подключающейся стороне. Ссылка содержит токен и публичный отпечаток слушателя. Личный ключ хранится в `/etc/ctunnel/transport-identity.pem`. При переносе слушателя сохраните этот файл.
+Включите **Stream encryption** в CLI или панели на обеих сторонах. Сначала настройте слушателя, затем импортируйте его ссылку на подключающейся стороне. Ссылка содержит токен и публичный отпечаток слушателя. Личный ключ хранится в `/etc/dvx/transport-identity.pem`. При переносе слушателя сохраните этот файл.
 
 Защищённый TCP использует TLS 1.3 и позволяет менять размер начальных записей. Значение `stream_padding=0` отключает разбиение. После HTTP Upgrade защищённые WS/WSS обмениваются временными ключами X25519. ChaCha20-Poly1305 защищает проверку подлинности и данные. WSS сохраняет внешнее шифрование TLS. Для защищённых WS/WSS обновите обе стороны до `v2.2.0`. Задержка рукопожатия по умолчанию равна нулю.
 
-Для WSS через обратный прокси укажите его DNS-имя в **WSS reverse proxy**. Прокси принимает WSS с доверенным сертификатом и пересылает WebSocket Upgrade по пути `/stream` на WS-слушатель C-Tunnel. Клиент проверяет отпечаток слушателя отдельно.
+Для WSS через обратный прокси укажите его DNS-имя в **WSS reverse proxy**. Прокси принимает WSS с доверенным сертификатом и пересылает WebSocket Upgrade по пути `/stream` на WS-слушатель DVX. Клиент проверяет отпечаток слушателя отдельно.
 
 #### QUIC DATAGRAM
 
@@ -322,25 +328,25 @@ TCP upload       431.0 Mbps     4 TCP streams, bytes confirmed by the receiver
 
 | Команда | Описание |
 |---|---|
-| `ctunnel` | Интерактивное меню |
-| `ctunnel status` | Туннели с состоянием и трафиком |
-| `ctunnel up\|restart\|down NAME` | Управление одним туннелем |
-| `ctunnel set-peer NAME NEW_IP` | Сменить IP удалённого сервера на месте (`-all OLD NEW` обновляет все подходящие туннели) |
-| `ctunnel set-profile NAME auto\|eco\|turbo\|hyper` | Сменить профиль производительности и перезапустить |
-| `ctunnel link NAME` | Ссылка настройки, однострочная команда установки и команды MikroTik для другой стороны |
-| `ctunnel apply-link 'ctunnel://…'` | Создать и запустить туннель по ссылке |
-| `ctunnel conntest-server` | Иранская сторона теста соединения, выводит ссылку |
-| `ctunnel conntest 'ctunnel-test://…'` | Зарубежная сторона: какие методы проходят, скорость, рекомендация |
-| `ctunnel conntest -new 'ctunnel-test://…'` | Только методы, новые в 2.0; `-only udp,udpmux` — любой список |
-| `ctunnel linktest HOST` | Задержка, потери и пропускная способность до HOST, например туннельного IP |
-| `ctunnel speedtest-server` | Ответчик для `linktest` (TCP 7711) |
-| `ctunnel optimize` | BBR + fq, буферы сокетов 64 МБ, IP forwarding |
-| `ctunnel restart-all` | Перезапустить все туннели (Manage → Auto Refresh запускает это из cron) |
-| `ctunnel proxy-serve` | Встроенный прокси SOCKS5/HTTP (настраивается в Manage → Built-in Proxy) |
-| `ctunnel agent` | Failover и ответчик бенчмарка туннелей (запускается `ctunnel-agent.service`) |
-| `ctunnel panel` | Запустить веб-панель в текущем терминале |
-| `ctunnel catalog` | Список всех методов |
-| `ctunnel --version` | Показать версию |
+| `dvx` | Интерактивное меню |
+| `dvx status` | Туннели с состоянием и трафиком |
+| `dvx up\|restart\|down NAME` | Управление одним туннелем |
+| `dvx set-peer NAME NEW_IP` | Сменить IP удалённого сервера на месте (`-all OLD NEW` обновляет все подходящие туннели) |
+| `dvx set-profile NAME auto\|eco\|turbo\|hyper` | Сменить профиль производительности и перезапустить |
+| `dvx link NAME` | Ссылка настройки, однострочная команда установки и команды MikroTik для другой стороны |
+| `dvx apply-link 'dvx://…'` | Создать и запустить туннель по ссылке |
+| `dvx conntest-server` | Иранская сторона теста соединения, выводит ссылку |
+| `dvx conntest 'dvx-test://…'` | Зарубежная сторона: какие методы проходят, скорость, рекомендация |
+| `dvx conntest -new 'dvx-test://…'` | Только методы, новые в 2.0; `-only udp,udpmux` — любой список |
+| `dvx linktest HOST` | Задержка, потери и пропускная способность до HOST, например туннельного IP |
+| `dvx speedtest-server` | Ответчик для `linktest` (TCP 7711) |
+| `dvx optimize` | BBR + fq, буферы сокетов 64 МБ, IP forwarding |
+| `dvx restart-all` | Перезапустить все туннели (Manage → Auto Refresh запускает это из cron) |
+| `dvx proxy-serve` | Встроенный прокси SOCKS5/HTTP (настраивается в Manage → Built-in Proxy) |
+| `dvx agent` | Failover и ответчик бенчмарка туннелей (запускается `dvx-agent.service`) |
+| `dvx panel` | Запустить веб-панель в текущем терминале |
+| `dvx catalog` | Список всех методов |
+| `dvx --version` | Показать версию |
 
 </details>
 
@@ -349,25 +355,25 @@ TCP upload       431.0 Mbps     4 TCP streams, bytes confirmed by the receiver
 
 | Путь | Назначение |
 |---|---|
-| `/etc/ctunnel/state.json` | Туннели, порт панели и код входа |
-| `/etc/ctunnel/panel.json` | Сохранённые базовый путь панели, домен и пути к сертификатам |
-| `/etc/ctunnel/proxy.json` | Настройки и учётные данные встроенного прокси |
-| `/etc/ctunnel/transport-identity.pem` | Постоянный ключ слушателя защищённых транспортов |
-| `/etc/ctunnel/tunnels/NAME.env` | Настройки одного туннеля |
-| `/usr/local/lib/ctunnel/ctunnel-kernel` | Создаёт интерфейсы, пробросы портов и IPsec |
-| `ctunnel@NAME.service` | Туннели ядра |
-| `ctunnel-engine@NAME.service` | UDP-Crypt, EoIP и EtherIP |
-| `ctunnel-panel.service` | Веб-панель |
-| `ctunnel-proxy.service` | Встроенный прокси SOCKS5 и HTTP |
-| `ctunnel-agent.service` | Failover и ответчик бенчмарка туннелей (TCP 7719 на туннельных IP) |
-| `/etc/ctunnel/failover/NAME` | Выбранный резервный путь или метод |
-| `/etc/ctunnel/telegram.json` | Настройки уведомлений Telegram (токен бота, chat ID, уведомления) |
-| `/var/log/ctunnel-update.log` | Журнал последнего обновления, запущенного из панели |
+| `/etc/dvx/state.json` | Туннели, порт панели и код входа |
+| `/etc/dvx/panel.json` | Сохранённые базовый путь панели, домен и пути к сертификатам |
+| `/etc/dvx/proxy.json` | Настройки и учётные данные встроенного прокси |
+| `/etc/dvx/transport-identity.pem` | Постоянный ключ слушателя защищённых транспортов |
+| `/etc/dvx/tunnels/NAME.env` | Настройки одного туннеля |
+| `/usr/local/lib/dvx/dvx-kernel` | Создаёт интерфейсы, пробросы портов и IPsec |
+| `dvx@NAME.service` | Туннели ядра |
+| `dvx-engine@NAME.service` | UDP-Crypt, EoIP и EtherIP |
+| `dvx-panel.service` | Веб-панель |
+| `dvx-proxy.service` | Встроенный прокси SOCKS5 и HTTP |
+| `dvx-agent.service` | Failover и ответчик бенчмарка туннелей (TCP 7719 на туннельных IP) |
+| `/etc/dvx/failover/NAME` | Выбранный резервный путь или метод |
+| `/etc/dvx/telegram.json` | Настройки уведомлений Telegram (токен бота, chat ID, уведомления) |
+| `/var/log/dvx-update.log` | Журнал последнего обновления, запущенного из панели |
 
 Журналы:
 
 ```bash
-journalctl -u ctunnel@t1 -u ctunnel-engine@t1 -n 50
+journalctl -u dvx@t1 -u dvx-engine@t1 -n 50
 ```
 
 </details>
@@ -389,8 +395,8 @@ journalctl -u ctunnel@t1 -u ctunnel-engine@t1 -n 50
 <summary>Сборка из исходников</summary>
 
 ```bash
-git clone https://github.com/CIAUB/C-Tunnel.git
-cd C-Tunnel
+git clone https://github.com/DigitalVortex/DVX.git
+cd DVX
 go test ./...
 sudo bash install.sh                  # build and install from this checkout
 bash scripts/build-release.sh 2.2.0   # release assets and SHA256SUMS in dist/
@@ -407,15 +413,23 @@ bash scripts/build-release.sh 2.2.0   # release assets and SHA256SUMS in dist/
 
 ## Лицензия
 
-C-Tunnel — свободное ПО под лицензией [AGPL-3.0](LICENSE). Условия указания авторства и товарного знака — в [NOTICE](NOTICE).
+DVX — свободное ПО под лицензией [AGPL-3.0](LICENSE). Условия указания авторства и товарного знака — в [NOTICE](NOTICE).
 
 Меню Manage (туннели, состояние, проверка состояния, exit health, метрики, автообновление, встроенный прокси, расположение файлов) взято из BackPack:
 **Based on BackPack by Amin Mohammadi (AminMGMT)** — https://github.com/AminMGMT/BackPack
 
-Based on C-Tunnel by CIAUB
+## Авторы
 
+<table>
+<tr>
+<td align="center" width="140"><img src="assets/dvx-logo.png" width="96" alt="DVX logo"></td>
+<td>Разработано <b>DigitalVortex</b>. DVX — форк <b>C-Tunnel</b> от CIAUB, переименованный и с новым брендингом согласно NOTICE лицензии AGPL-3.0.</td>
+</tr>
+</table>
+
+Based on C-Tunnel by CIAUB
 https://github.com/CIAUB/C-Tunnel
 
 ## Сообщество
 
-[Telegram](https://t.me/CiAUB_CH) · [GitHub Issues](https://github.com/CIAUB/C-Tunnel/issues) · [NOWPayments](https://nowpayments.io/embeds/donation-widget?api_key=8373139c-0aec-4e38-b34c-88dd005cfc1c)
+[Telegram](https://t.me/DIGITALVORTEX_team) · [GitHub Issues](https://github.com/DigitalVortex/DVX/issues) · [Спонсор: NetGuard DNS](https://netguard.ir/new-site/)

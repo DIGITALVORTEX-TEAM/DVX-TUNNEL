@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/socks"
+	"dvx/pkg/socks"
 )
 
 func startProxy(t *testing.T, c Config) context.CancelFunc {

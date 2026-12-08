@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"math"
 
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/catalog"
 )
 
 // BytesPerGB is 1 GiB (1024^3 bytes), matching panel and bot traffic formatting.

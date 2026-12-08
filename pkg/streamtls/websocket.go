@@ -27,7 +27,7 @@ import (
 )
 
 const (
-	wsDomain      = "c-tunnel/websocket/v1/"
+	wsDomain      = "dvx/websocket/v1/"
 	wsEphemeral   = 32
 	wsMaxResponse = 8 << 10
 )

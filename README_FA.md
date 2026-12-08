@@ -1,17 +1,23 @@
-<p align="center"><img src="assets/ctunnel-hero.svg" alt="C-Tunnel" width="960"></p>
+<p align="center">
+  <a href="https://github.com/DigitalVortex/DVX"><img src="assets/dvx-hero.svg" alt="DVX — DigitalVortex Tunnel" width="960"></a>
+</p>
+
+<h3 align="center">تانل سریع و رمزنگاری‌شده ایران ⇄ خارج با پنل وب زنده</h3>
 
 <p align="center"><a href="README.md">English</a> · <b>فارسی</b> · <a href="README_RU.md">Русский</a></p>
 
 <p align="center">
-  <a href="https://github.com/CIAUB/C-Tunnel/releases/latest"><img src="https://img.shields.io/github/v/release/CIAUB/C-Tunnel?color=b91c1c&label=release" alt="Release"></a>
-  <a href="https://github.com/CIAUB/C-Tunnel/actions/workflows/ci.yml"><img src="https://github.com/CIAUB/C-Tunnel/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white" alt="Go 1.26">
-  <img src="https://img.shields.io/badge/Linux-amd64%20%7C%20arm64%20%7C%20armv7-333?logo=linux&logoColor=white" alt="Linux amd64 | arm64 | armv7">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-525252" alt="AGPL-3.0"></a>
-  <a href="https://t.me/CiAUB_CH"><img src="https://img.shields.io/badge/Telegram-@CiAUB__CH-26A5E4?logo=telegram&logoColor=white" alt="Telegram"></a>
+  <a href="https://github.com/DigitalVortex/DVX/releases/latest"><img src="https://img.shields.io/github/v/release/DigitalVortex/DVX?style=for-the-badge&color=22d3ee&labelColor=0d1028&label=release" alt="Release"></a>
+  <a href="https://github.com/DigitalVortex/DVX/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DigitalVortex/DVX/ci.yml?style=for-the-badge&labelColor=0d1028&label=CI" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Go-1.26-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=0d1028" alt="Go 1.26">
+  <img src="https://img.shields.io/badge/Linux-amd64%20%7C%20arm64%20%7C%20armv7-a78bfa?style=for-the-badge&logo=linux&logoColor=white&labelColor=0d1028" alt="Linux amd64 | arm64 | armv7">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-ec4899?style=for-the-badge&labelColor=0d1028" alt="AGPL-3.0"></a>
+  <a href="https://t.me/DIGITALVORTEX_team"><img src="https://img.shields.io/badge/Telegram-DIGITALVORTEX__team-26A5E4?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0d1028" alt="Telegram"></a>
 </p>
 
-# C-Tunnel
+<p align="center"><sub>Forked from <a href="https://github.com/CIAUB/C-Tunnel">CIAUB/C-Tunnel</a> · rebuilt and maintained by <a href="https://github.com/DigitalVortex">DigitalVortex</a></sub></p>
+
+# DVX
 
 با یک سرور ایران، پورت‌ها را به یک یا چند سرور خارج هدایت کنید. هر اتصال تونل، مسیر و سرویس خودش را دارد. دو سمت را از ترمینال راه بیندازید و اتصال و ترافیک را در پنل وب ببینید.
 
@@ -20,20 +26,20 @@
 روی **هر دو سرور** اجرا کنید. به لینوکس با systemd و دسترسی root نیاز دارید. پورت یا پروتکل IP روش انتخابی را در فایروال هر دو سمت باز کنید.
 
 ```bash
-curl -fsSLo install.sh https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/install.sh &&
+curl -fsSLo install.sh https://raw.githubusercontent.com/DigitalVortex/DVX/main/install.sh &&
   sudo bash install.sh &&
-  sudo ctunnel
+  sudo dvx
 ```
 
 نصاب آخرین انتشار پایدار را می‌گیرد و فایل‌ها را با SHA256SUMS همان انتشار می‌سنجد. برای نصب همین نسخه، `sudo bash install.sh v2.2.0` را اجرا کنید.
 
 ## اتصال دو سرور
 
-۱. در منوی `sudo ctunnel` گزینهٔ **Setup Iran** را انتخاب کنید. روش اتصال، IP سرور مقابل و پورت‌های موردنیاز را وارد کنید.
+۱. در منوی `sudo dvx` گزینهٔ **Setup Iran** را انتخاب کنید. روش اتصال، IP سرور مقابل و پورت‌های موردنیاز را وارد کنید.
 
 ۲. لینک راه‌اندازی را خصوصی منتقل کنید. روی سرور دوم، **Setup Kharej** را انتخاب کنید و لینک را وارد کنید.
 
-۳. با `sudo ctunnel status` وضعیت سرویس و ترافیک را ببینید. برای آزمایش کل مسیر، از یکی از پورت‌های هدایت‌شده استفاده کنید.
+۳. با `sudo dvx status` وضعیت سرویس و ترافیک را ببینید. برای آزمایش کل مسیر، از یکی از پورت‌های هدایت‌شده استفاده کنید.
 
 ### IPهای جایگزین و تغییر خودکار مسیر
 
@@ -53,7 +59,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/ins
 
 گزینهٔ **Stream encryption** را در هر دو سمت فعال کنید. TCP و نسخهٔ mux آن از TLS 1.3 با کلید تثبیت‌شده استفاده می‌کنند. WS/WSS محافظت‌شده بعد از HTTP Upgrade از X25519 و ChaCha20-Poly1305 استفاده می‌کند و WSS لایهٔ TLS بیرونی را هم نگه می‌دارد. ابتدا سمت شنونده را بسازید (ایران در حالت معکوس، خارج در حالت مستقیم). لینک آن حاوی توکن تونل است و باید در سمت آغازگر اتصال وارد شود.
 
-هر دو سمت WS/WSS محافظت‌شده را هم‌زمان به ۲.۲.۰ ارتقا دهید. هنگام انتقال شنونده، پیش از وارد کردن پشتیبان JSON، فایل خصوصی `/etc/ctunnel/transport-identity.pem` را با دسترسی محدود به مالک بازیابی کنید.
+هر دو سمت WS/WSS محافظت‌شده را هم‌زمان به ۲.۲.۰ ارتقا دهید. هنگام انتقال شنونده، پیش از وارد کردن پشتیبان JSON، فایل خصوصی `/etc/dvx/transport-identity.pem` را با دسترسی محدود به مالک بازیابی کنید.
 
 ### پراکسی داخلی
 
@@ -61,7 +67,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/ins
 
 ## پنل وب
 
-در منوی `sudo ctunnel`، **Web Panel → Start** را بزنید. با نشانی و کدی که منو نمایش می‌دهد وارد شوید. پنل ابتدا با HTTP فعال می‌شود. برای ورود از شبکهٔ عمومی، ابتدا HTTPS را تنظیم کنید یا از یک اتصال مورداعتماد استفاده کنید.
+در منوی `sudo dvx`، **Web Panel → Start** را بزنید. با نشانی و کدی که منو نمایش می‌دهد وارد شوید. پنل ابتدا با HTTP فعال می‌شود. برای ورود از شبکهٔ عمومی، ابتدا HTTPS را تنظیم کنید یا از یک اتصال مورداعتماد استفاده کنید.
 
 ### نمای کلی
 
@@ -75,11 +81,11 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/CIAUB/C-Tunnel/main/ins
 
 روی دستگاهی با اینترنت، بستهٔ معماری سرور را بگیرید و به سرور منتقل کنید. دستورها را در پوشه‌ای تازه که فقط فایل ZIP در آن است اجرا کنید. مثال برای amd64 است؛ برای ARM نام فایل را تغییر دهید.
 
-[amd64](https://github.com/CIAUB/C-Tunnel/releases/latest/download/ctunnel-offline-amd64.zip) · [arm64](https://github.com/CIAUB/C-Tunnel/releases/latest/download/ctunnel-offline-arm64.zip) · [armv7](https://github.com/CIAUB/C-Tunnel/releases/latest/download/ctunnel-offline-armv7.zip)
+[amd64](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-amd64.zip) · [arm64](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-arm64.zip) · [armv7](https://github.com/DigitalVortex/DVX/releases/latest/download/dvx-offline-armv7.zip)
 
 ```bash
-unzip -q ctunnel-offline-amd64.zip &&
-  sudo bash ctunnel-offline/install.sh
+unzip -q dvx-offline-amd64.zip &&
+  sudo bash dvx-offline/install.sh
 ```
 
 نصاب داخل بسته SHA256SUMS را محلی بررسی می‌کند. اگر unzip ندارید، بستهٔ tar.gz همان معماری را با tar باز کنید. ابزارهای سیستمی موردنیاز را پیش از قطع اینترنت نصب کنید.
@@ -115,7 +121,7 @@ unzip -q ctunnel-offline-amd64.zip &&
 | رمزنگاری با سرعت کرنل | `xfrm-ipsec`، `wireguard` |
 | طرف مقابل میکروتیک است | `gre`، `ipip`، `eoip`، `vxlan`، `wireguard` |
 
-مطمئن نیستید؟ اول روی سرور ایران **0) Connection Test** را بزنید (یک لینک `ctunnel-test://` می‌دهد)، بعد روی سرور خارج لینک را بچسبانید. یک جدول زنده نشان می‌دهد کدام روش در حال تست است. کنار هر روش `ok`، `unstable` یا `blocked` نوشته می‌شود، سرعت هر روشِ سالم، MTU مسیر و سرعت TCP اندازه گرفته می‌شود و بهترین روش با MTU مناسبش پیشنهاد می‌شود:
+مطمئن نیستید؟ اول روی سرور ایران **0) Connection Test** را بزنید (یک لینک `dvx-test://` می‌دهد)، بعد روی سرور خارج لینک را بچسبانید. یک جدول زنده نشان می‌دهد کدام روش در حال تست است. کنار هر روش `ok`، `unstable` یا `blocked` نوشته می‌شود، سرعت هر روشِ سالم، MTU مسیر و سرعت TCP اندازه گرفته می‌شود و بهترین روش با MTU مناسبش پیشنهاد می‌شود:
 
 ```text
 RESULT  FAMILY     METHOD        STATUS    ECHOES  PROGRESS
@@ -199,13 +205,13 @@ TCP upload       431.0 Mbps     4 TCP streams, bytes confirmed by the receiver
 
 برای TCP، WS، WSS، حالت‌های mux یا حامل TCP/WS در TUN، گزینهٔ **Stream encryption** را در پنل یا CLI فعال کنید. این گزینه به‌طور پیش‌فرض خاموش است. آن را در هر دو سمت فعال کنید. در صورت امکان از شنونده (ایران در حالت معکوس، خارج در حالت مستقیم) شروع کنید و لینک را در اتصال‌گیرنده وارد کنید. اگر ابتدا اتصال‌گیرنده را بسازید، تا دریافت لینک برگشتی شنونده منتظر می‌ماند. لینک حاوی توکن تانل و اثر انگشت عمومی شنونده است. آن را از مسیر مورد اعتماد منتقل کنید.
 
-کلید خصوصی شنونده در `/etc/ctunnel/transport-identity.pem` ذخیره می‌شود. برای حفظ اثر انگشت هنگام جابه‌جایی شنونده، از فایل نسخهٔ پشتیبان خصوصی بگیرید. پس از تغییر کلید، لینک تازهٔ شنونده را در سمت اتصال‌گیرنده وارد کنید.
+کلید خصوصی شنونده در `/etc/dvx/transport-identity.pem` ذخیره می‌شود. برای حفظ اثر انگشت هنگام جابه‌جایی شنونده، از فایل نسخهٔ پشتیبان خصوصی بگیرید. پس از تغییر کلید، لینک تازهٔ شنونده را در سمت اتصال‌گیرنده وارد کنید.
 
 TCP محافظت‌شده از TLS 1.3 استفاده می‌کند و می‌تواند تعداد محدودی از نوشتن‌های ابتدایی را به قطعات کوچک‌تر تقسیم کند. گزینهٔ **Early TCP chunk variation** با همان فیلد قبلی `stream_padding` اندازهٔ قطعات را تغییر می‌دهد، بدون اینکه بایتی برای padding اضافه کند. مقدار `0` قطعه‌بندی را خاموش می‌کند. پروتکل TLS و قالب فریم‌های محافظت‌شده با بیلدهای قبلیِ دارای TLS سازگار می‌مانند.
 
-WS و WSS محافظت‌شده ابتدا Upgrade معمول HTTP را انجام می‌دهند و سپس سهم عمومی موقت X25519 را ردوبدل می‌کنند. شنوندهٔ C-Tunnel پیش از اثبات توکن از سوی اتصال‌گیرنده، هویت پین‌شدهٔ خود را اثبات می‌کند. رکوردهای داده با ChaCha20-Poly1305 محافظت می‌شوند. **Encrypted padding** در صورت فعال‌بودن، تا سقف تعیین‌شده بایت padding درون فریم‌ها قرار می‌دهد. برای WS/WSS محافظت‌شده هر دو سمت را به `v2.2.0` ارتقا دهید. با خاموش‌بودن رمزنگاری جریان، اتصال از قالب قبلی استفاده می‌کند.
+WS و WSS محافظت‌شده ابتدا Upgrade معمول HTTP را انجام می‌دهند و سپس سهم عمومی موقت X25519 را ردوبدل می‌کنند. شنوندهٔ DVX پیش از اثبات توکن از سوی اتصال‌گیرنده، هویت پین‌شدهٔ خود را اثبات می‌کند. رکوردهای داده با ChaCha20-Poly1305 محافظت می‌شوند. **Encrypted padding** در صورت فعال‌بودن، تا سقف تعیین‌شده بایت padding درون فریم‌ها قرار می‌دهد. برای WS/WSS محافظت‌شده هر دو سمت را به `v2.2.0` ارتقا دهید. با خاموش‌بودن رمزنگاری جریان، اتصال از قالب قبلی استفاده می‌کند.
 
-برای WSS پشت پراکسی معکوس، نام DNS و در صورت نیاز پورت پراکسی را در **WSS reverse proxy** وارد کنید. پورت پیش‌فرض `443` است. پراکسی باید WSS را با گواهی معتبر ارائه کند و Upgrade مسیر `/stream` را با WS به شنونده بفرستد. حتی اگر TLS بیرونی در پراکسی پایان یابد، حفاظت WebSocket هویت شنوندهٔ C-Tunnel را با اثر انگشت عمومی او تأیید می‌کند. WSS مستقیم گواهی TLS شنونده را هم با همان اثر انگشت می‌سنجد.
+برای WSS پشت پراکسی معکوس، نام DNS و در صورت نیاز پورت پراکسی را در **WSS reverse proxy** وارد کنید. پورت پیش‌فرض `443` است. پراکسی باید WSS را با گواهی معتبر ارائه کند و Upgrade مسیر `/stream` را با WS به شنونده بفرستد. حتی اگر TLS بیرونی در پراکسی پایان یابد، حفاظت WebSocket هویت شنوندهٔ DVX را با اثر انگشت عمومی او تأیید می‌کند. WSS مستقیم گواهی TLS شنونده را هم با همان اثر انگشت می‌سنجد.
 
 پیش‌فرض **Optional handshake jitter** برابر `0` میلی‌ثانیه است و فعال‌کردن آن می‌تواند تأخیر ایجاد کند. زمان‌بندی بسته‌ها، حجم ترافیک و فرادادهٔ پروتکل بیرونی همچنان قابل مشاهده‌اند.
 
@@ -330,25 +336,25 @@ WS و WSS محافظت‌شده ابتدا Upgrade معمول HTTP را انجا
 
 | دستور | کار |
 |---|---|
-| `ctunnel` | منوی تعاملی |
-| `ctunnel status` | لیست تانل‌ها با وضعیت و ترافیک |
-| `ctunnel up\|restart\|down NAME` | کنترل یک تانل |
-| `ctunnel set-peer NAME NEW_IP` | تغییر درجای IP سرور مقابل (`-all OLD NEW` همه‌ی تانل‌های منطبق را عوض می‌کند) |
-| `ctunnel set-profile NAME auto\|eco\|turbo\|hyper` | تغییر پروفایل کارایی و ری‌استارت |
-| `ctunnel link NAME` | لینک راه‌اندازی، دستور نصب یک‌خطی و دستورهای میکروتیک برای طرف مقابل |
-| `ctunnel apply-link 'ctunnel://…'` | ساختن و روشن کردن تانل از روی لینک |
-| `ctunnel conntest-server` | سمت ایران تست اتصال؛ لینک تست را چاپ می‌کند |
-| `ctunnel conntest 'ctunnel-test://…'` | سمت خارج: کدام روش‌ها رد می‌شوند، سرعت و پیشنهاد |
-| `ctunnel conntest -new 'ctunnel-test://…'` | فقط روش‌های جدید نسخه‌ی ۲.۰؛ با `-only udp,udpmux` هر فهرست دلخواه |
-| `ctunnel linktest HOST` | پینگ، loss و سرعت تا HOST، مثلاً IP تانل |
-| `ctunnel speedtest-server` | پاسخ‌دهنده برای `linktest` (TCP 7711) |
-| `ctunnel optimize` | BBR + fq، بافر سوکت ۶۴ مگابایتی و IP forwarding |
-| `ctunnel restart-all` | ری‌استارت همه‌ی تانل‌ها (Manage → Auto Refresh این را با cron اجرا می‌کند) |
-| `ctunnel proxy-serve` | پروکسی داخلی SOCKS5/HTTP (Manage → Built-in Proxy راهش می‌اندازد) |
-| `ctunnel agent` | Failover و پاسخ‌دهنده‌ی بنچمارک تانل (`ctunnel-agent.service` اجرایش می‌کند) |
-| `ctunnel panel` | اجرای پنل وب در پیش‌زمینه |
-| `ctunnel catalog` | لیست همه‌ی روش‌ها |
-| `ctunnel --version` | نمایش نسخه |
+| `dvx` | منوی تعاملی |
+| `dvx status` | لیست تانل‌ها با وضعیت و ترافیک |
+| `dvx up\|restart\|down NAME` | کنترل یک تانل |
+| `dvx set-peer NAME NEW_IP` | تغییر درجای IP سرور مقابل (`-all OLD NEW` همه‌ی تانل‌های منطبق را عوض می‌کند) |
+| `dvx set-profile NAME auto\|eco\|turbo\|hyper` | تغییر پروفایل کارایی و ری‌استارت |
+| `dvx link NAME` | لینک راه‌اندازی، دستور نصب یک‌خطی و دستورهای میکروتیک برای طرف مقابل |
+| `dvx apply-link 'dvx://…'` | ساختن و روشن کردن تانل از روی لینک |
+| `dvx conntest-server` | سمت ایران تست اتصال؛ لینک تست را چاپ می‌کند |
+| `dvx conntest 'dvx-test://…'` | سمت خارج: کدام روش‌ها رد می‌شوند، سرعت و پیشنهاد |
+| `dvx conntest -new 'dvx-test://…'` | فقط روش‌های جدید نسخه‌ی ۲.۰؛ با `-only udp,udpmux` هر فهرست دلخواه |
+| `dvx linktest HOST` | پینگ، loss و سرعت تا HOST، مثلاً IP تانل |
+| `dvx speedtest-server` | پاسخ‌دهنده برای `linktest` (TCP 7711) |
+| `dvx optimize` | BBR + fq، بافر سوکت ۶۴ مگابایتی و IP forwarding |
+| `dvx restart-all` | ری‌استارت همه‌ی تانل‌ها (Manage → Auto Refresh این را با cron اجرا می‌کند) |
+| `dvx proxy-serve` | پروکسی داخلی SOCKS5/HTTP (Manage → Built-in Proxy راهش می‌اندازد) |
+| `dvx agent` | Failover و پاسخ‌دهنده‌ی بنچمارک تانل (`dvx-agent.service` اجرایش می‌کند) |
+| `dvx panel` | اجرای پنل وب در پیش‌زمینه |
+| `dvx catalog` | لیست همه‌ی روش‌ها |
+| `dvx --version` | نمایش نسخه |
 
 </details>
 
@@ -357,25 +363,25 @@ WS و WSS محافظت‌شده ابتدا Upgrade معمول HTTP را انجا
 
 | مسیر | کاربرد |
 |---|---|
-| `/etc/ctunnel/state.json` | تانل‌ها، پورت پنل و کد ورود |
-| `/etc/ctunnel/panel.json` | مسیر پنل، دامنه و مسیر گواهی‌های ذخیره‌شده |
-| `/etc/ctunnel/proxy.json` | تنظیمات و اعتبارنامهٔ پروکسی داخلی |
-| `/etc/ctunnel/transport-identity.pem` | هویت پایدار شنونده برای ترنسپورت‌های محافظت‌شده |
-| `/etc/ctunnel/tunnels/NAME.env` | تنظیمات یک تانل |
-| `/usr/local/lib/ctunnel/ctunnel-kernel` | ساخت اینترفیس‌ها، فوروارد پورت و IPsec |
-| `ctunnel@NAME.service` | تانل‌های کرنلی |
-| `ctunnel-engine@NAME.service` | UDP-Crypt، EoIP و EtherIP |
-| `ctunnel-panel.service` | پنل وب |
-| `ctunnel-proxy.service` | پروکسی داخلی SOCKS5 و HTTP |
-| `ctunnel-agent.service` | Failover و پاسخ‌دهنده‌ی بنچمارک تانل (TCP 7719 روی IPهای تانل) |
-| `/etc/ctunnel/failover/NAME` | مسیر جایگزین یا روش پشتیبان انتخاب‌شده |
-| `/etc/ctunnel/telegram.json` | تنظیمات هشدار تلگرام (توکن بات، Chat ID، هشدارها) |
-| `/var/log/ctunnel-update.log` | لاگ آخرین آپدیتی که از پنل شروع شده |
+| `/etc/dvx/state.json` | تانل‌ها، پورت پنل و کد ورود |
+| `/etc/dvx/panel.json` | مسیر پنل، دامنه و مسیر گواهی‌های ذخیره‌شده |
+| `/etc/dvx/proxy.json` | تنظیمات و اعتبارنامهٔ پروکسی داخلی |
+| `/etc/dvx/transport-identity.pem` | هویت پایدار شنونده برای ترنسپورت‌های محافظت‌شده |
+| `/etc/dvx/tunnels/NAME.env` | تنظیمات یک تانل |
+| `/usr/local/lib/dvx/dvx-kernel` | ساخت اینترفیس‌ها، فوروارد پورت و IPsec |
+| `dvx@NAME.service` | تانل‌های کرنلی |
+| `dvx-engine@NAME.service` | UDP-Crypt، EoIP و EtherIP |
+| `dvx-panel.service` | پنل وب |
+| `dvx-proxy.service` | پروکسی داخلی SOCKS5 و HTTP |
+| `dvx-agent.service` | Failover و پاسخ‌دهنده‌ی بنچمارک تانل (TCP 7719 روی IPهای تانل) |
+| `/etc/dvx/failover/NAME` | مسیر جایگزین یا روش پشتیبان انتخاب‌شده |
+| `/etc/dvx/telegram.json` | تنظیمات هشدار تلگرام (توکن بات، Chat ID، هشدارها) |
+| `/var/log/dvx-update.log` | لاگ آخرین آپدیتی که از پنل شروع شده |
 
 لاگ:
 
 ```bash
-journalctl -u ctunnel@t1 -u ctunnel-engine@t1 -n 50
+journalctl -u dvx@t1 -u dvx-engine@t1 -n 50
 ```
 
 </details>
@@ -397,8 +403,8 @@ journalctl -u ctunnel@t1 -u ctunnel-engine@t1 -n 50
 <summary>ساخت از سورس</summary>
 
 ```bash
-git clone https://github.com/CIAUB/C-Tunnel.git
-cd C-Tunnel
+git clone https://github.com/DigitalVortex/DVX.git
+cd DVX
 go test ./...
 sudo bash install.sh                  # build and install from this checkout
 bash scripts/build-release.sh 2.2.0   # release assets and SHA256SUMS in dist/
@@ -415,15 +421,23 @@ bash scripts/build-release.sh 2.2.0   # release assets and SHA256SUMS in dist/
 
 ## لایسنس
 
-C-Tunnel نرم‌افزار آزاد با لایسنس [AGPL-3.0](LICENSE) است. شرایط ذکر منبع و نام تجاری در [NOTICE](NOTICE) آمده است.
+DVX نرم‌افزار آزاد با لایسنس [AGPL-3.0](LICENSE) است. شرایط ذکر منبع و نام تجاری در [NOTICE](NOTICE) آمده است.
 
 بخش منیج (تانل‌ها، وضعیت، هلث‌چک، Exit Health، متریک‌ها، ری‌استارت خودکار، پروکسی داخلی و مسیر فایل‌ها) از بک‌پک برداشته شده است:
 **Based on BackPack by Amin Mohammadi (AminMGMT)** — https://github.com/AminMGMT/BackPack
 
-Based on C-Tunnel by CIAUB
+## منبع و سازندگان
 
+<table>
+<tr>
+<td align="center" width="140"><img src="assets/dvx-logo.png" width="96" alt="DVX logo"></td>
+<td>ساخته‌شده توسط <b>DigitalVortex</b>. پروژهٔ DVX فورکی از <b>C-Tunnel</b> ساختهٔ CIAUB است که طبق NOTICE لایسنس AGPL-3.0 با نام و برند جدید منتشر شده است.</td>
+</tr>
+</table>
+
+Based on C-Tunnel by CIAUB
 https://github.com/CIAUB/C-Tunnel
 
 ## ارتباط
 
-[Telegram](https://t.me/CiAUB_CH) · [GitHub Issues](https://github.com/CIAUB/C-Tunnel/issues) · [NOWPayments](https://nowpayments.io/embeds/donation-widget?api_key=8373139c-0aec-4e38-b34c-88dd005cfc1c)
+[Telegram](https://t.me/DIGITALVORTEX_team) · [GitHub Issues](https://github.com/DigitalVortex/DVX/issues) · [اسپانسر: NetGuard DNS](https://netguard.ir/new-site/)

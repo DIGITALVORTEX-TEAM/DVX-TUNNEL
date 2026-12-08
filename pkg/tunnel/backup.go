@@ -2,7 +2,7 @@ package tunnel
 
 import (
 	"bytes"
-	"ctunnel/pkg/streamtls"
+	"dvx/pkg/streamtls"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -11,13 +11,13 @@ import (
 	"strings"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/version"
+	"dvx/pkg/catalog"
+	"dvx/pkg/version"
 )
 
 const (
-	BackupFormatV1  = "ctunnel-backup/1"
-	BackupFormatV2  = "ctunnel-backup/2"
+	BackupFormatV1  = "dvx-backup/1"
+	BackupFormatV2  = "dvx-backup/2"
 	MaxBackupBytes  = 4 << 20
 	MaxBackupTunnel = 256
 )
@@ -56,7 +56,7 @@ type RestoreResult struct {
 }
 
 // CreateBackup checkpoints live tunnel traffic and encodes all tunnels plus
-// their persistent cumulative traffic counters into a ctunnel-backup/2 JSON blob.
+// their persistent cumulative traffic counters into a dvx-backup/2 JSON blob.
 func CreateBackup(storeDir string) ([]byte, BackupFile, error) {
 	st, err := catalog.LoadStore(storeDir)
 	if err != nil {
@@ -93,7 +93,7 @@ func CreateBackup(storeDir string) ([]byte, BackupFile, error) {
 	return data, bf, nil
 }
 
-// ParseBackup decodes and validates a ctunnel-backup/1 or ctunnel-backup/2 file.
+// ParseBackup decodes and validates a dvx-backup/1 or dvx-backup/2 file.
 func ParseBackup(data []byte) (BackupFile, error) {
 	if len(data) == 0 || len(data) > MaxBackupBytes {
 		return BackupFile{}, errors.New("backup file is empty or exceeds size limit")
@@ -102,7 +102,7 @@ func ParseBackup(data []byte) (BackupFile, error) {
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&bf); err != nil {
-		return BackupFile{}, errors.New("not a valid C-Tunnel backup file")
+		return BackupFile{}, errors.New("not a valid DVX backup file")
 	}
 	if err := dec.Decode(new(any)); err != io.EOF {
 		return BackupFile{}, errors.New("backup file contains trailing data")

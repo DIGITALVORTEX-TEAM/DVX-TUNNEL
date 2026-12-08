@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/health"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/health"
+	"dvx/pkg/tunnel"
 )
 
 const (
@@ -29,7 +29,7 @@ const (
 	// the charts, whether or not a browser has the panel open (as BackPack does).
 	telemetryEvery = 4 * time.Second
 	// trafficCheckpointEvery bounds what a power cut can lose from the saved
-	// traffic totals; a clean stop or reboot saves them in ctunnel-kernel down.
+	// traffic totals; a clean stop or reboot saves them in dvx-kernel down.
 	trafficCheckpointEvery = time.Minute
 )
 
@@ -280,14 +280,14 @@ func (s *Server) handleBackup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="ctunnel-backup-%s.json"`, b.Created.Format("20060102-150405")))
+	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="dvx-backup-%s.json"`, b.Created.Format("20060102-150405")))
 	w.Header().Set("Cache-Control", "no-store")
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write(raw)
 }
 
 // handleRestore imports tunnels and their persistent traffic accounting from a
-// ctunnel-backup/1 or ctunnel-backup/2 JSON payload. By default existing
+// dvx-backup/1 or dvx-backup/2 JSON payload. By default existing
 // same-name tunnels are left untouched; pass ?overwrite=1 to replace them.
 func (s *Server) handleRestore(w http.ResponseWriter, r *http.Request) {
 	raw, err := io.ReadAll(r.Body)

@@ -1,3 +1,18 @@
+DVX (DigitalVortex Tunnel)
+Copyright (C) 2026 DigitalVortex
+https://github.com/DigitalVortex/DVX
+
+DVX is a modified version of C-Tunnel, renamed and rebranded as required by
+the trademark term below. Modifications by DigitalVortex are licensed under
+the same GNU Affero General Public License v3.0 (AGPL-3.0).
+
+  Based on C-Tunnel by CIAUB
+  https://github.com/CIAUB/C-Tunnel
+
+================================================================================
+Original NOTICE of C-Tunnel (kept unaltered)
+================================================================================
+
 C-Tunnel
 Copyright (C) 2026 CIAUB. All rights reserved.
 https://github.com/CIAUB/C-Tunnel

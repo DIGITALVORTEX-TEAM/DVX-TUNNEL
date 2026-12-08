@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/catalog"
 )
 
 func withTempTrafficDir(t *testing.T) {

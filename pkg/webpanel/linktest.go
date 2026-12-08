@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/conntest"
-	"ctunnel/pkg/speedtest"
+	"dvx/pkg/catalog"
+	"dvx/pkg/conntest"
+	"dvx/pkg/speedtest"
 )
 
 const (

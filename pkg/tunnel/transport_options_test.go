@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"ctunnel/pkg/catalog"
+	"dvx/pkg/catalog"
 )
 
-func TestAdaptiveFECTunnelOptions(t *testing.T) {
+func TestAdaptiveFEDVXOptions(t *testing.T) {
 	tc := iranTunnel("game-fec", "203.0.113.2")
 	if err := Normalize(&tc, nil); err != nil {
 		t.Fatal(err)
@@ -71,7 +71,7 @@ func transportOptionsPeer(t *testing.T, tc catalog.TunnelConfig) catalog.TunnelC
 	if err != nil {
 		t.Fatal(err)
 	}
-	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(link, "ctunnel://"))
+	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(link, "dvx://"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -110,7 +110,7 @@ func TestMultiIPSetupAndEnv(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := catalog.DecodeSetupLink("ctunnel://" + base64.RawURLEncoding.EncodeToString(raw)); err == nil {
+	if _, err := catalog.DecodeSetupLink("dvx://" + base64.RawURLEncoding.EncodeToString(raw)); err == nil {
 		t.Fatal("unversioned multi-IP setup accepted")
 	}
 }
@@ -160,7 +160,7 @@ func TestRealClientIPSetupAndEnv(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := catalog.DecodeSetupLink("ctunnel://" + base64.RawURLEncoding.EncodeToString(raw)); err == nil {
+		if _, err := catalog.DecodeSetupLink("dvx://" + base64.RawURLEncoding.EncodeToString(raw)); err == nil {
 			t.Fatalf("%s accepted a flat opt-in link", method)
 		}
 	}
@@ -175,7 +175,7 @@ func TestRealClientIPSetupAndEnv(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(link, "ctunnel://"))
+	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(link, "dvx://"))
 	if err != nil || strings.Contains(string(raw), "send_real_client_ip") {
 		t.Fatal("default setup link must omit opt-in")
 	}

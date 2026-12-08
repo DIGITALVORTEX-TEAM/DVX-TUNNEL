@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/notify"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/notify"
+	"dvx/pkg/tunnel"
 )
 
 func signWebAppInitData(botToken string, userID int64, authDate time.Time) string {
@@ -150,8 +150,8 @@ func TestQuotaEndpointsAndBackupTrafficPersistence(t *testing.T) {
 	}
 	bkRaw, _ := io.ReadAll(bkRes.Body)
 	bkRes.Body.Close()
-	if !strings.Contains(string(bkRaw), `"ctunnel-backup/2"`) {
-		t.Fatalf("expected ctunnel-backup/2, got: %s", string(bkRaw))
+	if !strings.Contains(string(bkRaw), `"dvx-backup/2"`) {
+		t.Fatalf("expected dvx-backup/2, got: %s", string(bkRaw))
 	}
 
 	// 1. Manual start triggers Quota Override.

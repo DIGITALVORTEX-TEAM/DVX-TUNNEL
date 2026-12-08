@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"ctunnel/pkg/catalog"
-	"ctunnel/pkg/tunnel"
+	"dvx/pkg/catalog"
+	"dvx/pkg/tunnel"
 )
 
 func TestTelemetryRatesHistoryAndReset(t *testing.T) {
@@ -71,7 +71,7 @@ func TestVersionComparisonAndCache(t *testing.T) {
 	calls := 0
 	fetchLatestRelease = func() (releaseResponse, error) {
 		calls++
-		return releaseResponse{TagName: "v9.9.9", HTMLURL: "https://github.com/CIAUB/C-Tunnel/releases/tag/v9.9.9"}, nil
+		return releaseResponse{TagName: "v9.9.9", HTMLURL: "https://github.com/DigitalVortex/DVX/releases/tag/v9.9.9"}, nil
 	}
 	s := &Server{}
 	first := s.versionStatus()

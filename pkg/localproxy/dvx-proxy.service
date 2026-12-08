@@ -1,0 +1,16 @@
+[Unit]
+Description=DVX built-in SOCKS5/HTTP proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=15s
+ExecStart=/usr/local/bin/dvx proxy-serve
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target
