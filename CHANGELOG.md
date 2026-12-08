@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.2.1]
+
+### Fixed
+
+- The installer no longer stops with `'/usr/local/bin/dvx' and '/usr/local/bin/dvx' are the same file`; it removes the old `c-tunnel` alias instead.
+
+### Changed
+
+- The web panel and its favicon show the DVX logo.
+- README screenshots show DVX and the NetGuard DNS sponsor.
+
 ## [2.2.0]
 
 > **First DVX release.** DVX is C-Tunnel 2.2.0 renamed and rebranded by DigitalVortex: commands, services and setup links now use `dvx`, installs come from [DIGITALVORTEX-TEAM/DVX-TUNNEL](https://github.com/DIGITALVORTEX-TEAM/DVX-TUNNEL), and the sponsor slot shows NetGuard DNS. Based on C-Tunnel by CIAUB — https://github.com/CIAUB/C-Tunnel

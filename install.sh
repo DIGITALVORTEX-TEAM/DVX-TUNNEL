@@ -398,7 +398,7 @@ atomic_binary() {
 }
 atomic_binary "${WORK}/dvx-linux-${ARCH}" /usr/local/bin/dvx
 atomic_binary "${WORK}/dvx-engine-linux-${ARCH}" /usr/local/bin/dvx-engine
-ln -sf /usr/local/bin/dvx /usr/local/bin/dvx
+rm -f /usr/local/bin/c-tunnel 2>/dev/null || true
 install -d -m 0755 /usr/local/lib/dvx
 sed 's/\r$//' "${WORK}/dvx-kernel.sh" > "${WORK}/kernel-normalized"
 atomic_binary "${WORK}/kernel-normalized" /usr/local/lib/dvx/dvx-kernel
