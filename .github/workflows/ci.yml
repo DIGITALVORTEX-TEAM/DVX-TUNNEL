@@ -15,7 +15,13 @@ jobs:
           go-version-file: go.mod
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
-      - run: go test ./...
+      - name: go test ./...
+        run: |
+          set -o pipefail
+          if ! go test ./... 2>&1 | tee "$RUNNER_TEMP/go-test.log"; then
+            grep -E -- '--- FAIL|^FAIL|_test\.go:[0-9]+:|panic:' "$RUNNER_TEMP/go-test.log" | head -40 | while IFS= read -r line; do echo "::error title=go test::${line}"; done
+            exit 1
+          fi
       - run: go test -race ./cmd/dvx-engine ./pkg/l4 ./pkg/localproxy ./pkg/socks ./pkg/tunnel ./pkg/webpanel
       - run: shellcheck install.sh scripts/*.sh
       - run: python3 -m unittest discover -s tests -v
@@ -37,7 +43,9 @@ jobs:
           git rev-parse --verify --quiet "${old_ref}^{commit}" >/dev/null || old_ref="dbd4864f332014695d8c52be9dbde5ff857e66b6"
           git archive "${old_ref}" | tar -x -C "$RUNNER_TEMP/gre-old"
           go build -o "$RUNNER_TEMP/engine-fixed" ./cmd/dvx-engine
-          (cd "$RUNNER_TEMP/gre-old" && go build -o "$RUNNER_TEMP/engine-old" ./cmd/dvx-engine)
+          old_engine=./cmd/dvx-engine
+          [[ -d "$RUNNER_TEMP/gre-old/cmd/dvx-engine" ]] || old_engine=./cmd/ctunnel-engine # pre-DVX sources
+          (cd "$RUNNER_TEMP/gre-old" && go build -o "$RUNNER_TEMP/engine-old" "$old_engine")
       - name: Reproduce 0.2.0 GRE regression in isolated namespaces
         run: |
           set +e
