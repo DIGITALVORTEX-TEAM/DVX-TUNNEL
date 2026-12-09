@@ -67,7 +67,11 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
 
 ### موتور Spoof
 
-برای فایروال‌های لایه-۳ مبتنی بر لیست سفید، تب **Spoof** یک لولهٔ UDP با منبع جعلی بین دو سرور شما می‌سازد و WireGuard را روی آن سوار می‌کند. هستهٔ Apache-2.0 به نام [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) را (با sha256 ثابت، fail-closed و بازگشت خودکار) دانلود می‌کند و آن را زیر یونیت `dvx-spoof@` با محدودیت `CAP_NET_RAW` و یک یونیت استاندارد `wg-quick@` اجرا می‌کند. پنل هر دو سرور را از چهار مرحله عبور می‌دهد: **پیش‌بررسی** (روت، `wg`، ماژول کرنل، هسته)، یک **ماتریس دسترس‌پذیری** برو/نرو (هر جهت × هر ترنسپورت)، یک **یابندهٔ IP جعلی** که کاندیداها را بر اساس سرعت و تأخیر رتبه‌بندی و بهترین‌ها را برای هر جهت انتخاب می‌کند، و سپس **بالا آوردن**. رشتهٔ `spf1_` را روی سرور دوم بچسبانید تا خودکار تنظیم شود. نیازمند روت / `CAP_NET_RAW` و `wireguard` است. خط فرمان: `dvx spoof install | reachability <name> | find <name> <cidr> | up <name>`.
+برای فایروال‌های لایه-۳ مبتنی بر لیست سفید، تب **Spoof** یک لولهٔ UDP با منبع جعلی بین دو سرور شما می‌سازد و WireGuard را روی آن سوار می‌کند. هستهٔ Apache-2.0 به نام [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) را (با sha256 ثابت، fail-closed و بازگشت خودکار) دانلود می‌کند و آن را زیر یونیت `dvx-spoof@` با محدودیت `CAP_NET_RAW` و یک یونیت استاندارد `wg-quick@` اجرا می‌کند. پنل هر دو سرور را از چهار مرحله عبور می‌دهد: **پیش‌بررسی** (روت، `wg`، ماژول کرنل، هسته)، یک **ماتریس دسترس‌پذیری** برو/نرو (هر جهت × هر ترنسپورت)، یک **یابندهٔ IP جعلی** که کاندیداها را بر اساس سرعت و تأخیر رتبه‌بندی و بهترین‌ها را برای هر جهت انتخاب می‌کند، و سپس **بالا آوردن**. رشتهٔ `spf1_` را روی سرور دوم بچسبانید تا خودکار تنظیم شود. نیازمند روت / `CAP_NET_RAW` و WireGuard است؛ اگر WireGuard نصب نباشد، پیش‌بررسی دکمهٔ **Install WireGuard** را نشان می‌دهد (یا `dvx spoof install-wg`) که فقط پس از تأیید شما بستهٔ `wireguard-tools` را با مدیر بستهٔ سرور نصب و ماژول کرنل را بارگذاری می‌کند. خط فرمان: `dvx spoof install | install-wg | reachability <name> | find <name> <cidr> | up <name>`.
+
+### موتور WaterWall
+
+تب **WaterWall** تونل‌ها را روی هستهٔ MPL-2.0 [WaterWall](https://github.com/radkesvat/WaterWall) می‌سازد (نسخهٔ 1.6.2 با sha256 ثابت و بازگشت خودکار؛ DVX فقط فایل‌های پیکربندی JSON آن را می‌نویسد). همهٔ حالت‌های تونل مستندات را در قالب ۳۵ حالت و ۸۱ ترکیب پوشش می‌دهد: حامل‌های جریانی (TCP، AEAD، TLS، WebSocket، HTTP/2، Reality، QUIC، KCP، KCP+FEC، TLS روی KCP، ENet، GameNetworkingSockets، BGP4، RTMP، RTMPS) که هر کدام مستقیم یا معکوس و با یا بدون Mux هستند؛ رله، ConnectionStripe و سه حالت HalfDuplex؛ تونل‌های بسته‌ای (BitSwap، ProtoSwap، ICMP و FakeTCP با یا بدون TUN، و WireGuard)؛ و شش **پریست گیمینگ** برای کمترین پینگ: Native relay، WireGuard، KCP turbo، KCP turbo + FEC، ENet و FakeTCP UDP. تونل را روی یک سرور بسازید و رشتهٔ `wwt1_` آن را روی سرور دیگر بچسبانید. **تست سرعت** روی سرور خارج یک پاسخ‌دهنده بالا می‌آورد و از سرور ایران همهٔ حالت‌هایی را که بستهٔ خام نمی‌گیرند مقایسه می‌کند (۱۹ حالت سریع، ۳۸ با Mux)، پینگ، جیتر، از دست رفتن بسته و سرعت را رتبه‌بندی می‌کند و کم‌پینگ‌ترین، سریع‌ترین و پیشنهادی را مشخص می‌کند؛ دکمهٔ **Use this** فرم ساخت را پر می‌کند. تونل‌ها زیر یونیت `dvx-waterwall@` فقط با `CAP_NET_ADMIN`، `CAP_NET_RAW` و `CAP_NET_BIND_SERVICE` اجرا می‌شوند. خط فرمان: `dvx waterwall install | list | modes | up <name> | bundle <name> | import <wwt1_…>`.
 
 ## پنل وب
 
@@ -104,6 +108,12 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
 [موتور Spoof](#موتور-spoof) به‌صورت جادوگر مرحله‌به‌مرحله: پیش‌بررسی، ماتریس دسترس‌پذیری جهت × ترنسپورت، یابندهٔ IP جعلی که کاندیداها را بر اساس سرعت و تأخیر رتبه‌بندی می‌کند، سپس ذخیره و بالا آوردن. هر تونل handshake وایرگارد و کنترل‌هایش را نشان می‌دهد.
 
 <p align="center"><img src="assets/panel-spoof.png" alt="Spoof: پیش‌بررسی، ماتریس دسترس‌پذیری، یابندهٔ IP و وضعیت تونل" width="960"></p>
+
+### WaterWall
+
+[موتور WaterWall](#موتور-waterwall): نصب هسته، تست سرعت دوطرفه با انتخاب بهترین حالت، پریست‌های گیمینگ، فرم ساخت با جهت، Mux و چند پورت، کنترل و لاگ تونل‌ها و فهرست کامل و قابل جست‌وجوی حالت‌ها.
+
+<p align="center"><img src="assets/panel-waterwall.png" alt="WaterWall: هسته، تست سرعت با بهترین حالت و پریست‌های گیمینگ" width="960"></p>
 
 ### پوسته‌ها و موبایل
 

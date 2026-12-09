@@ -20,9 +20,11 @@ import (
 	"dvx/pkg/localproxy"
 	"dvx/pkg/schedule"
 	"dvx/pkg/speedtest"
+	"dvx/pkg/spoof"
 	"dvx/pkg/streamtls"
 	"dvx/pkg/tunnel"
 	"dvx/pkg/version"
+	"dvx/pkg/waterwall"
 	"dvx/pkg/webpanel"
 )
 
@@ -50,9 +52,10 @@ func RunInteractiveMenu() {
 		Opt("5", "Optimize", "BBR, buffers, forwarding")
 		Opt("6", "Backup & Restore", "all tunnels in one file")
 		Opt("7", "Spoof \U0001F512", "spoofed-source pipe + WireGuard (needs root)")
-		Opt("8", "Update", "latest GitHub release")
-		Opt("9", "Uninstall", "remove tunnels and DVX")
-		Opt("10", "Exit", "")
+		Opt("8", "WaterWall \U0001F30A", "every WaterWall tunnel mode + gaming presets")
+		Opt("9", "Update", "latest GitHub release")
+		Opt("10", "Uninstall", "remove tunnels and DVX")
+		Opt("11", "Exit", "")
 		fmt.Println()
 		Rule()
 
@@ -74,10 +77,12 @@ func RunInteractiveMenu() {
 		case "7":
 			SpoofMenu()
 		case "8":
-			updateMenu()
+			WaterwallMenu()
 		case "9":
+			updateMenu()
+		case "10":
 			uninstallScreen()
-		case "10", "q", "exit":
+		case "11", "q", "exit":
 			fmt.Println()
 			return
 		}
@@ -1433,6 +1438,7 @@ func uninstallScreen() {
 			_ = tunnel.Remove(st, name)
 		}
 	}
+	stopAddonTunnels()
 	_ = systemctlRun("disable", "--now", "dvx-panel.service")
 	_ = systemctlRun("disable", "--now", "dvx-agent.service")
 	localproxy.Remove()
@@ -1442,12 +1448,32 @@ func uninstallScreen() {
 		"/etc/systemd/system/dvx@.service", "/etc/systemd/system/dvx-engine@.service",
 		"/etc/systemd/system/dvx-panel.service", "/etc/systemd/system/dvx-agent.service",
 		"/usr/local/bin/dvx-engine", "/usr/local/bin/dvx", "/usr/local/bin/dvx",
+		"/etc/systemd/system/dvx-spoof@.service", "/etc/systemd/system/dvx-waterwall@.service", "/opt/dvx",
 	} {
 		_ = os.RemoveAll(p)
 	}
 	_ = systemctlRun("daemon-reload")
 	Ok("DVX removed.")
 	os.Exit(0)
+}
+
+// stopAddonTunnels stops the Spoof and WaterWall tunnels before their configs
+// are deleted; their units restart forever otherwise.
+func stopAddonTunnels() {
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	if st, err := spoof.LoadStore(); err == nil {
+		for _, c := range st.List() {
+			_ = spoof.Down(ctx, c.Name)
+		}
+	}
+	waterwall.StopBench()
+	waterwall.StopBenchServer(ctx)
+	if st, err := waterwall.LoadStore(); err == nil {
+		for _, c := range st.List() {
+			_ = waterwall.Down(ctx, c.Name)
+		}
+	}
 }
 
 func detectIP(network, probe string) string {

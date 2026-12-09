@@ -31,6 +31,11 @@ var protectedRoutes = [][2]string{
 	{"POST", "/api/spoof/reachability"}, {"POST", "/api/spoof/find"}, {"POST", "/api/spoof/bundle"}, {"POST", "/api/spoof/import"},
 	{"POST", "/api/spoof/tunnels"}, {"POST", "/api/spoof/tunnels/x/up"}, {"POST", "/api/spoof/tunnels/x/down"},
 	{"POST", "/api/spoof/tunnels/x/restart"}, {"GET", "/api/spoof/tunnels/x/bundle"}, {"DELETE", "/api/spoof/tunnels/x"},
+	{"POST", "/api/spoof/wireguard/install"}, {"GET", "/api/waterwall"}, {"POST", "/api/waterwall/install"}, {"POST", "/api/waterwall/import"},
+	{"POST", "/api/waterwall/tunnels"}, {"POST", "/api/waterwall/tunnels/x/up"}, {"POST", "/api/waterwall/tunnels/x/down"},
+	{"POST", "/api/waterwall/tunnels/x/restart"}, {"GET", "/api/waterwall/tunnels/x/bundle"}, {"GET", "/api/waterwall/tunnels/x/logs"},
+	{"DELETE", "/api/waterwall/tunnels/x"}, {"POST", "/api/waterwall/bench/server/start"}, {"POST", "/api/waterwall/bench/server/stop"},
+	{"GET", "/api/waterwall/bench"}, {"POST", "/api/waterwall/bench/start"}, {"POST", "/api/waterwall/bench/stop"},
 }
 
 func TestEveryRouteNeedsASession(t *testing.T) {

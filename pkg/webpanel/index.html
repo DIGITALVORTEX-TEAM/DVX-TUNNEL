@@ -793,7 +793,7 @@ dialog{overscroll-behavior:contain;scroll-padding-block:12px 80px}
   .panel-sponsor .sc-card>:is(.sc-link,.skel-sq){flex:0 0 clamp(128px,24vw,176px);align-self:center}
   .panel-sponsor .sc-foot{flex:1;border:0;border-inline-start:1px solid var(--ln)}
   .dock{gap:2px}
-  .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .dock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
   .dock button{justify-content:center;padding:0 3px;gap:5px}
   .dock .lbl,.dock button[aria-selected=true] .lbl{position:static;width:auto;height:auto;clip:auto;white-space:normal;line-height:1.15}
   #sync-status{margin:3px 0 0;border:0;padding:0 5px;text-align:end;font-size:11px}
@@ -1236,7 +1236,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(6px)}
   .rail .brand .logo{width:36px;height:36px}.rail .brand .logo img{width:34px;height:34px}
   .rail .brand h1{font-size:18px}
   #app .rail-menu{padding:4px;border-radius:14px;background:var(--s1);border:1px solid var(--ln);gap:0}
-  #app .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  #app .dock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
   #app .dock button{justify-content:center;padding:0 4px;gap:6px;font-size:12px}
   #app .dock button[aria-selected=true]::before{inset-block:auto 3px;inset-inline:32%;width:auto;height:2px}
 }
@@ -1453,6 +1453,63 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
 #view-spoof .sp-state.warn{color:var(--wr);border-color:color-mix(in srgb,var(--wr) 40%,transparent)}
 #view-spoof .sp-state.off{color:var(--dim)}
 #view-spoof textarea{width:100%;resize:vertical;min-height:44px;font:12.5px/1.5 var(--mono)}
+/* ── WaterWall tab ──────────────────────────────────────────────────────── */
+#view-waterwall .ww-span2{grid-column:1/-1}
+#view-waterwall .ww-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+#view-waterwall .ww-grid .ww-wide{grid-column:1/-1}
+#view-waterwall .ww-pane{display:grid;gap:12px}
+#view-waterwall .ww-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:7px 16px}
+#view-waterwall .ww-check-row{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2)}
+#view-waterwall .ww-check-row i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--mu)}
+#view-waterwall .ww-check-row i.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+#view-waterwall .ww-check-row i.bad{background:var(--er);box-shadow:0 0 10px var(--er)}
+#view-waterwall .ww-note{margin:0;color:var(--mu);font-size:12px}
+#view-waterwall .ww-out{min-width:0;overflow-x:auto}
+#view-waterwall .ww-out:empty{display:none}
+#view-waterwall textarea{width:100%;resize:vertical;min-height:44px;font:12.5px/1.5 var(--mono)}
+#view-waterwall .ww-info{display:grid;gap:6px;padding:12px;border:1px solid var(--ln);border-radius:var(--r);background:var(--s2);font-size:13px;color:var(--tx2)}
+#view-waterwall .ww-info code{font:12px/1.5 var(--mono);color:var(--tx);overflow-wrap:anywhere}
+#view-waterwall .ww-info .warn{color:var(--wr)}
+#view-waterwall .ww-tags{display:flex;flex-wrap:wrap;gap:6px}
+#view-waterwall .ww-tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--ln2);color:var(--tx2);white-space:nowrap}
+#view-waterwall .ww-tag.good{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+#view-waterwall .ww-tag.warn{color:var(--wr);border-color:color-mix(in srgb,var(--wr) 40%,transparent)}
+#view-waterwall .ww-table{width:100%;border-collapse:collapse;font:12.5px/1.5 var(--mono)}
+#view-waterwall .ww-table th{text-align:start;color:var(--mu);font-weight:600;padding:5px 10px 5px 0;border-bottom:1px solid var(--ln);white-space:nowrap}
+#view-waterwall .ww-table td{padding:5px 10px 5px 0;border-bottom:1px solid var(--ln);white-space:nowrap}
+#view-waterwall .ww-table td.name{font-family:var(--font, inherit);white-space:normal;min-width:180px}
+#view-waterwall .ww-table tr.win td{background:color-mix(in srgb,var(--ok) 8%,transparent)}
+#view-waterwall .ww-table .bad{color:var(--er)}
+#view-waterwall .ww-table .dim{color:var(--dim)}
+#view-waterwall .ww-table .run{color:var(--ac)}
+#view-waterwall .ww-best{display:grid;gap:8px}
+#view-waterwall .ww-best:empty{display:none}
+#view-waterwall .ww-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--ln);border-radius:var(--r);background:var(--s2);font-size:13px}
+#view-waterwall .ww-pick b{font-weight:650}
+#view-waterwall .ww-pick .mono{color:var(--tx2);font-size:12px}
+#view-waterwall .ww-pick .btn{margin-inline-start:auto}
+#view-waterwall .ww-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+#view-waterwall .ww-game{display:grid;gap:6px;text-align:start;padding:12px;border:1px solid var(--ln);border-radius:var(--r);background:var(--s2);color:var(--tx);cursor:pointer;font:inherit}
+#view-waterwall .ww-game b{font-size:14px}
+#view-waterwall .ww-game span{font-size:12px;color:var(--tx2)}
+@media(hover:hover){#view-waterwall .ww-game:hover{border-color:var(--ln2);background:var(--s1)}}
+#view-waterwall .ww-game[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+#view-waterwall .ww-tun{border:1px solid var(--ln);border-radius:var(--r);padding:12px;margin-bottom:10px;background:var(--s1)}
+#view-waterwall .ww-tun-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#view-waterwall .ww-tun-meta{color:var(--mu);font-size:12px;margin:6px 0 10px;overflow-wrap:anywhere}
+#view-waterwall .ww-state{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--ln2)}
+#view-waterwall .ww-state.up{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+#view-waterwall .ww-state.warn{color:var(--wr);border-color:color-mix(in srgb,var(--wr) 40%,transparent)}
+#view-waterwall .ww-state.off{color:var(--dim)}
+#view-waterwall .ww-empty{color:var(--mu);font-size:13px;margin:0}
+#view-waterwall .ww-logs{max-height:320px;overflow:auto;margin:0;padding:12px;border:1px solid var(--ln);border-radius:var(--r);background:var(--sunk);font-size:11.5px;white-space:pre-wrap}
+#view-waterwall .ww-fam{margin:14px 0 6px;font-size:12px;letter-spacing:.04em;color:var(--mu);text-transform:uppercase}
+#view-waterwall .ww-fam:first-child{margin-top:0}
+#view-waterwall .ww-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+#view-waterwall .ww-cat-item{display:grid;gap:6px;text-align:start;padding:10px 12px;border:1px solid var(--ln);border-radius:var(--r);background:var(--s1);color:var(--tx);cursor:pointer;font:inherit}
+@media(hover:hover){#view-waterwall .ww-cat-item:hover{border-color:var(--ln2)}}
+#view-waterwall .ww-cat-item b{font-size:13.5px}
+#view-waterwall .ww-cat-item p{margin:0;font-size:12px;color:var(--tx2)}
 </style>
 </head>
 <body>
@@ -1483,6 +1540,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 10l-4-4 4-4M3 6h14M17 14l4 4-4 4M21 18H7"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 11v3M9.5 10.5a2.5 2.5 0 015 0"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol>
 </svg>
 
 <span id="boot" class="sr" role="status"><span id="boot-sub">Connecting to control plane…</span></span>
@@ -1531,6 +1589,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
     <button id="nav-tunnels" type="button" role="tab" aria-selected="false" aria-controls="view-tunnels" data-go="#/tunnels"><svg aria-hidden="true"><use href="#i-pulse"/></svg><span class="lbl">Tunnels</span></button>
     <button id="nav-manage" type="button" role="tab" aria-selected="false" aria-controls="view-manage" data-go="#/manage"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span class="lbl">Manage</span></button>
     <button id="nav-spoof" type="button" role="tab" aria-selected="false" aria-controls="view-spoof" data-go="#/spoof"><svg aria-hidden="true"><use href="#i-shield"/></svg><span class="lbl">Spoof</span></button>
+    <button id="nav-waterwall" type="button" role="tab" aria-selected="false" aria-controls="view-waterwall" data-go="#/waterwall"><svg aria-hidden="true"><use href="#i-wave"/></svg><span class="lbl">WaterWall</span></button>
   </nav>
   <span id="sync-status">Connecting…</span>
   </div>
@@ -1894,7 +1953,8 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
       <article class="card mcard" id="sp-preflight-card">
         <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><div><b>Phase 0 · Preflight</b><span id="sp-core-status">Checking…</span></div></div>
         <div id="sp-preflight" class="sp-checks"></div>
-        <div class="acts"><button id="sp-install-btn" class="btn primary" type="button">Install / update core</button></div>
+        <div class="acts"><button id="sp-install-btn" class="btn primary" type="button">Install / update core</button><button id="sp-wg-btn" class="btn" type="button" hidden>Install WireGuard</button></div>
+        <p id="sp-wg-note" class="sp-warn" hidden>WireGuard is missing. Spoof tunnels run WireGuard on top, so they can't start without it.</p>
       </article>
 
       <article class="card mcard">
@@ -1945,6 +2005,88 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
       <article class="card mcard">
         <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-pulse"/></svg></div><div><b>Tunnels</b><span>Status, handshake and controls</span></div></div>
         <div id="sp-list" class="sp-out" aria-live="polite"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="view-waterwall" class="view" role="tabpanel" aria-labelledby="nav-waterwall" hidden>
+    <div class="vhead"><h2>WaterWall</h2><p>Every tunnel mode of the WaterWall core — <b id="ww-count">81</b> runnable variants — a speed test that races them between your two servers and picks the winner, and presets tuned for the lowest gaming ping.</p></div>
+
+    <div class="mcards">
+      <article class="card mcard ww-span2">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-wave"/></svg></div><div><b>Core</b><span id="ww-core-status">Checking…</span></div></div>
+        <div id="ww-preflight" class="ww-checks"></div>
+        <div class="acts"><button id="ww-install-btn" class="btn primary" type="button">Install core</button></div>
+        <p class="ww-note">radkesvat/WaterWall, MPL-2.0. The release binary is downloaded and checked against a pinned sha256; DVX writes only its configuration.</p>
+      </article>
+
+      <article class="card mcard ww-span2">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-gauge"/></svg></div><div><b>Speed test · find the best mode</b><span>Measures every mode that can run without root, then ranks ping, jitter and throughput</span></div></div>
+        <div class="seg" role="tablist" aria-label="Speed test side">
+          <button id="ww-bt-kharej" type="button" role="tab" aria-selected="true">1 · On Kharej</button>
+          <button id="ww-bt-iran" type="button" role="tab" aria-selected="false">2 · On Iran</button>
+        </div>
+        <div id="ww-bench-kharej" class="ww-pane">
+          <div class="ww-grid">
+            <div><label for="ww-bs-host">This (Kharej) server IP</label><input id="ww-bs-host" dir="ltr" class="mono" placeholder="auto" autocomplete="off"></div>
+            <div><label for="ww-bs-iran">Iran server IP</label><input id="ww-bs-iran" dir="ltr" class="mono" placeholder="192.0.2.10" autocomplete="off"></div>
+            <div><label for="ww-bs-base">First test port</label><input id="ww-bs-base" dir="ltr" class="mono" inputmode="numeric" placeholder="24000"></div>
+          </div>
+          <div class="acts"><button id="ww-bs-start" class="btn primary" type="button">Start test responder</button><button id="ww-bs-stop" class="btn" type="button" hidden>Stop</button></div>
+          <div id="ww-bs-out" class="ww-out" aria-live="polite"></div>
+        </div>
+        <div id="ww-bench-iran" class="ww-pane" hidden>
+          <label for="ww-bc-link">Test link from the Kharej server</label>
+          <textarea id="ww-bc-link" dir="ltr" class="mono" rows="2" placeholder="wwb1_…"></textarea>
+          <div class="acts">
+            <select id="ww-bc-scope" aria-label="Test scope"><option value="quick">Quick · plain modes (~3 min)</option><option value="full">Full · plain + Mux (~6 min)</option></select>
+            <button id="ww-bc-start" class="btn primary" type="button">Run speed test</button><button id="ww-bc-stop" class="btn" type="button" hidden>Stop</button>
+          </div>
+          <div id="ww-bc-best" class="ww-best" aria-live="polite"></div>
+          <div id="ww-bc-out" class="ww-out"></div>
+        </div>
+      </article>
+
+      <article class="card mcard ww-span2">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-bolt"/></svg></div><div><b>Gaming presets</b><span>Lowest ping first — pick one, then fill in the tunnel below</span></div></div>
+        <div id="ww-games" class="ww-games"></div>
+      </article>
+
+      <article class="card mcard ww-span2" id="ww-create-card">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-plus"/></svg></div><div><b>New tunnel</b><span>Create it on one server, then paste the bundle on the other</span></div></div>
+        <div class="ww-grid">
+          <div class="ww-wide"><label for="ww-mode">Mode</label><select id="ww-mode"></select></div>
+          <div class="ww-wide ww-info" id="ww-mode-info"></div>
+          <div><label for="ww-dir">Direction</label><select id="ww-dir"><option value="direct">Direct · Iran dials Kharej</option><option value="reverse">Reverse · Kharej dials Iran</option></select></div>
+          <div><label for="ww-mux">Mux</label><select id="ww-mux"><option value="0">Off · one carrier per connection</option><option value="1">On · shared carriers</option></select></div>
+          <div><label for="ww-name">Name</label><input id="ww-name" dir="ltr" class="mono" placeholder="ww1" maxlength="12" autocomplete="off"></div>
+          <div><label for="ww-role">This server is</label><select id="ww-role"><option value="iran">Iran · users connect here</option><option value="kharej">Kharej · service runs here</option></select></div>
+          <div><label for="ww-iran-ip">Iran public IP</label><input id="ww-iran-ip" dir="ltr" class="mono" placeholder="192.0.2.10" autocomplete="off"></div>
+          <div><label for="ww-kharej-ip">Kharej public IP</label><input id="ww-kharej-ip" dir="ltr" class="mono" placeholder="198.51.100.20" autocomplete="off"></div>
+          <div class="ww-wide"><label for="ww-ports">Ports (Iran port[:Kharej port][/tcp|udp|both])</label><input id="ww-ports" dir="ltr" class="mono" placeholder="443, 2053/both, 8443:443" autocomplete="off"></div>
+          <div><label for="ww-tport">Tunnel port (between servers)</label><input id="ww-tport" dir="ltr" class="mono" inputmode="numeric" placeholder="8443"></div>
+          <div><label for="ww-target">Kharej destination IP</label><input id="ww-target" dir="ltr" class="mono" placeholder="127.0.0.1" autocomplete="off"></div>
+          <div id="ww-sni-wrap" hidden><label for="ww-sni">Reality cover site</label><input id="ww-sni" dir="ltr" class="mono" placeholder="www.speedtest.net" autocomplete="off"></div>
+          <div id="ww-muxn-wrap" hidden><label for="ww-muxn">Mux carriers / worker</label><input id="ww-muxn" dir="ltr" class="mono" inputmode="numeric" placeholder="2"></div>
+        </div>
+        <label class="switch"><input id="ww-start" type="checkbox" checked><span>Start it right away</span></label>
+        <div class="acts"><button id="ww-create-btn" class="btn primary" type="button">Create tunnel</button></div>
+        <div class="copy-row"><textarea id="ww-bundle" dir="ltr" class="mono" rows="2" readonly placeholder="wwt1_… — paste this on the other server"></textarea><button id="ww-bundle-copy" class="btn" type="button">Copy</button></div>
+        <label for="ww-import">Paste a bundle from the other server</label>
+        <div class="copy-row"><textarea id="ww-import" dir="ltr" class="mono" rows="2" placeholder="wwt1_…"></textarea><button id="ww-import-btn" class="btn" type="button">Import &amp; start</button></div>
+        <p class="ww-note">Bundles carry the tunnel's keys and passwords. Move them only between your own two servers.</p>
+      </article>
+
+      <article class="card mcard ww-span2">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-pulse"/></svg></div><div><b>Tunnels</b><span>State and controls</span></div></div>
+        <div id="ww-list" class="ww-out" aria-live="polite"></div>
+        <pre id="ww-logs" class="ww-logs mono" hidden></pre>
+      </article>
+
+      <article class="card mcard ww-span2">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></div><div><b>All modes</b><span>The full WaterWall catalog</span></div></div>
+        <input id="ww-filter" dir="ltr" placeholder="Filter modes…" autocomplete="off" aria-label="Filter modes">
+        <div id="ww-catalog" class="ww-out"></div>
       </article>
     </div>
   </section>
@@ -3741,7 +3883,7 @@ function activeView(view) {
 /* ---------- routing ----------
    Sections are pages; everything else is a dialog over the section it belongs
    to, and closing it returns there. Every screen has its own hash. */
-const SECTIONS = { "": "overview", test: "test", tunnels: "tunnels", manage: "manage", backup: "manage", spoof: "spoof" };
+const SECTIONS = { "": "overview", test: "test", tunnels: "tunnels", manage: "manage", backup: "manage", spoof: "spoof", waterwall: "waterwall" };
 const DIALOG_ROUTES = { add: "tunnels", import: "tunnels", health: "manage", settings: "manage", update: "manage", proxy: "manage", telegram: "manage" };
 let routeDialog = null, pushedDialog = false;
 const dockIndicator = $("dock-indicator"), dockTabs = dockIndicator.parentElement;
@@ -3778,7 +3920,7 @@ tabMotionPreference.addEventListener("change", event => { if (event.matches) tab
 function navigate(hash) {
   if (location.hash === hash) { route(); return; }
   pushedDialog = !SECTIONS.hasOwnProperty(hash.replace(/^#\/?/, ""));
-  if (["#/", "#/test", "#/tunnels", "#/manage", "#/spoof"].includes(hash)) {
+  if (["#/", "#/test", "#/tunnels", "#/manage", "#/spoof", "#/waterwall"].includes(hash)) {
     history.pushState(null, "", hash);
     route();
   } else location.hash = hash;
@@ -3796,7 +3938,7 @@ function jumpToTunnel(name) {
 }
 function sectionHash(view) { return view === "overview" ? "#/" : "#/" + view; }
 function displaySection(view) {
-  for (const v of ["overview", "test", "tunnels", "manage", "spoof"]) {
+  for (const v of ["overview", "test", "tunnels", "manage", "spoof", "waterwall"]) {
     const section = $("view-" + v);
     setHidden(section, v !== view);
     section.toggleAttribute("inert", v !== view);
@@ -3825,6 +3967,7 @@ function setView(view) {
   if (view === "manage") loadManageExtras(); else stopManagePoll();
   if (view === "test") setTestMode(testMode); else stopTestPoll();
   if (view === "spoof") loadSpoofView(); else stopSpoofPoll();
+  if (view === "waterwall") loadWaterwallView(); else stopWaterwallPoll();
 }
 $("skip-main").onclick = () => $("panel-content").focus();
 function navigateTabs(event) {
@@ -6497,7 +6640,7 @@ function renderSpoofPreflight(d) {
   const box = $("sp-preflight"); box.textContent = "";
   const checks = [
     ["Root / CAP_NET_RAW", d.root],
-    ["WireGuard tools (wg)", d.wg_present],
+    ["WireGuard tools (wg, wg-quick)", d.wg_present],
     ["wireguard kernel module", d.wg_module],
     ["Spoof core (sha256-pinned)", d.core_installed],
   ];
@@ -6507,6 +6650,9 @@ function renderSpoofPreflight(d) {
     row.append(dot, el("span", "", label));
     box.appendChild(row);
   }
+  const wgReady = d.wg_present && d.wg_module;
+  setHidden($("sp-wg-btn"), wgReady || !d.root);
+  setHidden($("sp-wg-note"), wgReady);
   $("sp-install-btn").disabled = d.core_installed && !d.core_update;
   setText($("sp-install-btn"), d.core_update ? "Update core" : (d.core_installed ? "Core installed" : "Install core"));
 }
@@ -6613,6 +6759,12 @@ function wireSpoof() {
     try { await api("/api/spoof/install", { method: "POST", timeout: 180000 }); toast("core installed", true); }
     catch (e) { toast(e.message); } finally { spoofBusy(b, false); refreshSpoof(); }
   };
+  $("sp-wg-btn").onclick = async () => {
+    if (!confirm("Install WireGuard on this server?\n\nThis installs the wireguard-tools package with the server's package manager (apt, dnf, yum, zypper, apk or pacman) and loads the wireguard kernel module.")) return;
+    const b = $("sp-wg-btn"); spoofBusy(b, true, "Installing WireGuard…");
+    try { await api("/api/spoof/wireguard/install", { method: "POST", timeout: 400000 }); toast("WireGuard installed", true); }
+    catch (e) { toast(e.message); } finally { spoofBusy(b, false); refreshSpoof(); }
+  };
   $("sp-genkeys").onclick = async () => {
     try { const d = await api("/api/spoof/keygen", { method: "POST" }); $("sp-wg-priv").value = d.private_key; $("sp-wg-pub").value = d.public_key; toast("keys generated", true); }
     catch (e) { toast(e.message); }
@@ -6664,6 +6816,283 @@ function wireSpoof() {
       spoofFinder = { spoof_ips: c.spoof_ips || [], peer_spoof_ips: [], send_transport: c.send_transport, recv_transport: c.recv_transport };
       toast("bundle imported — generate your WG keys, then Save", true);
     } catch (e) { toast(e.message); }
+  };
+}
+
+// ── WaterWall tab ─────────────────────────────────────────────────────────
+let wwPollTimer = 0, wwWired = false, wwModes = [], wwModesKey = "", wwBenchRunning = false;
+const WW_FAMILIES = [
+  ["game", "Gaming presets"],
+  ["stream", "Stream carriers · direct or reverse, Mux optional"],
+  ["special", "Special transports"],
+  ["packet", "Packet tunnels · need root, TUN or raw sockets"],
+];
+const wwMode = id => wwModes.find(m => m.id === id);
+const wwFmt = (v, d = 1) => (v || v === 0) ? Number(v).toFixed(d) : "—";
+
+function wwTags(m) {
+  const tags = [];
+  if (m.native_udp) tags.push(["UDP stays UDP", "good"]);
+  else if (!m.tcp_only) tags.push(["UDP via TCP framing", ""]);
+  if (m.tcp_only) tags.push(["TCP only", "warn"]);
+  if (m.encrypted) tags.push(["encrypted", "good"]);
+  if (m.udp_carrier) tags.push(["UDP between servers", ""]);
+  if (m.reverse) tags.push(["direct + reverse", ""]);
+  if (m.mux) tags.push(m.mux_default ? ["Mux recommended", ""] : ["Mux optional", ""]);
+  if (m.root) tags.push(["root", "warn"]);
+  if (m.single_port) tags.push(["one port", "warn"]);
+  const box = el("div", "ww-tags");
+  for (const [t, c] of tags) box.appendChild(el("span", "ww-tag" + (c ? " " + c : ""), t));
+  return box;
+}
+
+function wwRenderModes() {
+  const key = wwModes.map(m => m.id).join();
+  if (key === wwModesKey) return;
+  wwModesKey = key;
+  const sel = $("ww-mode"); sel.textContent = "";
+  for (const [fam, label] of WW_FAMILIES) {
+    const g = el("optgroup"); g.label = label;
+    for (const m of wwModes.filter(x => x.family === fam)) { const o = el("option", "", m.name); o.value = m.id; g.appendChild(o); }
+    sel.appendChild(g);
+  }
+  sel.value = "tls";
+  const games = $("ww-games"); games.textContent = "";
+  for (const m of wwModes.filter(x => x.family === "game")) {
+    const b = el("button", "ww-game"); b.type = "button"; b.dataset.mode = m.id; b.setAttribute("aria-pressed", "false");
+    b.append(el("b", "", m.name), el("span", "", m.summary), wwTags(m));
+    b.onclick = () => wwSelect(m.id, false, false, true);
+    games.appendChild(b);
+  }
+  wwRenderCatalog();
+  wwModeChanged();
+}
+
+function wwRenderCatalog() {
+  const q = $("ww-filter").value.trim().toLowerCase();
+  const box = $("ww-catalog"); box.textContent = "";
+  for (const [fam, label] of WW_FAMILIES) {
+    const items = wwModes.filter(m => m.family === fam && (!q || (m.name + " " + m.summary + " " + m.chain).toLowerCase().includes(q)));
+    if (!items.length) continue;
+    box.appendChild(el("p", "ww-fam", label));
+    const grid = el("div", "ww-cat");
+    for (const m of items) {
+      const b = el("button", "ww-cat-item"); b.type = "button";
+      const variants = (m.reverse ? 2 : 1) * (m.mux ? 2 : 1);
+      b.append(el("b", "", m.name + (variants > 1 ? "  ·  " + variants + " variants" : "")), el("p", "", m.summary), el("p", "mono", m.chain), wwTags(m));
+      b.onclick = () => wwSelect(m.id, false, m.mux_default, true);
+      grid.appendChild(b);
+    }
+    box.appendChild(grid);
+  }
+}
+
+function wwModeChanged() {
+  const m = wwMode($("ww-mode").value);
+  if (!m) return;
+  const info = $("ww-mode-info"); info.textContent = "";
+  info.append(el("span", "", m.summary), el("code", "", m.chain), wwTags(m));
+  if (m.warning) info.appendChild(el("span", "warn", "⚠ " + m.warning));
+  $("ww-dir").disabled = !m.reverse; if (!m.reverse) $("ww-dir").value = "direct";
+  $("ww-mux").disabled = !m.mux; if (!m.mux) $("ww-mux").value = "0";
+  setHidden($("ww-sni-wrap"), m.id !== "reality");
+  setHidden($("ww-muxn-wrap"), $("ww-mux").value !== "1");
+  for (const b of $("ww-games").children) b.setAttribute("aria-pressed", String(b.dataset.mode === m.id));
+}
+
+function wwSelect(mode, reverse, mux, scroll) {
+  $("ww-mode").value = mode;
+  $("ww-dir").value = reverse ? "reverse" : "direct";
+  $("ww-mux").value = mux ? "1" : "0";
+  wwModeChanged();
+  if (scroll) $("ww-create-card").scrollIntoView({ block: "start", behavior: tabMotionPreference.matches ? "instant" : "smooth" });
+}
+
+function wwUseKey(key) {
+  const [mode, dir, mux] = key.split("/");
+  wwSelect(mode, dir === "reverse", mux === "mux", true);
+  toast("Mode selected — fill in the IPs and ports, then Create", true);
+}
+
+function wwParsePorts(text) {
+  const out = [];
+  for (const tok of text.split(/[\s,]+/).filter(Boolean)) {
+    const m = tok.match(/^(\d{1,5})(?::(\d{1,5}))?(?:\/(tcp|udp|both))?$/i);
+    if (!m) throw new Error("Can't read port \"" + tok + "\" — use 443, 443/udp or 8443:443/both");
+    out.push({ port: Number(m[1]), target: m[2] ? Number(m[2]) : 0, proto: (m[3] || "tcp").toLowerCase() });
+  }
+  if (!out.length) throw new Error("Add at least one port");
+  return out;
+}
+
+function wwRenderPreflight(d) {
+  setText($("ww-count"), d.variants);
+  setText($("ww-core-status"), d.core_installed ? "core " + d.core_version + " installed" + (d.core_update ? " · " + d.pinned_version + " available" : "") : "core not installed · " + d.pinned_version + " pinned");
+  const box = $("ww-preflight"); box.textContent = "";
+  for (const [label, ok] of [["Running as root", d.root], ["TUN device (/dev/net/tun)", d.tun], ["WaterWall core " + d.pinned_version + " (sha256-pinned)", d.core_installed && !d.core_update]]) {
+    const row = el("div", "ww-check-row"); row.append(el("i", ok ? "ok" : "bad"), el("span", "", label)); box.appendChild(row);
+  }
+  $("ww-install-btn").disabled = d.core_installed && !d.core_update;
+  setText($("ww-install-btn"), d.core_update ? "Update core" : d.core_installed ? "Core installed" : "Install core");
+  if (!$("ww-bs-host").value && d.self_ip) $("ww-bs-host").placeholder = d.self_ip;
+}
+
+function wwRenderList(tunnels) {
+  const box = $("ww-list"); box.textContent = "";
+  if (!tunnels.length) { box.appendChild(el("p", "ww-empty", "No WaterWall tunnels yet.")); return; }
+  for (const t of tunnels) {
+    const card = el("div", "ww-tun"), head = el("div", "ww-tun-head");
+    const cls = t.active ? "up" : t.state === "activating" || t.state === "failed" ? "warn" : "off";
+    head.append(el("b", "mono", t.name), el("span", "ww-state " + cls, t.active ? "running" : t.state), el("span", "ww-tag", t.mode_name + (t.reverse ? " · reverse" : "") + (t.mux ? " · Mux" : "")));
+    const ports = (t.ports || []).map(p => p.port + (p.target && p.target !== p.port ? ":" + p.target : "") + "/" + p.proto).join(", ");
+    const meta = el("div", "ww-tun-meta mono", (t.role === "iran" ? "Iran side" : "Kharej side") + " · " + t.iran_ip + " ⇄ " + t.kharej_ip + " · ports " + ports + (t.restarts ? " · " + t.restarts + " restarts" : ""));
+    const acts = el("div", "acts");
+    const mk = (label, fn, c) => { const b = el("button", "btn sm" + (c ? " " + c : ""), label); b.type = "button"; b.onclick = fn; return b; };
+    const path = "/api/waterwall/tunnels/" + encodeURIComponent(t.name);
+    acts.append(
+      mk(t.active ? "Stop" : "Start", () => wwAction(path + "/" + (t.active ? "down" : "up"), t.active ? "stopped " + t.name : "started " + t.name)),
+      mk("Restart", () => wwAction(path + "/restart", "restarted " + t.name)),
+      mk("Copy bundle", async () => { try { copyValue((await api(path + "/bundle")).bundle); } catch (e) { toast(e.message); } }),
+      mk("Logs", async () => { try { const d = await api(path + "/logs"); const pre = $("ww-logs"); pre.textContent = d.logs || "(no log lines yet)"; setHidden(pre, false); } catch (e) { toast(e.message); } }),
+      mk("Delete", async () => { if (!confirm("Delete WaterWall tunnel " + t.name + "? It stops and its config is removed.")) return; await wwAction(path, "deleted " + t.name, "DELETE"); }, "danger"),
+    );
+    card.append(head, meta, acts);
+    box.appendChild(card);
+  }
+}
+
+async function wwAction(path, ok, method = "POST") {
+  try { await api(path, { method, timeout: 70000 }); toast(ok, true); refreshWaterwall(); } catch (e) { toast(e.message); }
+}
+
+function wwRenderBenchServer(v) {
+  const out = $("ww-bs-out"); out.textContent = "";
+  setHidden($("ww-bs-stop"), !v.active);
+  if (!v.active) return;
+  const mins = Math.max(0, Math.round((v.expires_at * 1000 - Date.now()) / 60000));
+  out.append(el("p", "ww-note", "Responder running for " + v.candidates + " modes · open inbound TCP and UDP ports " + v.ports_lo + "–" + v.ports_hi + " from " + v.iran_ip + " · stops in " + mins + " min. Copy this link to the Iran server's WaterWall tab:"));
+  const row = el("div", "copy-row"), ta = el("textarea", "mono"); ta.readOnly = true; ta.rows = 2; ta.dir = "ltr"; ta.value = v.link;
+  const b = el("button", "btn", "Copy link"); b.type = "button"; b.onclick = () => copyValue(v.link);
+  row.append(ta, b); out.appendChild(row);
+}
+
+function wwRenderBench(job) {
+  const out = $("ww-bc-out"), best = $("ww-bc-best");
+  out.textContent = ""; best.textContent = "";
+  wwBenchRunning = !!job && job.status === "running";
+  setHidden($("ww-bc-stop"), !wwBenchRunning);
+  $("ww-bc-start").disabled = wwBenchRunning;
+  if (!job || !job.rows) return;
+  if (job.error) best.appendChild(el("p", "ww-note", (job.status === "failed" ? "Failed: " : "") + job.error));
+  const byKey = Object.fromEntries(job.rows.map(r => [r.key, r]));
+  for (const [key, label, why] of [[job.best, "Recommended", "lowest ping that keeps good speed"], [job.best_game, "Lowest ping", "best for gaming"], [job.best_speed, "Fastest", "highest throughput"]]) {
+    const r = key && byKey[key];
+    if (!r) continue;
+    const p = el("div", "ww-pick"), use = el("button", "btn sm primary", "Use this"); use.type = "button"; use.onclick = () => wwUseKey(key);
+    p.append(el("b", "", label + ": " + r.name), el("span", "mono", wwFmt(r.rtt_ms) + " ms · ±" + wwFmt(r.jitter_ms) + " ms · ↓" + wwFmt(r.down_mbps, 0) + " ↑" + wwFmt(r.up_mbps, 0) + " Mbps"), el("span", "ww-note", why), use);
+    best.appendChild(p);
+  }
+  const t = el("table", "ww-table"), head = el("tr");
+  for (const h of ["Mode", "Ping ms", "Jitter", "Loss %", "↓ Mbps", "↑ Mbps", ""]) head.appendChild(el("th", "", h));
+  t.appendChild(head);
+  const rows = [...job.rows].sort((a, b) => job.status === "running" ? 0 : (a.state !== "done") - (b.state !== "done") || a.game_score - b.game_score);
+  for (const r of rows) {
+    const tr = el("tr", r.key === job.best ? "win" : "");
+    tr.appendChild(el("td", "name", r.name));
+    if (r.state === "done") {
+      for (const [v, d] of [[r.rtt_ms, 1], [r.jitter_ms, 1], [r.loss_pct, 0], [r.down_mbps, 0], [r.up_mbps, 0]]) tr.appendChild(el("td", "", wwFmt(v, d)));
+      const td = el("td"), b = el("button", "btn sm", "Use"); b.type = "button"; b.onclick = () => wwUseKey(r.key); td.appendChild(b); tr.appendChild(td);
+    } else {
+      const td = el("td", r.state === "failed" ? "bad" : r.state === "running" ? "run" : "dim", r.state === "failed" ? (r.error || "failed") : r.state === "running" ? "measuring…" : "waiting");
+      td.colSpan = 6; tr.appendChild(td);
+    }
+    t.appendChild(tr);
+  }
+  out.appendChild(t);
+}
+
+function wwBenchTab(side) {
+  const k = side === "kharej";
+  setAttr($("ww-bt-kharej"), "aria-selected", k); setAttr($("ww-bt-iran"), "aria-selected", !k);
+  setHidden($("ww-bench-kharej"), !k); setHidden($("ww-bench-iran"), k);
+}
+
+async function refreshWaterwall() {
+  try {
+    const d = await api("/api/waterwall");
+    wwModes = d.modes || [];
+    wwRenderModes();
+    wwRenderPreflight(d);
+    wwRenderList(d.tunnels || []);
+    wwRenderBenchServer(d.bench_server || {});
+    wwRenderBench(d.bench);
+  } catch (e) { /* transient; keep the last view */ }
+}
+
+function wwSchedule() {
+  clearTimeout(wwPollTimer);
+  wwPollTimer = setTimeout(async () => { if (activeView("waterwall")) await refreshWaterwall(); if (currentView === "waterwall") wwSchedule(); }, wwBenchRunning ? 1500 : 5000);
+}
+async function loadWaterwallView() { wireWaterwall(); await refreshWaterwall(); wwSchedule(); }
+function stopWaterwallPoll() { clearTimeout(wwPollTimer); wwPollTimer = 0; }
+
+function wireWaterwall() {
+  if (wwWired) return; wwWired = true;
+  $("ww-mode").onchange = wwModeChanged;
+  $("ww-mux").onchange = wwModeChanged;
+  $("ww-filter").oninput = wwRenderCatalog;
+  $("ww-bt-kharej").onclick = () => wwBenchTab("kharej");
+  $("ww-bt-iran").onclick = () => wwBenchTab("iran");
+  $("ww-install-btn").onclick = async () => {
+    const b = $("ww-install-btn"); spoofBusy(b, true, "Installing…");
+    try { await api("/api/waterwall/install", { method: "POST", timeout: 320000 }); toast("WaterWall core installed", true); }
+    catch (e) { toast(e.message); } finally { spoofBusy(b, false); refreshWaterwall(); }
+  };
+  $("ww-bs-start").onclick = async () => {
+    const b = $("ww-bs-start"); spoofBusy(b, true, "Starting…");
+    try {
+      const body = { host: $("ww-bs-host").value.trim(), iran_ip: $("ww-bs-iran").value.trim(), base: Number($("ww-bs-base").value) || 0 };
+      wwRenderBenchServer(await api("/api/waterwall/bench/server/start", { method: "POST", body: JSON.stringify(body), timeout: 70000 }));
+      toast("Responder running — copy the link to the Iran server", true);
+    } catch (e) { toast(e.message); } finally { spoofBusy(b, false); }
+  };
+  $("ww-bs-stop").onclick = () => wwAction("/api/waterwall/bench/server/stop", "responder stopped");
+  $("ww-bc-start").onclick = async () => {
+    const link = $("ww-bc-link").value.trim();
+    if (!link) { toast("Paste the wwb1_ link from the Kharej server first"); return; }
+    try {
+      await api("/api/waterwall/bench/start", { method: "POST", body: JSON.stringify({ link, quick: $("ww-bc-scope").value === "quick" }) });
+      wwBenchRunning = true; toast("Speed test started", true); await refreshWaterwall(); wwSchedule();
+    } catch (e) { toast(e.message); }
+  };
+  $("ww-bc-stop").onclick = () => wwAction("/api/waterwall/bench/stop", "speed test stopped");
+  $("ww-create-btn").onclick = async () => {
+    let ports;
+    try { ports = wwParsePorts($("ww-ports").value); } catch (e) { toast(e.message); return; }
+    const body = {
+      name: $("ww-name").value.trim(), mode: $("ww-mode").value, role: $("ww-role").value,
+      reverse: $("ww-dir").value === "reverse", mux: $("ww-mux").value === "1", mux_conns: Number($("ww-muxn").value) || 0,
+      iran_ip: $("ww-iran-ip").value.trim(), kharej_ip: $("ww-kharej-ip").value.trim(), ports,
+      transport_port: Number($("ww-tport").value) || 0, target_host: $("ww-target").value.trim(),
+      visitor_sni: $("ww-sni").value.trim(), start: $("ww-start").checked,
+    };
+    const b = $("ww-create-btn"); spoofBusy(b, true, "Creating…");
+    try {
+      const d = await api("/api/waterwall/tunnels", { method: "POST", body: JSON.stringify(body), timeout: 70000 });
+      $("ww-bundle").value = d.bundle || "";
+      toast("Tunnel " + d.name + " created — paste the bundle on the other server", true);
+      refreshWaterwall();
+    } catch (e) { toast(e.message); } finally { spoofBusy(b, false); }
+  };
+  $("ww-bundle-copy").onclick = () => copyValue($("ww-bundle").value);
+  $("ww-import-btn").onclick = async () => {
+    const bundle = $("ww-import").value.trim();
+    if (!bundle) { toast("Paste a wwt1_ bundle first"); return; }
+    const b = $("ww-import-btn"); spoofBusy(b, true, "Importing…");
+    try {
+      const d = await api("/api/waterwall/import", { method: "POST", body: JSON.stringify({ bundle, start: true }), timeout: 70000 });
+      $("ww-import").value = ""; toast("Imported " + d.name + " as the " + d.role + " side", true); refreshWaterwall();
+    } catch (e) { toast(e.message); } finally { spoofBusy(b, false); }
   };
 }
 </script>

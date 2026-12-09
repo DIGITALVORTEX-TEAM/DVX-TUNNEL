@@ -7,7 +7,6 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"os/exec"
 	"time"
 
 	"dvx/pkg/spoof"
@@ -69,12 +68,11 @@ func readSpoofForm(r *http.Request) (spoofForm, error) {
 func (s *Server) handleSpoofOverview(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	version, installed := spoof.Installed()
-	_, wgErr := exec.LookPath("wg")
-	_, moduleErr := os.Stat("/sys/module/wireguard")
+	wg := spoof.WireGuardStatus()
 	resp := map[string]any{
 		"root":           os.Geteuid() == 0,
-		"wg_present":     wgErr == nil,
-		"wg_module":      moduleErr == nil,
+		"wg_present":     wg.Tools,
+		"wg_module":      wg.Module,
 		"core_installed": installed,
 		"core_version":   version,
 		"core_update":    installed && spoof.NeedsInstall(),
@@ -104,6 +102,23 @@ func (s *Server) handleSpoofInstall(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "version": spoof.PinnedVersion()})
+}
+
+// handleSpoofWireGuardInstall installs wireguard-tools and loads the kernel
+// module, on request only (the panel asks for confirmation first).
+func (s *Server) handleSpoofWireGuardInstall(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), 6*time.Minute)
+	defer cancel()
+	st, err := spoof.InstallWireGuard(ctx)
+	if errors.Is(err, spoof.ErrWireGuardBusy) {
+		writeError(w, http.StatusConflict, err)
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "tools": st.Tools, "module": st.Module})
 }
 
 func (s *Server) handleSpoofKeygen(w http.ResponseWriter, r *http.Request) {

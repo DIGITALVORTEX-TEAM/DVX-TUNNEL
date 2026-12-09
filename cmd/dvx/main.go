@@ -162,6 +162,9 @@ func main() {
 	case "spoof":
 		spoofCommand(args)
 
+	case "waterwall", "ww":
+		waterwallCommand(args)
+
 	case "version", "-v", "--version":
 		fmt.Println("dvx", version.Version)
 
@@ -187,6 +190,7 @@ func main() {
   optimize                     apply BBR and buffer tuning
   catalog                      list tunnel methods
   spoof <sub>                  spoof engine: install, reachability, find, up/down (see: dvx spoof)
+  waterwall <sub>              WaterWall tunnels: install, list, up/down, bundle, import (see: dvx waterwall)
   version
 `)
 	}

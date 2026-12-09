@@ -65,7 +65,11 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
 
 ### Движок Spoof
 
-Против файрволов 3-го уровня с белым списком вкладка **Spoof** поднимает между двумя вашими серверами UDP-канал с подменой источника и WireGuard поверх него. Она скачивает Apache-2.0 ядро [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) (с фиксированным sha256, fail-closed и авто-откатом) и запускает его в юните `dvx-spoof@` с ограничением `CAP_NET_RAW` и стандартным юнитом `wg-quick@` сверху. Панель проводит оба сервера через четыре фазы: **предпроверка** (root, `wg`, модуль ядра, ядро), матрица **достижимости** go/no-go (каждое направление × транспорт), **поиск spoof-IP** с ранжированием кандидатов по скорости и задержке и авто-выбором лучших для каждого направления, затем **запуск**. Вставьте строку `spf1_` на втором сервере для авто-настройки. Требуется root / `CAP_NET_RAW` и `wireguard`. CLI: `dvx spoof install | reachability <name> | find <name> <cidr> | up <name>`.
+Против файрволов 3-го уровня с белым списком вкладка **Spoof** поднимает между двумя вашими серверами UDP-канал с подменой источника и WireGuard поверх него. Она скачивает Apache-2.0 ядро [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) (с фиксированным sha256, fail-closed и авто-откатом) и запускает его в юните `dvx-spoof@` с ограничением `CAP_NET_RAW` и стандартным юнитом `wg-quick@` сверху. Панель проводит оба сервера через четыре фазы: **предпроверка** (root, `wg`, модуль ядра, ядро), матрица **достижимости** go/no-go (каждое направление × транспорт), **поиск spoof-IP** с ранжированием кандидатов по скорости и задержке и авто-выбором лучших для каждого направления, затем **запуск**. Вставьте строку `spf1_` на втором сервере для авто-настройки. Требуется root / `CAP_NET_RAW` и WireGuard; если WireGuard нет, предпроверка показывает кнопку **Install WireGuard** (или `dvx spoof install-wg`), которая только после вашего подтверждения ставит `wireguard-tools` менеджером пакетов сервера и загружает модуль ядра. CLI: `dvx spoof install | install-wg | reachability <name> | find <name> <cidr> | up <name>`.
+
+### Движок WaterWall
+
+Вкладка **WaterWall** строит туннели на ядре [WaterWall](https://github.com/radkesvat/WaterWall) под MPL-2.0 (v1.6.2, фиксированный sha256 и авто-откат; DVX пишет только его JSON-конфиги). Она покрывает описанные в документации типы туннелей: 35 режимов и 81 вариант. Потоковые транспорты (TCP, AEAD, TLS, WebSocket, HTTP/2, Reality, QUIC, KCP, KCP+FEC, TLS поверх KCP, ENet, GameNetworkingSockets, BGP4, RTMP, RTMPS), каждый прямой или обратный, с Mux или без; relay, ConnectionStripe и три режима HalfDuplex; пакетные туннели (BitSwap, ProtoSwap, ICMP и FakeTCP с TUN или без, WireGuard); и шесть **игровых пресетов** для минимального пинга: Native relay, WireGuard, KCP turbo, KCP turbo + FEC, ENet и FakeTCP UDP. Создайте туннель на одном сервере и вставьте его строку `wwt1_` на другом. **Тест скорости** запускает ответчик на сервере Kharej и с иранского сервера сравнивает все режимы, не перехватывающие сырые пакеты (19 в быстром тесте, 38 с Mux): ранжирует пинг, джиттер, потери и скорость и отмечает режим с минимальным пингом, самый быстрый и рекомендуемый; кнопка **Use this** заполняет форму создания. Туннели работают в юните `dvx-waterwall@`, ограниченном `CAP_NET_ADMIN`, `CAP_NET_RAW` и `CAP_NET_BIND_SERVICE`. CLI: `dvx waterwall install | list | modes | up <name> | bundle <name> | import <wwt1_…>`.
 
 ## Веб-панель
 
@@ -102,6 +106,12 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
 [Движок Spoof](#движок-spoof) в виде пошагового мастера: предпроверка, матрица достижимости направление × транспорт, поиск spoof-IP с ранжированием по скорости и задержке, затем сохранение и запуск. Каждый туннель показывает handshake WireGuard и кнопки управления.
 
 <p align="center"><img src="assets/panel-spoof.png" alt="Spoof: предпроверка, матрица достижимости, поиск spoof-IP и статус туннелей" width="960"></p>
+
+### WaterWall
+
+[Движок WaterWall](#движок-waterwall): установка ядра, двусторонний тест скорости с выбором лучшего режима, игровые пресеты, форма создания с направлением, Mux и несколькими портами, управление и логи туннелей и полный каталог режимов с поиском.
+
+<p align="center"><img src="assets/panel-waterwall.png" alt="WaterWall: ядро, тест скорости с выбором лучшего режима и игровые пресеты" width="960"></p>
 
 ### Темы и мобильная версия
 

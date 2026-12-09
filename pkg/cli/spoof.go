@@ -29,6 +29,21 @@ func SpoofInstall(ctx context.Context) {
 	Ok("spoof core installed: " + spoof.PinnedVersion())
 }
 
+// SpoofInstallWireGuard installs wireguard-tools and loads the kernel module.
+func SpoofInstallWireGuard(ctx context.Context) bool {
+	if spoof.WireGuardStatus().Ready() {
+		Ok("WireGuard is already installed")
+		return true
+	}
+	Info("installing wireguard-tools with the system package manager…")
+	if _, err := spoof.InstallWireGuard(ctx); err != nil {
+		Err(err.Error())
+		return false
+	}
+	Ok("WireGuard installed")
+	return true
+}
+
 // SpoofKeygen prints a fresh WireGuard keypair.
 func SpoofKeygen() {
 	kp, err := spoof.GenerateKeypair()
@@ -199,12 +214,17 @@ func SpoofMenu() {
 		} else {
 			Subtle("core not installed")
 		}
+		wgReady := spoof.WireGuardStatus().Ready()
+		if !wgReady {
+			Subtle("WireGuard not installed — spoof tunnels need it (option 6)")
+		}
 		fmt.Println()
 		Opt("1", "Install / Update Core", "download + sha256 verify the spoof core")
 		Opt("2", "List Tunnels", "configured spoof tunnels and their state")
 		Opt("3", "Reachability Test", "Phase 1: can the two servers spoof each other")
 		Opt("4", "Bring Up / Down", "start or stop a spoof tunnel")
 		Opt("5", "Setup Bundle", "print the spf1_ bundle for the other server")
+		Opt("6", "Install WireGuard", "wireguard-tools + kernel module, via the package manager")
 		Opt("0", "Back", "")
 		fmt.Println()
 		Rule()
@@ -236,6 +256,13 @@ func SpoofMenu() {
 			name := Ask("Tunnel name", "")
 			if name != "" {
 				SpoofBundle(name)
+			}
+			Pause()
+		case "6":
+			if wgReady {
+				Ok("WireGuard is already installed")
+			} else if Confirm("Install wireguard-tools with the system package manager?", true) {
+				SpoofInstallWireGuard(ctx)
 			}
 			Pause()
 		case "0", "":

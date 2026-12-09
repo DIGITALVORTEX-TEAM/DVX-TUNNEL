@@ -51,6 +51,82 @@ function serveSponsor(req, res, url, send) {
  }
  res.writeHead(200, { ...headers, 'Content-Length': item.bytes.length }); res.end(item.bytes);
 }
+const wwCatalog = JSON.parse(await readFile(new URL('./fixtures/waterwall-modes.json', import.meta.url), 'utf8'));
+function wwState() {
+ return state.ww ||= { installed: false, tunnels: [], server: { active: false }, bench: null, lastCreate: null, benchPolls: 0 };
+}
+function wwRowName(c) {
+ const m = wwCatalog.modes.find(x => x.id === c.mode);
+ return m.name + (c.mux ? ' · Mux' : '');
+}
+function wwBenchView(ww) {
+ const job = ww.bench;
+ if (!job) return undefined;
+ ww.benchPolls++;
+ const done = Math.min(job.rows.length, ww.benchPolls * 6);
+ const rows = job.rows.map((r, i) => i < done ? r : { ...r, state: i === done ? 'running' : 'pending' });
+ if (done < job.rows.length) return { status: 'running', rows, current: done, started_at: job.started_at };
+ const ok = rows.filter(r => r.state === 'done');
+ const by = f => ok.reduce((a, b) => f(b) < f(a) ? b : a).key;
+ return { status: 'done', rows, current: rows.length, best: 'game-kcp/direct/plain', best_game: by(r => r.game_score), best_speed: by(r => -r.down_mbps), started_at: job.started_at };
+}
+function serveSpoof(req, path, send) {
+ const sp = state.spoof ||= { wg: false, installs: 0 };
+ if (path === '/api/spoof' && req.method === 'GET') {
+  send(200, { root: true, wg_present: sp.wg, wg_module: sp.wg, core_installed: true, core_version: 'v3.0.2', core_update: false, pinned_version: 'v3.0.2', tunnels: [] }); return;
+ }
+ if (path === '/api/spoof/wireguard/install' && req.method === 'POST') { sp.installs++; sp.wg = true; send(200, { ok: true, tools: true, module: true }); return; }
+ send(404, {});
+}
+function serveWaterwall(req, path, body, send) {
+ const ww = wwState();
+ if (path === '/api/waterwall' && req.method === 'GET') {
+  send(200, { root: true, tun: true, core_installed: ww.installed, core_version: ww.installed ? 'v1.6.2' : '', core_update: false, pinned_version: 'v1.6.2', modes: wwCatalog.modes, variants: wwCatalog.variants, bench_server: ww.server, self_ip: '198.51.100.20', tunnels: ww.tunnels, bench: wwBenchView(ww) });
+  return;
+ }
+ if (path === '/api/waterwall/install') { ww.installed = true; send(200, { ok: true, version: 'v1.6.2' }); return; }
+ if (path === '/api/waterwall/tunnels' && req.method === 'POST') {
+  ww.lastCreate = body;
+  if (ww.tunnels.some(t => t.name === body.name)) { send(400, { error: 'a WaterWall tunnel with this name already exists; delete it first' }); return; }
+  const m = wwCatalog.modes.find(x => x.id === body.mode);
+  ww.tunnels.push({ name: body.name, mode: body.mode, mode_name: m.name, family: m.family, role: body.role, reverse: body.reverse, mux: body.mux, iran_ip: body.iran_ip, kharej_ip: body.kharej_ip, ports: body.ports, transport_port: body.transport_port || 8443, active: body.start, enabled: body.start, state: body.start ? 'active' : 'inactive', restarts: 0 });
+  send(200, { ok: true, name: body.name, bundle: 'wwt1_fixture-' + body.name }); return;
+ }
+ const tunnel = path.match(/^\/api\/waterwall\/tunnels\/([^/]+)(?:\/(\w+))?$/);
+ if (tunnel) {
+  const t = ww.tunnels.find(x => x.name === decodeURIComponent(tunnel[1]));
+  if (!t) { send(404, { error: 'tunnel not found' }); return; }
+  const action = tunnel[2];
+  if (req.method === 'DELETE') { ww.tunnels = ww.tunnels.filter(x => x !== t); send(200, { ok: true }); return; }
+  if (action === 'up' || action === 'restart') { t.active = true; t.state = 'active'; send(200, { ok: true }); return; }
+  if (action === 'down') { t.active = false; t.state = 'inactive'; send(200, { ok: true }); return; }
+  if (action === 'bundle') { send(200, { bundle: 'wwt1_fixture-' + t.name }); return; }
+  if (action === 'logs') { send(200, { logs: 'Waterwall version 1.6.2\nloaded config.json' }); return; }
+ }
+ if (path === '/api/waterwall/bench/server/start') {
+  assert.equal(body.iran_ip, '192.0.2.10');
+  ww.server = { active: true, link: 'wwb1_fixture-link', host: '198.51.100.20', iran_ip: body.iran_ip, ports_lo: 24000, ports_hi: 24152, candidates: wwCatalog.candidates.length, expires_at: Math.floor(Date.now() / 1000) + 900 };
+  send(200, ww.server); return;
+ }
+ if (path === '/api/waterwall/bench/server/stop') { ww.server = { active: false }; send(200, { ok: true }); return; }
+ if (path === '/api/waterwall/bench/start') {
+  assert.equal(body.link, 'wwb1_fixture-link');
+  const cands = wwCatalog.candidates.filter(c => !body.quick || c.quick);
+  const rows = cands.map((c, i) => {
+   const rtt = c.mode === 'game-enet' ? 39.5 : c.mode.startsWith('game-') ? 41 + i * 0.3 : 46 + (i % 7) * 2.1;
+   const r = { key: c.key, mode: c.mode, name: wwRowName(c), mux: c.mux, state: 'done', rtt_ms: rtt, min_ms: rtt - 2, jitter_ms: 0.8 + (i % 4) * 0.6, loss_pct: 0, down_mbps: 180 - i * 3, up_mbps: 120 - i * 2 };
+   r.game_score = r.rtt_ms + 2 * r.jitter_ms;
+   return r;
+  });
+  const failed = rows.findIndex(r => r.mode === 'gns');
+  if (failed >= 0) rows[failed] = { ...rows[failed], state: 'failed', error: 'no reply within 10s' };
+  ww.bench = { rows, started_at: Math.floor(Date.now() / 1000) }; ww.benchPolls = 0;
+  send(200, { ok: true }); return;
+ }
+ if (path === '/api/waterwall/bench/stop') { ww.bench = null; send(200, { ok: true }); return; }
+ if (path === '/api/waterwall/bench') { send(200, wwBenchView(ww) || { status: 'idle' }); return; }
+ send(404, {});
+}
 let state;
 function reset() { state = { path: '/panel-browser-test', tunnels: [], createCalls: 0, deployCalls: 0, restartCalls: 0, updateCalls: 0, stopCalls: 0, startCalls: 0, restoreCalls: 0, failStart: false, awaitPeer: false, lastCreate: null, lastUpdate: null, lastRestore: null, listener: false, jobStarted: false }; }
 reset();
@@ -133,6 +209,8 @@ const server = createServer(async (req, res) => {
   if (route === '/api/overview') { send(200, overview()); return; }
   const requestURL = new URL(route, 'http://fixture.invalid');
   if (['/api/sponsor', '/api/sponsor/image'].includes(requestURL.pathname)) { serveSponsor(req, res, requestURL, send); return; }
+  if (requestURL.pathname === '/api/spoof' || requestURL.pathname.startsWith('/api/spoof/')) { serveSpoof(req, requestURL.pathname, send); return; }
+  if (requestURL.pathname === '/api/waterwall' || requestURL.pathname.startsWith('/api/waterwall/')) { serveWaterwall(req, requestURL.pathname, body, send); return; }
   if (route === '/api/hostips') { send(200, {}); return; }
   if (route === '/api/auto-refresh') {
    if (req.method === 'POST') state.restartHours = body.hours;
@@ -1146,6 +1224,113 @@ async function exerciseLivePause() {
  }
 }
 
+async function exerciseSpoofWireGuard() {
+ reset();
+ const page = watchPage(await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'en-US' }));
+ try {
+  await login(page);
+  await page.getByRole('tab', { name: 'Spoof', exact: true }).click();
+  const btn = page.locator('#sp-wg-btn');
+  await btn.waitFor();
+  await page.locator('#sp-wg-note').waitFor();
+  page.once('dialog', d => d.dismiss());
+  await btn.click();
+  assert.equal(state.spoof.installs, 0, 'cancelling the confirmation must not install');
+  page.once('dialog', d => { assert.match(d.message(), /wireguard-tools/); d.accept(); });
+  await btn.click();
+  await page.locator('#toast').filter({ hasText: 'WireGuard installed' }).waitFor();
+  await btn.waitFor({ state: 'hidden' });
+  await page.locator('#sp-wg-note').waitFor({ state: 'hidden' });
+  assert.equal(state.spoof.installs, 1);
+ } finally { await page.close(); }
+}
+async function exerciseWaterwall() {
+ for (const [width, theme] of [[1440, 'dark'], [390, 'light']]) {
+  reset();
+  const page = watchPage(await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme, locale: 'en-US' }));
+  try {
+   await login(page);
+   await page.getByRole('tab', { name: 'WaterWall', exact: true }).click();
+   await page.locator('#view-waterwall').waitFor();
+   assert.equal(new URL(page.url()).hash, '#/waterwall');
+   await page.locator('#ww-mode option').first().waitFor({ state: 'attached' });
+   assert.equal(await page.locator('#ww-mode option').count(), wwCatalog.modes.length);
+   assert.equal(await page.locator('#ww-count').textContent(), String(wwCatalog.variants));
+   assert.equal(await page.locator('#ww-games .ww-game').count(), wwCatalog.modes.filter(m => m.family === 'game').length);
+   assert.equal(await page.locator('#ww-catalog .ww-cat-item').count(), wwCatalog.modes.length);
+   await page.locator('#ww-filter').fill('reality');
+   assert.equal(await page.locator('#ww-catalog .ww-cat-item').count(), 1);
+   await page.locator('#ww-filter').fill('');
+
+   await page.locator('#ww-install-btn').click();
+   await page.locator('#ww-core-status').filter({ hasText: 'v1.6.2 installed' }).waitFor();
+   assert.equal(await page.locator('#ww-install-btn').isDisabled(), true);
+
+   // Gaming preset prefills the form; direction/Mux lock where the mode has none.
+   await page.locator('#ww-games .ww-game[data-mode="game-kcp"]').click();
+   assert.equal(await page.locator('#ww-mode').inputValue(), 'game-kcp');
+   assert.equal(await page.locator('#ww-games .ww-game[data-mode="game-kcp"]').getAttribute('aria-pressed'), 'true');
+   assert.equal(await page.locator('#ww-mux').isDisabled(), !wwCatalog.modes.find(m => m.id === 'game-kcp').mux);
+   await page.locator('#ww-mode').selectOption('reality');
+   await page.locator('#ww-sni-wrap').waitFor();
+   await page.locator('#ww-mode').selectOption('tls');
+   assert.equal(await page.locator('#ww-sni-wrap').isHidden(), true);
+   await page.locator('#ww-dir').selectOption('reverse');
+   await page.locator('#ww-mux').selectOption('1');
+   await page.locator('#ww-muxn-wrap').waitFor();
+
+   await page.locator('#ww-ports').fill('443, 2053/both, bad');
+   await page.locator('#ww-create-btn').click();
+   await page.locator('#toast').filter({ hasText: 'Can\'t read port "bad"' }).waitFor();
+   await page.locator('#ww-name').fill('ww1');
+   await page.locator('#ww-iran-ip').fill('192.0.2.10');
+   await page.locator('#ww-kharej-ip').fill('198.51.100.20');
+   await page.locator('#ww-ports').fill('443, 2053/both, 8443:443/udp');
+   await page.locator('#ww-create-btn').click();
+   await page.locator('#ww-list .ww-tun').waitFor();
+   const sent = state.ww.lastCreate;
+   assert.deepEqual(sent.ports, [{ port: 443, target: 0, proto: 'tcp' }, { port: 2053, target: 0, proto: 'both' }, { port: 8443, target: 443, proto: 'udp' }]);
+   assert.equal(sent.mode, 'tls'); assert.equal(sent.reverse, true); assert.equal(sent.mux, true); assert.equal(sent.start, true);
+   assert.equal(await page.locator('#ww-bundle').inputValue(), 'wwt1_fixture-ww1');
+   await page.locator('#ww-list').getByRole('button', { name: 'Stop' }).click();
+   await page.locator('#ww-list .ww-state.off').waitFor();
+   await page.locator('#ww-list').getByRole('button', { name: 'Logs' }).click();
+   await page.locator('#ww-logs').filter({ hasText: 'loaded config.json' }).waitFor();
+
+   // Kharej side: start the responder and show its link.
+   await page.locator('#ww-bs-iran').fill('192.0.2.10');
+   await page.locator('#ww-bs-start').click();
+   await page.locator('#ww-bs-out textarea').waitFor();
+   assert.equal(await page.locator('#ww-bs-out textarea').inputValue(), 'wwb1_fixture-link');
+   await page.locator('#ww-bs-stop').click();
+   await page.locator('#ww-bs-out textarea').waitFor({ state: 'detached' });
+
+   // Iran side: run the test, watch it progress, then apply the recommendation.
+   await page.locator('#ww-bt-iran').click();
+   await page.locator('#ww-bench-iran').waitFor();
+   await page.locator('#ww-bc-start').click();
+   await page.locator('#toast').filter({ hasText: 'Paste the wwb1_ link' }).waitFor();
+   await page.locator('#ww-bc-link').fill('wwb1_fixture-link');
+   await page.locator('#ww-bc-start').click();
+   await page.locator('#ww-bc-out .run').first().waitFor();
+   await page.locator('#ww-bc-best .ww-pick').first().waitFor({ timeout: 30000 });
+   assert.equal(await page.locator('#ww-bc-best .ww-pick').count(), 3);
+   assert.equal(await page.locator('#ww-bc-out tr.win').count(), 1);
+   assert.equal(await page.locator('#ww-bc-out .bad').count(), 1);
+   assert.equal(await page.locator('#ww-bc-out tr').count(), wwCatalog.candidates.filter(c => c.quick).length + 1);
+   await page.locator('#toast').waitFor({ state: 'hidden' });
+   await page.screenshot({ path: `test-results/waterwall-${width}.png`, fullPage: true });
+   await page.locator('#ww-bc-best .ww-pick').first().getByRole('button', { name: 'Use this' }).click();
+   assert.equal(await page.locator('#ww-mode').inputValue(), 'game-kcp');
+   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'WaterWall overflows ' + width);
+
+   page.once('dialog', d => d.accept());
+   await page.locator('#ww-list').getByRole('button', { name: 'Delete' }).click();
+   await page.locator('#ww-list .ww-empty').waitFor();
+   assert.equal(state.ww.tunnels.length, 0);
+  } finally { await page.close(); }
+ }
+}
 async function exercisePageScroll() {
  reset();
  for (let i = 0; i < 8; i++) state.tunnels.push(makeTunnel({}));
@@ -1193,6 +1378,8 @@ try {
  await exerciseOverviewTraffic();
  await exerciseLivePause();
  await exercisePageScroll();
+ await exerciseWaterwall();
+ await exerciseSpoofWireGuard();
  reset();
  const page = watchPage(await browser.newPage({ viewport: { width: 1440, height: 1000 } }));
  // Reproduce the legacy Secure-cookie collision on a non-loopback hostname.
@@ -1580,7 +1767,7 @@ try {
  await ui.emulateMedia({ reducedMotion: 'reduce' });
  for (const width of [320, 360, 390, 560, 720, 768, 850, 960, 1024, 1280, 1440]) {
   await ui.setViewportSize({ width, height: 900 });
-  for (const view of ['overview', 'test', 'tunnels', 'manage']) {
+  for (const view of ['overview', 'test', 'tunnels', 'manage', 'waterwall']) {
    await ui.locator('#nav-' + view).click();
    await ui.locator('#view-' + view).waitFor();
    assert.equal(await ui.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, view + ' overflows ' + width);
@@ -1687,6 +1874,8 @@ try {
  assert.deepEqual(consoleErrors, []);
  console.log('Expected fixture HTTP responses:', [...expectedHTTP].map(([response, count]) => `${response} (${count})`).join(', '));
  console.log('PASS: English and Persian desktop/mobile command palette, keyboard shortcuts, bilingual search, focus, theme toggling, filter and search combinations, combined traffic curves and missing samples, system clipboard for single and grouped port rules, IP and setup links');
- console.log('PASS: keyboard section navigation, waiting-peer state, 3 themes, 7 accents, persisted appearance, modal focus return, update restart failure, proxy HTTP failure, management controls and 4 sections at 11 widths (320–1440), no unexpected console or page errors');
+ console.log('PASS: keyboard section navigation, waiting-peer state, 3 themes, 7 accents, persisted appearance, modal focus return, update restart failure, proxy HTTP failure, management controls and 5 sections at 11 widths (320–1440), no unexpected console or page errors');
+ console.log('PASS: Spoof opt-in WireGuard install (confirm, cancel, install, hides when ready)');
+ console.log('PASS: WaterWall tab: core install, 35-mode catalog and filter, gaming presets, create with direction/Mux/ports, tunnel controls and logs, Kharej responder link, Iran speed test progress, best-mode picks and apply, desktop/mobile');
  console.log('PASS: legacy Secure cookie recovery, login/overview race, update dialog, telemetry chart, health check, validation, Create, Edit, live log, stop/start, filters, failed-start retry, Iran listener, Kharej live job, direct deployment, restore, settings, hash routing, desktop/mobile overflow, built-in proxy scope and credentials, protected-stream options, listener return link, QUIC settings, adaptive FEC, FakeTCP settings');
 } finally { await browser.close({ reason: 'Panel browser suite cleanup' }); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }

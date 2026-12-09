@@ -65,7 +65,11 @@ On Kharej, open **Manage → Built-in Proxy** for SOCKS5 (TCP/UDP) or HTTP/CONNE
 
 ### Spoof engine
 
-For whitelist-based Layer-3 firewalls, the **Spoof** tab runs a spoofed-source UDP pipe between your two servers with WireGuard on top. It bundles the Apache-2.0 [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) core (sha256-pinned, fail-closed, auto-rollback) and runs it under a `CAP_NET_RAW`-scoped `dvx-spoof@` unit with a standard `wg-quick@` unit on top. The panel walks both servers through four phases: **preflight** (root, `wg`, kernel module, core), a **reachability** go/no-go matrix (each direction × transport), a **spoof-IP finder** that ranks candidates by throughput and latency and auto-selects the best per direction, then **bring-up**. Paste the `spf1_` bundle on the second server to auto-configure it. Needs root / `CAP_NET_RAW` and `wireguard`. CLI: `dvx spoof install | reachability <name> | find <name> <cidr> | up <name>`.
+For whitelist-based Layer-3 firewalls, the **Spoof** tab runs a spoofed-source UDP pipe between your two servers with WireGuard on top. It bundles the Apache-2.0 [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) core (sha256-pinned, fail-closed, auto-rollback) and runs it under a `CAP_NET_RAW`-scoped `dvx-spoof@` unit with a standard `wg-quick@` unit on top. The panel walks both servers through four phases: **preflight** (root, `wg`, kernel module, core), a **reachability** go/no-go matrix (each direction × transport), a **spoof-IP finder** that ranks candidates by throughput and latency and auto-selects the best per direction, then **bring-up**. Paste the `spf1_` bundle on the second server to auto-configure it. Needs root / `CAP_NET_RAW` and WireGuard; if WireGuard is missing, the preflight offers an **Install WireGuard** button (or `dvx spoof install-wg`) that adds `wireguard-tools` with the server's package manager and loads the kernel module, only after you confirm. CLI: `dvx spoof install | install-wg | reachability <name> | find <name> <cidr> | up <name>`.
+
+### WaterWall engine
+
+The **WaterWall** tab builds tunnels on the MPL-2.0 [WaterWall](https://github.com/radkesvat/WaterWall) core (v1.6.2, sha256-pinned with auto-rollback; DVX writes only its JSON configs). It covers the documented tunnel types as 35 modes and 81 variants: stream carriers (TCP, AEAD, TLS, WebSocket, HTTP/2, Reality, QUIC, KCP, KCP+FEC, TLS over KCP, ENet, GameNetworkingSockets, BGP4, RTMP, RTMPS), each direct or reverse and with or without Mux; native relay, ConnectionStripe and three HalfDuplex splits; packet tunnels (BitSwap, ProtoSwap, ICMP and fake-TCP, with or without TUN, and WireGuard); and six **gaming presets** tuned for the lowest ping: Native relay, WireGuard, KCP turbo, KCP turbo + FEC, ENet and FakeTCP UDP. Create a tunnel on one server and paste its `wwt1_` bundle on the other. The **speed test** starts a responder on the Kharej server, races every mode that doesn't capture raw packets from the Iran server (19 quick, 38 with Mux), ranks ping, jitter, loss and throughput, and marks the lowest-ping, fastest and recommended mode; **Use this** fills the create form. Tunnels run under a `dvx-waterwall@` unit scoped to `CAP_NET_ADMIN`, `CAP_NET_RAW` and `CAP_NET_BIND_SERVICE`. CLI: `dvx waterwall install | list | modes | up <name> | bundle <name> | import <wwt1_…>`.
 
 ## Web panel
 
@@ -102,6 +106,12 @@ Health check, kernel tuning (BBR, fq, socket buffers), restart all, change a pee
 The [Spoof engine](#spoof-engine) as a guided wizard: preflight checks, a direction × transport reachability matrix, a spoof-IP finder that ranks candidates by throughput and latency, then save and bring up. Each tunnel shows its WireGuard handshake and controls.
 
 <p align="center"><img src="assets/panel-spoof.png" alt="Spoof: preflight, reachability matrix, ranked spoof-IP finder and tunnel status" width="960"></p>
+
+### WaterWall
+
+The [WaterWall engine](#waterwall-engine): core install, a two-sided speed test with best-mode picks, gaming presets, a create form with direction, Mux and multi-port mapping, tunnel controls and logs, and the full searchable mode catalog.
+
+<p align="center"><img src="assets/panel-waterwall.png" alt="WaterWall: core, speed test with best-mode picks and gaming presets" width="960"></p>
 
 ### Themes and mobile
 

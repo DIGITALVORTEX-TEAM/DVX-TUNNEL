@@ -24,6 +24,9 @@ func Up(ctx context.Context, name string) error {
 	}
 	if err := systemctl(ctx, "enable", "--now", WGUnit(name)); err != nil {
 		// Leave the core running; the caller reports the WG failure.
+		if !WireGuardStatus().Ready() {
+			return fmt.Errorf("wireguard did not come up: WireGuard is not installed on this server — use Install WireGuard in the Spoof tab or run: dvx spoof install-wg")
+		}
 		return fmt.Errorf("wireguard did not come up: %w", err)
 	}
 	return nil

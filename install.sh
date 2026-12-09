@@ -197,6 +197,9 @@ fetch_release() {
     if awk '$2 == "dvx-spoof@.service" { found = 1 } END { exit !found }' "${WORK}/SHA256SUMS"; then
         ASSETS+=("dvx-spoof@.service")
     fi
+    if awk '$2 == "dvx-waterwall@.service" { found = 1 } END { exit !found }' "${WORK}/SHA256SUMS"; then
+        ASSETS+=("dvx-waterwall@.service")
+    fi
     for a in "${ASSETS[@]}"; do
         curl -fsSL --retry 3 --connect-timeout 15 --max-time 300 "${base}/${a}" -o "${WORK}/${a}" \
             || die "download failed: ${base}/${a}"
@@ -360,6 +363,9 @@ use_offline() {
         awk '$2 == "dvx-proxy.service" { found = 1 } END { exit !found }' "${WORK}/SHA256SUMS"; then
         ASSETS+=(dvx-proxy.service)
     fi
+    if awk '$2 == "dvx-waterwall@.service" { found = 1 } END { exit !found }' "${WORK}/SHA256SUMS"; then
+        ASSETS+=("dvx-waterwall@.service")
+    fi
     for a in "${ASSETS[@]}"; do
         [[ -f "${bundle_dir}/${a}" ]] || die "missing ${a} in offline bundle (this server is linux/${ARCH}; use dvx-offline-${ARCH}.zip or the universal dvx-offline.zip)"
         cp "${bundle_dir}/${a}" "${WORK}/${a}"
@@ -412,11 +418,14 @@ fi
 if [[ -f "${WORK}/dvx-spoof@.service" ]]; then
     units+=("dvx-spoof@.service")
 fi
+if [[ -f "${WORK}/dvx-waterwall@.service" ]]; then
+    units+=("dvx-waterwall@.service")
+fi
 for unit in "${units[@]}"; do
     sed 's/\r$//' "${WORK}/${unit}" > "${WORK}/unit-normalized"
     atomic_binary "${WORK}/unit-normalized" "/etc/systemd/system/${unit}" 0644
 done
-install -d -m 0700 /etc/dvx /etc/dvx/tunnels /etc/dvx/spoof
+install -d -m 0700 /etc/dvx /etc/dvx/tunnels /etc/dvx/spoof /etc/dvx/waterwall
 install -d -m 0755 /opt/dvx/bin
 if command -v restorecon >/dev/null 2>&1; then
     restorecon -RF /usr/local/bin/dvx /usr/local/bin/dvx-engine /usr/local/bin/dvx /usr/local/lib/dvx /etc/systemd/system/dvx*.service 2>/dev/null || true

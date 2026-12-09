@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.6.0]
+
+### Added
+
+- New **WaterWall** engine (`pkg/waterwall`): tunnels built on the MPL-2.0 [WaterWall](https://github.com/radkesvat/WaterWall) core, pinned to v1.6.2 and installed by sha256 (fail-closed, auto-rollback, old-CPU build picked automatically). DVX only writes the core's JSON configs.
+- 35 modes and 81 variants covering the documented tunnel types: 15 stream carriers (TCP, AEAD, TLS, WebSocket, HTTP/2, Reality, QUIC, KCP, KCP+FEC, TLS over KCP, ENet, GameNetworkingSockets, BGP4, RTMP, RTMPS), each direct or reverse and with or without Mux; native relay, ConnectionStripe and three HalfDuplex splits; BitSwap, ProtoSwap, ICMP and fake-TCP packet tunnels with or without TUN; and WireGuard. Multi-port mapping with TCP, UDP or both; UDP crosses stream carriers framed over TCP.
+- Six gaming presets tuned for the lowest ping: Native relay, WireGuard, KCP turbo, KCP turbo + FEC, ENet and FakeTCP UDP.
+- Mode speed test: a responder on the Kharej server and a runner on the Iran server race every mode that doesn't capture raw packets (19 quick, 38 with Mux), rank ping, jitter, loss and throughput, and mark the lowest-ping, fastest and recommended mode. It runs in a transient, capability-scoped systemd unit that stops itself after 15 minutes.
+- Panel **WaterWall** tab: core install, speed test, gaming presets, create form, `wwt1_` bundle import/export, tunnel controls and logs, and a searchable mode catalog.
+- CLI: `dvx waterwall install | list | modes | up | down | restart | status | logs | bundle | import | delete`, and a WaterWall entry in the interactive menu (Update, Uninstall and Exit move to 9, 10 and 11).
+- Tunnels run under a hardened `dvx-waterwall@` unit scoped to `CAP_NET_ADMIN`, `CAP_NET_RAW` and `CAP_NET_BIND_SERVICE`. The panel installs the unit itself if the installer hasn't.
+
+- Spoof: opt-in **Install WireGuard** button in the preflight and `dvx spoof install-wg` (also option 6 in the Spoof menu). After you confirm, it installs `wireguard-tools` with the server's package manager (apt, dnf, yum, zypper, apk or pacman) and loads the kernel module; a Spoof tunnel that fails to start without WireGuard now says how to install it.
+
+### Fixed
+
+- Uninstall now stops Spoof and WaterWall tunnels and removes their units and `/opt/dvx` instead of leaving them restarting without configs.
+
 ## [2.5.0]
 
 ### Added

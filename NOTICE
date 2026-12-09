@@ -16,6 +16,15 @@ invokes it.
   https://github.com/ParsaKSH/spoof-tunnel
   License: https://www.apache.org/licenses/LICENSE-2.0
 
+The DVX WaterWall engine downloads and runs, as a separate pinned binary, the
+WaterWall core. It is not modified or linked into DVX; DVX only installs it,
+writes its configuration files and invokes it. Its source code is available at
+the address below.
+  WaterWall — Copyright (c) radkesvat and contributors, licensed under the
+  Mozilla Public License 2.0
+  https://github.com/radkesvat/WaterWall
+  License: https://www.mozilla.org/MPL/2.0/
+
 Fonts embedded in the DVX web panel (SIL Open Font License 1.1):
   Space Grotesk — Copyright 2020 The Space Grotesk Project Authors
   JetBrains Mono — Copyright 2020 The JetBrains Mono Project Authors

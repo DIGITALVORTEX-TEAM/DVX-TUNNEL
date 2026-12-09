@@ -24,6 +24,10 @@ func spoofCommand(args []string) {
 	switch sub {
 	case "install":
 		cli.SpoofInstall(ctx)
+	case "install-wg", "install-wireguard":
+		if !cli.SpoofInstallWireGuard(ctx) {
+			os.Exit(1)
+		}
 	case "keygen":
 		cli.SpoofKeygen()
 	case "list":
@@ -67,6 +71,7 @@ func spoofUsage() {
 	fmt.Print(`Usage: dvx spoof <command>
 
   install                      download + sha256-verify + install the spoof core
+  install-wg                   install wireguard-tools + load the kernel module (apt/dnf/yum/zypper/apk/pacman)
   keygen                       print a fresh WireGuard keypair
   list                         list configured spoof tunnels and their state
   reachability <name>          Phase 1: direction x transport go/no-go matrix
