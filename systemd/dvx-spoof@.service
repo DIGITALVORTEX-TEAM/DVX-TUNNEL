@@ -1,0 +1,34 @@
+[Unit]
+Description=DVX spoof core %i
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/opt/dvx/bin/spoof run -c /etc/dvx/spoof/%i/core.json
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+
+# Raw-socket spoofing needs CAP_NET_RAW and nothing more. Scope it tightly and
+# drop every other privilege so the engine cannot do anything else.
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/etc/dvx/spoof
+PrivateTmp=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target
