@@ -166,3 +166,62 @@ func TestWaitBenchCoreReportsLog(t *testing.T) {
 		t.Fatalf("listening core reported as down: %v", err)
 	}
 }
+
+func stubBusy(t *testing.T, busy ...string) {
+	old := portBusy
+	set := map[string]bool{}
+	for _, b := range busy {
+		set[b] = true
+	}
+	portBusy = func(proto string, port int) bool { return set[proto+"/"+strconv.Itoa(port)] }
+	t.Cleanup(func() { portBusy = old })
+}
+
+func TestListenerPortsCoverEveryBind(t *testing.T) {
+	stubBusy(t)
+	sec, _ := benchSecrets()
+	l, cands, nf, err := pickBenchPorts("198.51.100.20", "192.0.2.10", 0, sec, "/tmp/b", 45555)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ports := strings.Join(listenerPorts(nf), " ")
+	for _, want := range []string{"tcp/24000", "tcp/24004", "udp/24048"} {
+		if !strings.Contains(ports, want) {
+			t.Fatalf("missing %s in %s", want, ports)
+		}
+	}
+	if l.Base != 24000 || len(cands) != len(BenchCandidates(24000)) {
+		t.Fatalf("base %d", l.Base)
+	}
+}
+
+// The reported failure: first test port 5000, and port 5004 already taken on
+// Kharej, made the core stop at startup and every mode fail.
+func TestPickBenchPortsRefusesTakenPortAndSuggestsFreeRange(t *testing.T) {
+	stubBusy(t, "tcp/5004")
+	sec, _ := benchSecrets()
+	_, _, _, err := pickBenchPorts("198.51.100.20", "192.0.2.10", 5000, sec, "/tmp/b", 45555)
+	if err == nil || !strings.Contains(err.Error(), "tcp/5004") || !strings.Contains(err.Error(), "Use 24000") {
+		t.Fatalf("err = %v", err)
+	}
+}
+
+func TestPickBenchPortsSkipsBusyDefaultRange(t *testing.T) {
+	stubBusy(t, "udp/24048")
+	sec, _ := benchSecrets()
+	l, _, nf, err := pickBenchPorts("198.51.100.20", "192.0.2.10", 0, sec, "/tmp/b", 45555)
+	if err != nil || l.Base != 26000 {
+		t.Fatalf("base=%v err=%v", l, err)
+	}
+	if busy := busyPorts(listenerPorts(nf)); len(busy) != 0 {
+		t.Fatalf("picked range still busy: %v", busy)
+	}
+}
+
+func TestPickBenchPortsRejectsRangePast65535(t *testing.T) {
+	stubBusy(t)
+	sec, _ := benchSecrets()
+	if _, _, _, err := pickBenchPorts("198.51.100.20", "192.0.2.10", 65500, sec, "/tmp/b", 45555); err == nil || !strings.Contains(err.Error(), "below 65535") {
+		t.Fatalf("err = %v", err)
+	}
+}

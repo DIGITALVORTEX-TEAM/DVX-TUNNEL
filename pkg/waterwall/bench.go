@@ -228,20 +228,12 @@ func StartBenchServer(ctx context.Context, host, iranIP string, base int) (Bench
 	if !validIPv4(host) || !validIPv4(iranIP) || host == iranIP {
 		return BenchServerView{}, errors.New("enter this server's public IPv4 and the Iran server's public IPv4")
 	}
-	if base == 0 {
-		base = 24000
-	}
-	cands := BenchCandidates(base)
-	lo, hi := benchSpan(base, len(cands))
-	if base < 1024 || hi > 65535 {
-		return BenchServerView{}, errors.New("benchmark base port must leave room below 65535")
-	}
 	if _, ok := Installed(); !ok {
 		return BenchServerView{}, errors.New("install the WaterWall core first")
 	}
 	benchMu.Lock()
 	defer benchMu.Unlock()
-	stopBenchServerLocked(ctx)
+	stopBenchServerLocked(ctx) // frees the previous run's ports before checking
 	sec, err := benchSecrets()
 	if err != nil {
 		return BenchServerView{}, err
@@ -253,16 +245,14 @@ func StartBenchServer(ctx context.Context, host, iranIP string, base int) (Bench
 	_, sp, _ := net.SplitHostPort(speedAddr)
 	var speedPort int
 	fmt.Sscanf(sp, "%d", &speedPort)
-	l := &benchLink{V: 1, Host: host, IranIP: iranIP, Base: base, Secrets: sec, Candidates: cands, Expires: time.Now().Add(benchTTL).Unix()}
-	userPorts := make([]int, len(cands))
-	for i := range userPorts {
-		userPorts[i] = 10000 + i // only names Kharej nodes; nothing listens here
-	}
 	dir := BenchDir()
-	nf, err := benchNodes(l, cands, RoleKharej, dir, userPorts, speedPort)
-	if err == nil {
-		err = writeBenchDir(dir, nf, sec)
+	l, cands, nf, err := pickBenchPorts(host, iranIP, base, sec, dir, speedPort)
+	if err != nil {
+		stopTCP()
+		return BenchServerView{}, err
 	}
+	lo, hi := benchSpan(l.Base, len(cands))
+	err = writeBenchDir(dir, nf, sec)
 	if err == nil {
 		err = startBenchUnit(ctx, dir)
 	}

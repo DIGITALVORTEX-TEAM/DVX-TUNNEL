@@ -167,3 +167,106 @@ func allFailedNote(ctx context.Context) string {
 	}
 	return note
 }
+
+// benchBases are the port ranges tried, in order, when no first port is given.
+var benchBases = []int{24000, 26000, 28000, 30000, 32000, 34000, 36000, 38000, 40000, 44000, 48000, 52000, 56000, 60000}
+
+// portBusy reports whether this host already uses a port; tests replace it.
+var portBusy = func(proto string, port int) bool {
+	addr := ":" + strconv.Itoa(port)
+	if proto == "udp" {
+		c, err := net.ListenPacket("udp", addr)
+		if err != nil {
+			return true
+		}
+		c.Close()
+		return false
+	}
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		return true
+	}
+	ln.Close()
+	return false
+}
+
+// listenerPorts lists every "tcp/N" or "udp/N" a node file binds.
+func listenerPorts(nf NodeFile) []string {
+	var out []string
+	for _, n := range nf.Nodes {
+		st, ok := n.Settings.(obj)
+		if !ok {
+			continue
+		}
+		port, ok := st["port"].(int)
+		if !ok {
+			continue
+		}
+		switch n.Type {
+		case "TcpListener":
+			out = append(out, "tcp/"+strconv.Itoa(port))
+		case "UdpListener":
+			out = append(out, "udp/"+strconv.Itoa(port))
+		}
+	}
+	return out
+}
+
+func busyPorts(ports []string) []string {
+	var out []string
+	for _, p := range ports {
+		proto, n, _ := strings.Cut(p, "/")
+		port, _ := strconv.Atoi(n)
+		if portBusy(proto, port) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// pickBenchPorts builds the Kharej side on a port range that is entirely free
+// on this host. One port already taken by another program makes the core stop
+// at startup, which fails every mode at once. A requested first port is used
+// as is or refused with the clashing ports; otherwise the first free range
+// from benchBases is taken.
+func pickBenchPorts(host, iranIP string, base int, sec Secrets, dir string, speedPort int) (*benchLink, []Candidate, NodeFile, error) {
+	build := func(b int) (*benchLink, []Candidate, NodeFile, []string, error) {
+		cands := BenchCandidates(b)
+		if lo, hi := benchSpan(b, len(cands)); lo < 1024 || hi > 65535 {
+			return nil, nil, NodeFile{}, nil, fmt.Errorf("first test port %d must leave room for %d ports below 65535", b, hi-lo+1)
+		}
+		l := &benchLink{V: 1, Host: host, IranIP: iranIP, Base: b, Secrets: sec, Candidates: cands, Expires: time.Now().Add(benchTTL).Unix()}
+		userPorts := make([]int, len(cands))
+		for i := range userPorts {
+			userPorts[i] = 10000 + i // only names Kharej nodes; nothing listens here
+		}
+		nf, err := benchNodes(l, cands, RoleKharej, dir, userPorts, speedPort)
+		if err != nil {
+			return nil, nil, NodeFile{}, nil, err
+		}
+		return l, cands, nf, busyPorts(listenerPorts(nf)), nil
+	}
+	if base != 0 {
+		l, cands, nf, busy, err := build(base)
+		if err != nil {
+			return nil, nil, NodeFile{}, err
+		}
+		if len(busy) == 0 {
+			return l, cands, nf, nil
+		}
+		msg := fmt.Sprintf("another program on this server already uses %s, inside the test range that starts at %d", strings.Join(busy, ", "), base)
+		for _, b := range benchBases {
+			if _, _, _, free, err := build(b); err == nil && len(free) == 0 {
+				return nil, nil, NodeFile{}, fmt.Errorf("%s. Use %d as the first test port, or leave it empty to pick a free range automatically", msg, b)
+			}
+		}
+		return nil, nil, NodeFile{}, errors.New(msg + ". Pick another first test port")
+	}
+	for _, b := range benchBases {
+		l, cands, nf, busy, err := build(b)
+		if err == nil && len(busy) == 0 {
+			return l, cands, nf, nil
+		}
+	}
+	return nil, nil, NodeFile{}, errors.New("no free port range for the test was found on this server; enter a first test port whose range is unused")
+}
