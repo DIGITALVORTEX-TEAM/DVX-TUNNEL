@@ -112,7 +112,7 @@ const server = createServer(async (req, res) => {
   const prefix = state.path;
   const send = (status, data) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(data)); };
   if (req.method === 'GET' && req.url === prefix + '/') {
-   res.writeHead(200, { 'Content-Type': 'text/html', 'Content-Security-Policy': `default-src 'none'; script-src ${hash('script')}; style-src ${hash('style')}; connect-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'` }); res.end(html); return;
+   res.writeHead(200, { 'Content-Type': 'text/html', 'Content-Security-Policy': `default-src 'none'; script-src ${hash('script')}; style-src ${hash('style')}; connect-src 'self'; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'` }); res.end(html); return;
   }
   if (!req.url.startsWith(prefix + '/api/')) { send(404, {}); return; }
   let raw = ''; for await (const b of req) raw += b;

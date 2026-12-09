@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.0]
+
+### Changed
+
+- New web panel design, "Vortex": deep-space surfaces, the DVX logo spectrum on live and selected elements, a full-height sidebar with the logo, a search-first toolbar, and redesigned meters, traffic card, tunnel cards, dialogs and sign-in page.
+- The panel ships its own fonts (Space Grotesk, JetBrains Mono and Vazirmatn for Persian), so text looks the same on every server and browser.
+- The default colour theme is now "Vortex"; the other accents still work.
+
 ## [2.2.2]
 
 ### Changed

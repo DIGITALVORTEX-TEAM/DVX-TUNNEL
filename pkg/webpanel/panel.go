@@ -298,7 +298,7 @@ func (s *Server) securityHeaders(next http.Handler) http.Handler {
 		} else {
 			h.Set("X-Frame-Options", "DENY")
 		}
-		h.Set("Content-Security-Policy", "default-src 'none'; style-src 'self' "+panel.styleHash+"; script-src 'self' "+panel.scriptHash+"; connect-src 'self'; img-src 'self' data:; media-src 'self'; frame-ancestors "+frameAncestors+"; form-action 'self'; base-uri 'none'")
+		h.Set("Content-Security-Policy", "default-src 'none'; style-src 'self' "+panel.styleHash+"; script-src 'self' "+panel.scriptHash+"; connect-src 'self'; img-src 'self' data:; font-src data:; media-src 'self'; frame-ancestors "+frameAncestors+"; form-action 'self'; base-uri 'none'")
 		next.ServeHTTP(w, r)
 	})
 }

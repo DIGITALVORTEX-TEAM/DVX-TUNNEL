@@ -31,7 +31,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
   sudo dvx
 ```
 
-نصاب آخرین انتشار پایدار را می‌گیرد و فایل‌ها را با SHA256SUMS همان انتشار می‌سنجد. برای نصب همین نسخه، `sudo bash install.sh v2.2.2` را اجرا کنید.
+نصاب آخرین انتشار پایدار را می‌گیرد و فایل‌ها را با SHA256SUMS همان انتشار می‌سنجد. برای نصب همین نسخه، `sudo bash install.sh v2.3.0` را اجرا کنید.
 
 ## اتصال دو سرور
 
