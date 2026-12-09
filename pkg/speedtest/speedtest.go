@@ -20,6 +20,10 @@ import (
 	"dvx/pkg/tcpmss"
 )
 
+// EchoMagic opens an echo session on the speed responder: every 32-byte
+// message written after it is sent straight back.
+const EchoMagic = ctEchoMagic
+
 const (
 	DefaultSpeedPort = 7711
 	ctSpeedMagic     = "CT-SPEED/1\n"

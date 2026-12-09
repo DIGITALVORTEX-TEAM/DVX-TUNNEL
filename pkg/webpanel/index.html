@@ -1464,6 +1464,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
 #view-waterwall .ww-check-row i.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}
 #view-waterwall .ww-check-row i.bad{background:var(--er);box-shadow:0 0 10px var(--er)}
 #view-waterwall .ww-note{margin:0;color:var(--mu);font-size:12px}
+#view-waterwall .ww-err{margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--wr) 40%,transparent);border-radius:var(--r);color:var(--wr);font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere}
 #view-waterwall .ww-out{min-width:0;overflow-x:auto}
 #view-waterwall .ww-out:empty{display:none}
 #view-waterwall textarea{width:100%;resize:vertical;min-height:44px;font:12.5px/1.5 var(--mono)}
@@ -6966,9 +6967,10 @@ async function wwAction(path, ok, method = "POST") {
 }
 
 function wwRenderBenchServer(v) {
-  const out = $("ww-bs-out"); out.textContent = "";
+  const out = $("ww-bs-out");
   setHidden($("ww-bs-stop"), !v.active);
-  if (!v.active) return;
+  if (!v.active) { if (!out.querySelector(".ww-err")) out.textContent = ""; return; }
+  out.textContent = "";
   const mins = Math.max(0, Math.round((v.expires_at * 1000 - Date.now()) / 60000));
   out.append(el("p", "ww-note", "Responder running for " + v.candidates + " modes · open inbound TCP and UDP ports " + v.ports_lo + "–" + v.ports_hi + " from " + v.iran_ip + " · stops in " + mins + " min. Copy this link to the Iran server's WaterWall tab:"));
   const row = el("div", "copy-row"), ta = el("textarea", "mono"); ta.readOnly = true; ta.rows = 2; ta.dir = "ltr"; ta.value = v.link;
@@ -6983,7 +6985,7 @@ function wwRenderBench(job) {
   setHidden($("ww-bc-stop"), !wwBenchRunning);
   $("ww-bc-start").disabled = wwBenchRunning;
   if (!job || !job.rows) return;
-  if (job.error) best.appendChild(el("p", "ww-note", (job.status === "failed" ? "Failed: " : "") + job.error));
+  if (job.error) best.appendChild(el("p", "ww-err", (job.status === "failed" ? "Speed test stopped: " : "") + job.error));
   const byKey = Object.fromEntries(job.rows.map(r => [r.key, r]));
   for (const [key, label, why] of [[job.best, "Recommended", "lowest ping that keeps good speed"], [job.best_game, "Lowest ping", "best for gaming"], [job.best_speed, "Fastest", "highest throughput"]]) {
     const r = key && byKey[key];
@@ -7054,7 +7056,7 @@ function wireWaterwall() {
       const body = { host: $("ww-bs-host").value.trim(), iran_ip: $("ww-bs-iran").value.trim(), base: Number($("ww-bs-base").value) || 0 };
       wwRenderBenchServer(await api("/api/waterwall/bench/server/start", { method: "POST", body: JSON.stringify(body), timeout: 70000 }));
       toast("Responder running — copy the link to the Iran server", true);
-    } catch (e) { toast(e.message); } finally { spoofBusy(b, false); }
+    } catch (e) { const out = $("ww-bs-out"); out.textContent = ""; out.appendChild(el("p", "ww-err", e.message)); toast("The test responder did not start"); } finally { spoofBusy(b, false); }
   };
   $("ww-bs-stop").onclick = () => wwAction("/api/waterwall/bench/server/stop", "responder stopped");
   $("ww-bc-start").onclick = async () => {

@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.6.1]
+
+### Fixed
+
+- WaterWall speed test: when every mode failed with "no echo came back through the tunnel", the panel now names the cause. Before measuring, the Iran side checks that its outgoing IP matches the Iran IP set on Kharej and probes the Kharej test port directly, reporting a blocked firewall (with the ports and a ufw command), a stopped Kharej core, or a Kharej that drops the connection. The Kharej side now waits until its test core actually listens and shows the core log if it doesn't. If every mode still fails, the Iran core log is shown.
+- Echo measurement no longer falls out of step after one slow or lost reply: the first echo on a connection waits up to 6 s for TLS, Reality, QUIC and Mux handshakes, and a lost echo opens a fresh connection.
+- Speed-test errors now appear in the card itself and stay visible across panel refreshes.
+
 ## [2.6.0]
 
 ### Added

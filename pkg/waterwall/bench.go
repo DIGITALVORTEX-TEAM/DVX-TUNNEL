@@ -266,6 +266,13 @@ func StartBenchServer(ctx context.Context, host, iranIP string, base int) (Bench
 	if err == nil {
 		err = startBenchUnit(ctx, dir)
 	}
+	if err == nil {
+		if c, ok := firstTCPCandidate(cands); ok {
+			if err = benchCoreReady(ctx, c.TPort); err != nil {
+				stopBenchUnit(ctx)
+			}
+		}
+	}
 	if err != nil {
 		stopTCP()
 		return BenchServerView{}, err
@@ -370,9 +377,9 @@ func (j *BenchJob) snapshot() BenchView {
 // measure is the per-candidate measurement; a variable so tests can stub it.
 var measure = func(ctx context.Context, addr string) (BenchRow, error) {
 	var r BenchRow
-	rtts, err := speedtest.EchoRTTs(addr, benchEchoes+benchEchoWarmup)
+	rtts, err := echoRTTs(ctx, addr, benchEchoes+benchEchoWarmup)
 	if err != nil {
-		return r, err
+		return r, fmt.Errorf("no echo came back through the tunnel: %w", err)
 	}
 	if len(rtts) == 0 {
 		return r, errors.New("no echo came back through the tunnel")
@@ -492,6 +499,10 @@ func runBench(ctx context.Context, job *BenchJob, l *benchLink, cands []Candidat
 		job.Status, job.Error = "failed", err.Error()
 		job.mu.Unlock()
 	}
+	if err := benchPreflight(ctx, l); err != nil {
+		fail(err)
+		return
+	}
 	ports, err := freeLoopbackPorts(len(cands))
 	if err != nil {
 		fail(err)
@@ -550,6 +561,9 @@ func runBench(ctx context.Context, job *BenchJob, l *benchLink, cands []Candidat
 		job.Status = "done"
 	}
 	job.BestGame, job.BestSpeed, job.Best = pickBest(job.Rows)
+	if job.Status == "done" && job.BestSpeed == "" {
+		job.Error = allFailedNote(context.Background())
+	}
 }
 
 // pickBest returns the lowest game score, the highest throughput, and the

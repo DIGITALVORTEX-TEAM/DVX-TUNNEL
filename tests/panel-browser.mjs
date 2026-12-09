@@ -62,6 +62,7 @@ function wwRowName(c) {
 function wwBenchView(ww) {
  const job = ww.bench;
  if (!job) return undefined;
+ if (job.error) return { status: 'failed', error: job.error, rows: job.rows, current: 0, started_at: job.started_at };
  ww.benchPolls++;
  const done = Math.min(job.rows.length, ww.benchPolls * 6);
  const rows = job.rows.map((r, i) => i < done ? r : { ...r, state: i === done ? 'running' : 'pending' });
@@ -104,12 +105,17 @@ function serveWaterwall(req, path, body, send) {
   if (action === 'logs') { send(200, { logs: 'Waterwall version 1.6.2\nloaded config.json' }); return; }
  }
  if (path === '/api/waterwall/bench/server/start') {
+  if (body.iran_ip === '192.0.2.99') { send(400, { error: 'the WaterWall test core did not start on this server. Core log:\nFATAL: cannot open tun device' }); return; }
   assert.equal(body.iran_ip, '192.0.2.10');
   ww.server = { active: true, link: 'wwb1_fixture-link', host: '198.51.100.20', iran_ip: body.iran_ip, ports_lo: 24000, ports_hi: 24152, candidates: wwCatalog.candidates.length, expires_at: Math.floor(Date.now() / 1000) + 900 };
   send(200, ww.server); return;
  }
  if (path === '/api/waterwall/bench/server/stop') { ww.server = { active: false }; send(200, { ok: true }); return; }
  if (path === '/api/waterwall/bench/start') {
+  if (body.link === 'wwb1_blocked') {
+   ww.bench = { error: "can't reach the Kharej server at 198.51.100.20:24000: the connection timed out. A firewall is dropping the test ports", rows: wwCatalog.candidates.filter(c => c.quick).map(c => ({ key: c.key, mode: c.mode, name: wwRowName(c), mux: c.mux, state: 'pending' })), started_at: Math.floor(Date.now() / 1000) };
+   send(200, { ok: true }); return;
+  }
   assert.equal(body.link, 'wwb1_fixture-link');
   const cands = wwCatalog.candidates.filter(c => !body.quick || c.quick);
   const rows = cands.map((c, i) => {
@@ -401,7 +407,7 @@ function watchPage(page) {
   const method = response.request().method();
   const status = response.status();
   const expectedAuth = status === 401 && ((method === 'POST' && path === '/api/login') || (method === 'GET' && ['/api/overview', '/api/hostips', '/api/sponsor'].includes(path)));
-  const injectedProxyError = status === 503 && method === 'POST' && path === '/api/proxy';
+  const injectedProxyError = (status === 503 && method === 'POST' && path === '/api/proxy') || (status === 400 && method === 'POST' && path === '/api/waterwall/bench/server/start');
   const description = `${status} ${method} ${path}`;
   if (expectedAuth || injectedProxyError) {
    expectedResourceErrors.add(response.url());
@@ -1297,6 +1303,12 @@ async function exerciseWaterwall() {
    await page.locator('#ww-list').getByRole('button', { name: 'Logs' }).click();
    await page.locator('#ww-logs').filter({ hasText: 'loaded config.json' }).waitFor();
 
+   // Kharej side: a core that fails to start shows its log, and keeps showing it across polls.
+   await page.locator('#ww-bs-iran').fill('192.0.2.99');
+   await page.locator('#ww-bs-start').click();
+   await page.locator('#ww-bs-out .ww-err').filter({ hasText: 'cannot open tun device' }).waitFor();
+   await page.evaluate(() => refreshWaterwall());
+   assert.equal(await page.locator('#ww-bs-out .ww-err').count(), 1);
    // Kharej side: start the responder and show its link.
    await page.locator('#ww-bs-iran').fill('192.0.2.10');
    await page.locator('#ww-bs-start').click();
@@ -1310,6 +1322,10 @@ async function exerciseWaterwall() {
    await page.locator('#ww-bench-iran').waitFor();
    await page.locator('#ww-bc-start').click();
    await page.locator('#toast').filter({ hasText: 'Paste the wwb1_ link' }).waitFor();
+   await page.locator('#ww-bc-link').fill('wwb1_blocked');
+   await page.locator('#ww-bc-start').click();
+   await page.locator('#ww-bc-best .ww-err').filter({ hasText: 'firewall is dropping' }).waitFor();
+   assert.equal(await page.locator('#ww-bc-start').isDisabled(), false, 'a failed run must allow a retry');
    await page.locator('#ww-bc-link').fill('wwb1_fixture-link');
    await page.locator('#ww-bc-start').click();
    await page.locator('#ww-bc-out .run').first().waitFor();
