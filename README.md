@@ -71,15 +71,45 @@ For whitelist-based Layer-3 firewalls, the **Spoof** tab runs a spoofed-source U
 
 In `sudo dvx`, open **Web Panel → Start**. Use the URL and login code printed by the menu. The initial panel serves HTTP. Use a trusted connection or configure HTTPS before entering the code over a public network.
 
+<p align="center"><img src="assets/panel-login.png" alt="DVX panel sign-in screen" width="960"></p>
+
 ### Overview
 
-![DVX panel sign-in](assets/panel-login.png)
+Live CPU, memory, disk and swap, server-wide download and upload, and total traffic across all tunnels on a 4-minute live chart.
 
-![Overview showing host metrics and traffic](assets/panel-overview.png)
+<p align="center"><img src="assets/panel-overview.png" alt="Overview: host resources, server throughput and live tunnel traffic" width="960"></p>
 
 ### Tunnels
 
-![Tunnels view showing individual tunnel status and controls](assets/panel-tunnels.png)
+Every tunnel as a live card: speed, latency, jitter, uptime, peer and tunnel IPs, port forwards and total traffic. Stop, restart, read logs, share the setup link or edit in place. Filter by state and search by name, method, IP or port.
+
+<p align="center"><img src="assets/panel-tunnels.png" alt="Tunnels: per-tunnel live status and controls" width="960"></p>
+
+### Connection test
+
+Start a listener on Iran, paste its link on Kharej, and test every Direct, Reverse, Fast-L4 and Turbo method. Results show a speed gauge, the best direct and reverse method, the path MTU and per-carrier health, and the winner deploys in one click.
+
+<p align="center"><img src="assets/panel-test.png" alt="Connection test: speed gauge, best methods and per-method results" width="960"></p>
+
+### Manage
+
+Health check, kernel tuning (BBR, fq, socket buffers), restart all, change a peer IP without recreating tunnels, tunnel benchmark, scheduled auto-restart, the built-in SOCKS5/HTTP proxy and Telegram alerts.
+
+<p align="center"><img src="assets/panel-manage.png" alt="Manage: health check, tuning, benchmark, proxy and alerts" width="960"></p>
+
+### Spoof
+
+The [Spoof engine](#spoof-engine) as a guided wizard: preflight checks, a direction × transport reachability matrix, a spoof-IP finder that ranks candidates by throughput and latency, then save and bring up. Each tunnel shows its WireGuard handshake and controls.
+
+<p align="center"><img src="assets/panel-spoof.png" alt="Spoof: preflight, reachability matrix, ranked spoof-IP finder and tunnel status" width="960"></p>
+
+### Themes and mobile
+
+Auto, dark and light themes with accent colors, and a five-tab dock on phones.
+
+<p align="center"><img src="assets/panel-light.png" alt="Light theme" width="960"></p>
+
+<p align="center"><img src="assets/panel-mobile.png" alt="Panel on a phone: overview, tunnels and the Spoof wizard" width="960"></p>
 
 ## Offline installation
 
