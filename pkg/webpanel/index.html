@@ -793,7 +793,7 @@ dialog{overscroll-behavior:contain;scroll-padding-block:12px 80px}
   .panel-sponsor .sc-card>:is(.sc-link,.skel-sq){flex:0 0 clamp(128px,24vw,176px);align-self:center}
   .panel-sponsor .sc-foot{flex:1;border:0;border-inline-start:1px solid var(--ln)}
   .dock{gap:2px}
-  .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
   .dock button{justify-content:center;padding:0 3px;gap:5px}
   .dock .lbl,.dock button[aria-selected=true] .lbl{position:static;width:auto;height:auto;clip:auto;white-space:normal;line-height:1.15}
   #sync-status{margin:3px 0 0;border:0;padding:0 5px;text-align:end;font-size:11px}
@@ -1236,7 +1236,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(6px)}
   .rail .brand .logo{width:36px;height:36px}.rail .brand .logo img{width:34px;height:34px}
   .rail .brand h1{font-size:18px}
   #app .rail-menu{padding:4px;border-radius:14px;background:var(--s1);border:1px solid var(--ln);gap:0}
-  #app .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  #app .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
   #app .dock button{justify-content:center;padding:0 4px;gap:6px;font-size:12px}
   #app .dock button[aria-selected=true]::before{inset-block:auto 3px;inset-inline:32%;width:auto;height:2px}
 }
@@ -1425,6 +1425,34 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
   .gate form,.gate-hero{animation:none!important}
 }
 @media(prefers-reduced-transparency:reduce){.gate form{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0b0e1c}}
+/* ── Spoof tab ─────────────────────────────────────────────────────────── */
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+#view-spoof .sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:4px}
+#view-spoof .sp-grid .sp-wide{grid-column:1/-1}
+#view-spoof .sp-keys{display:grid;gap:8px;margin-top:12px}
+#view-spoof .sp-checks{display:grid;gap:7px;margin:4px 0 12px}
+#view-spoof .sp-check{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2)}
+#view-spoof .sp-check i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--mu)}
+#view-spoof .sp-check i.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+#view-spoof .sp-check i.bad{background:var(--er);box-shadow:0 0 10px var(--er)}
+#view-spoof .sp-out{margin-top:12px;min-width:0;overflow-x:auto}
+#view-spoof .sp-out:empty{display:none}
+#view-spoof .sp-table{width:100%;border-collapse:collapse;font:12.5px/1.5 var(--mono)}
+#view-spoof .sp-table th{text-align:start;color:var(--mu);font-weight:600;padding:4px 10px 4px 0;border-bottom:1px solid var(--ln)}
+#view-spoof .sp-table td{padding:4px 10px 4px 0;border-bottom:1px solid var(--ln)}
+#view-spoof .sp-res.ok{color:var(--ok)}#view-spoof .sp-res.bad{color:var(--er)}#view-spoof .sp-res.na{color:var(--dim)}
+#view-spoof .sp-dir{margin:12px 0 4px;font-size:12px;letter-spacing:.04em;color:var(--mu);text-transform:uppercase}
+#view-spoof .sp-ok{color:var(--ok);margin-top:10px;font-size:13px}
+#view-spoof .sp-warn{color:var(--wr);margin-top:10px;font-size:13px}
+#view-spoof .sp-empty{color:var(--mu);font-size:13px}
+#view-spoof .sp-tun{border:1px solid var(--ln);border-radius:var(--r);padding:12px;margin-bottom:10px;background:var(--s1)}
+#view-spoof .sp-tun-head{display:flex;align-items:center;gap:10px}
+#view-spoof .sp-tun-meta{color:var(--mu);font-size:12px;margin:6px 0 10px;overflow-wrap:anywhere}
+#view-spoof .sp-state{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--ln2)}
+#view-spoof .sp-state.up{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+#view-spoof .sp-state.warn{color:var(--wr);border-color:color-mix(in srgb,var(--wr) 40%,transparent)}
+#view-spoof .sp-state.off{color:var(--dim)}
+#view-spoof textarea{width:100%;resize:vertical;min-height:44px;font:12.5px/1.5 var(--mono)}
 </style>
 </head>
 <body>
@@ -1454,6 +1482,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V7M6 12l6-6 6 6M5 3h14"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 10l-4-4 4-4M3 6h14M17 14l4 4-4 4M21 18H7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 11v3M9.5 10.5a2.5 2.5 0 015 0"/></symbol>
 </svg>
 
 <span id="boot" class="sr" role="status"><span id="boot-sub">Connecting to control plane…</span></span>
@@ -1501,6 +1530,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
     <button id="nav-test" type="button" role="tab" aria-selected="false" aria-controls="view-test" data-go="#/test"><svg aria-hidden="true"><use href="#i-gauge"/></svg><span class="lbl">Connection test</span></button>
     <button id="nav-tunnels" type="button" role="tab" aria-selected="false" aria-controls="view-tunnels" data-go="#/tunnels"><svg aria-hidden="true"><use href="#i-pulse"/></svg><span class="lbl">Tunnels</span></button>
     <button id="nav-manage" type="button" role="tab" aria-selected="false" aria-controls="view-manage" data-go="#/manage"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span class="lbl">Manage</span></button>
+    <button id="nav-spoof" type="button" role="tab" aria-selected="false" aria-controls="view-spoof" data-go="#/spoof"><svg aria-hidden="true"><use href="#i-shield"/></svg><span class="lbl">Spoof</span></button>
   </nav>
   <span id="sync-status">Connecting…</span>
   </div>
@@ -1853,6 +1883,68 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
       <article class="card mcard">
         <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-down"/></svg></div><div><b>Updates</b><span id="m-version">Running —</span></div></div>
         <div class="acts"><button id="btn-check-update" class="btn" type="button">Check for update</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="view-spoof" class="view" role="tabpanel" aria-labelledby="nav-spoof" hidden>
+    <div class="vhead"><h2>Spoof</h2><p>A spoofed-source pipe between your two servers with WireGuard on top. Follow the steps in order — reachability and the IP finder must pass before a tunnel can go live.</p></div>
+
+    <div class="mcards">
+      <article class="card mcard" id="sp-preflight-card">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><div><b>Phase 0 · Preflight</b><span id="sp-core-status">Checking…</span></div></div>
+        <div id="sp-preflight" class="sp-checks"></div>
+        <div class="acts"><button id="sp-install-btn" class="btn primary" type="button">Install / update core</button></div>
+      </article>
+
+      <article class="card mcard">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-sliders"/></svg></div><div><b>Tunnel</b><span>Describe this side of the link</span></div></div>
+        <div class="sp-grid">
+          <div><label for="sp-name">Name</label><input id="sp-name" dir="ltr" class="mono" placeholder="t1" autocomplete="off"></div>
+          <div><label for="sp-role">This server is</label><select id="sp-role"><option value="local">Iran — local (client)</option><option value="remote">Foreign — remote (server)</option></select></div>
+          <div><label for="sp-peer-ip">Peer real IP</label><input id="sp-peer-ip" dir="ltr" class="mono" placeholder="203.0.113.9" autocomplete="off"></div>
+          <div><label for="sp-self-ip">This server real IP</label><input id="sp-self-ip" dir="ltr" class="mono" placeholder="auto / 198.51.100.4" autocomplete="off"></div>
+          <div><label for="sp-server-port">Server port</label><input id="sp-server-port" dir="ltr" class="mono" inputmode="numeric" placeholder="4000"></div>
+          <div><label for="sp-client-port">Client port</label><input id="sp-client-port" dir="ltr" class="mono" inputmode="numeric" placeholder="4001"></div>
+          <div><label for="sp-spoof-port">Spoof port</label><input id="sp-spoof-port" dir="ltr" class="mono" inputmode="numeric" placeholder="443"></div>
+          <div><label for="sp-send">Send transport</label><select id="sp-send"><option value="tcp">TCP (SYN)</option><option value="icmp">ICMP</option><option value="udp">UDP</option><option value="icmpv6">ICMPv6</option></select></div>
+          <div><label for="sp-recv">Recv transport</label><select id="sp-recv"><option value="icmp">ICMP</option><option value="tcp">TCP (SYN)</option><option value="udp">UDP</option><option value="icmpv6">ICMPv6</option></select></div>
+        </div>
+        <div class="sp-keys">
+          <div class="copy-row"><input id="sp-wg-priv" dir="ltr" class="mono" readonly placeholder="WireGuard private key" autocomplete="off"></div>
+          <div class="copy-row"><input id="sp-wg-pub" dir="ltr" class="mono" readonly placeholder="WireGuard public key" autocomplete="off"><button id="sp-genkeys" class="btn" type="button">Generate WG keys</button></div>
+          <div class="copy-row"><input id="sp-wg-peerpub" dir="ltr" class="mono" placeholder="Peer WireGuard public key" autocomplete="off"></div>
+        </div>
+      </article>
+
+      <article class="card mcard">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-swap"/></svg></div><div><b>Phase 1 · Reachability</b><span>Can the two servers spoof each other?</span></div></div>
+        <div class="acts"><button id="sp-reach-btn" class="btn" type="button">Test reachability</button></div>
+        <div id="sp-matrix" class="sp-out" aria-live="polite"></div>
+      </article>
+
+      <article class="card mcard">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-gauge"/></svg></div><div><b>Phase 2 · Spoof-IP finder</b><span>Scan candidates, rank by speed, select</span></div></div>
+        <div class="sp-grid">
+          <div class="sp-wide"><label for="sp-cands">Candidate IPs (list, range or CIDR)</label><textarea id="sp-cands" dir="ltr" class="mono" rows="3" placeholder="192.0.2.0/24&#10;198.51.100.1-198.51.100.50"></textarea></div>
+          <div><label for="sp-loss">Max loss %</label><input id="sp-loss" dir="ltr" class="mono" inputmode="numeric" value="20"></div>
+          <div><label for="sp-top">Auto-select top</label><input id="sp-top" dir="ltr" class="mono" inputmode="numeric" value="8"></div>
+        </div>
+        <div class="acts"><button id="sp-find-btn" class="btn" type="button">Find best spoof IPs</button><button id="sp-apply-btn" class="btn primary" type="button" hidden>Apply best</button></div>
+        <div id="sp-finder" class="sp-out" aria-live="polite"></div>
+      </article>
+
+      <article class="card mcard">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-play"/></svg></div><div><b>Phase 3 · Save &amp; bring up</b><span>Write configs, start core + WireGuard</span></div></div>
+        <div class="acts"><button id="sp-save-btn" class="btn primary" type="button">Save tunnel</button><button id="sp-bundle-btn" class="btn" type="button">Copy spf1_ bundle</button></div>
+        <div class="copy-row"><textarea id="sp-bundle" dir="ltr" class="mono" rows="2" readonly placeholder="spf1_… (paste this on the other server)"></textarea></div>
+        <label for="sp-import">Paste a bundle from the other server</label>
+        <div class="copy-row"><textarea id="sp-import" dir="ltr" class="mono" rows="2" placeholder="spf1_…"></textarea><button id="sp-import-btn" class="btn" type="button">Import</button></div>
+      </article>
+
+      <article class="card mcard">
+        <div class="mcard-head"><div class="ic"><svg aria-hidden="true"><use href="#i-pulse"/></svg></div><div><b>Tunnels</b><span>Status, handshake and controls</span></div></div>
+        <div id="sp-list" class="sp-out" aria-live="polite"></div>
       </article>
     </div>
   </section>
@@ -3649,7 +3741,7 @@ function activeView(view) {
 /* ---------- routing ----------
    Sections are pages; everything else is a dialog over the section it belongs
    to, and closing it returns there. Every screen has its own hash. */
-const SECTIONS = { "": "overview", test: "test", tunnels: "tunnels", manage: "manage", backup: "manage" };
+const SECTIONS = { "": "overview", test: "test", tunnels: "tunnels", manage: "manage", backup: "manage", spoof: "spoof" };
 const DIALOG_ROUTES = { add: "tunnels", import: "tunnels", health: "manage", settings: "manage", update: "manage", proxy: "manage", telegram: "manage" };
 let routeDialog = null, pushedDialog = false;
 const dockIndicator = $("dock-indicator"), dockTabs = dockIndicator.parentElement;
@@ -3686,7 +3778,7 @@ tabMotionPreference.addEventListener("change", event => { if (event.matches) tab
 function navigate(hash) {
   if (location.hash === hash) { route(); return; }
   pushedDialog = !SECTIONS.hasOwnProperty(hash.replace(/^#\/?/, ""));
-  if (["#/", "#/test", "#/tunnels", "#/manage"].includes(hash)) {
+  if (["#/", "#/test", "#/tunnels", "#/manage", "#/spoof"].includes(hash)) {
     history.pushState(null, "", hash);
     route();
   } else location.hash = hash;
@@ -3704,7 +3796,7 @@ function jumpToTunnel(name) {
 }
 function sectionHash(view) { return view === "overview" ? "#/" : "#/" + view; }
 function displaySection(view) {
-  for (const v of ["overview", "test", "tunnels", "manage"]) {
+  for (const v of ["overview", "test", "tunnels", "manage", "spoof"]) {
     const section = $("view-" + v);
     setHidden(section, v !== view);
     section.toggleAttribute("inert", v !== view);
@@ -3732,6 +3824,7 @@ function setView(view) {
   syncSponsor();
   if (view === "manage") loadManageExtras(); else stopManagePoll();
   if (view === "test") setTestMode(testMode); else stopTestPoll();
+  if (view === "spoof") loadSpoofView(); else stopSpoofPoll();
 }
 $("skip-main").onclick = () => $("panel-content").focus();
 function navigateTabs(event) {
@@ -6376,6 +6469,203 @@ $("login-form").addEventListener("submit", async e => {
   } catch (_) { /* an older server without /api/session: ask the overview */ }
   refresh({ force: true, bootstrap: true });
 })();
+// ── Spoof engine tab ──────────────────────────────────────────────────────
+let spoofPollTimer = 0, spoofWired = false, spoofFinder = null;
+
+function spoofForm() {
+  const arr = s => s.split(/[\s,]+/).map(x => x.trim()).filter(Boolean);
+  return {
+    name: $("sp-name").value.trim(),
+    role: $("sp-role").value,
+    peer_ip: $("sp-peer-ip").value.trim(),
+    self_ip: $("sp-self-ip").value.trim(),
+    server_port: Number($("sp-server-port").value) || 0,
+    client_port: Number($("sp-client-port").value) || 0,
+    spoof_port: Number($("sp-spoof-port").value) || 0,
+    send_transport: $("sp-send").value,
+    recv_transport: $("sp-recv").value,
+    wg_private: $("sp-wg-priv").value.trim(),
+    wg_public: $("sp-wg-pub").value.trim(),
+    wg_peer_public: $("sp-wg-peerpub").value.trim(),
+    spoof_ips: spoofFinder ? spoofFinder.spoof_ips : [],
+    peer_spoof_ips: spoofFinder ? spoofFinder.peer_spoof_ips : [],
+  };
+}
+
+function renderSpoofPreflight(d) {
+  setText($("sp-core-status"), d.core_installed ? ("core " + d.core_version + " installed") : "core not installed");
+  const box = $("sp-preflight"); box.textContent = "";
+  const checks = [
+    ["Root / CAP_NET_RAW", d.root],
+    ["WireGuard tools (wg)", d.wg_present],
+    ["wireguard kernel module", d.wg_module],
+    ["Spoof core (sha256-pinned)", d.core_installed],
+  ];
+  for (const [label, ok] of checks) {
+    const row = el("div", "sp-check");
+    const dot = el("i", ok ? "ok" : "bad");
+    row.append(dot, el("span", "", label));
+    box.appendChild(row);
+  }
+  $("sp-install-btn").disabled = d.core_installed && !d.core_update;
+  setText($("sp-install-btn"), d.core_update ? "Update core" : (d.core_installed ? "Core installed" : "Install core"));
+}
+
+function renderSpoofList(tunnels) {
+  const box = $("sp-list"); box.textContent = "";
+  if (!tunnels || !tunnels.length) { box.appendChild(el("p", "sp-empty", "No spoof tunnels yet.")); return; }
+  for (const t of tunnels) {
+    const card = el("div", "sp-tun");
+    const head = el("div", "sp-tun-head");
+    head.append(el("b", "mono", t.name), el("span", "sp-state " + (t.up ? "up" : t.core_active ? "warn" : "off"), t.up ? "up" : t.core_active ? "core only" : "down"));
+    const meta = el("div", "sp-tun-meta mono");
+    meta.textContent = t.role + " · peer " + t.peer_ip + (t.last_handshake ? " · handshake " + new Date(t.last_handshake * 1000).toLocaleTimeString() : " · no handshake");
+    const acts = el("div", "acts");
+    const mk = (label, fn, cls) => { const b = el("button", "btn sm" + (cls ? " " + cls : ""), label); b.type = "button"; b.onclick = fn; return b; };
+    acts.append(
+      mk(t.up ? "Stop" : "Start", () => spoofAction(t.name, t.up ? "down" : "up")),
+      mk("Restart", () => spoofAction(t.name, "restart")),
+      mk("Bundle", () => spoofCopyBundleFor(t.name)),
+      mk("Delete", () => spoofDelete(t.name), "danger"),
+    );
+    card.append(head, meta, acts);
+    box.appendChild(card);
+  }
+}
+
+async function loadSpoofView() {
+  stopSpoofPoll();
+  wireSpoof();
+  await refreshSpoof();
+  spoofPollTimer = setInterval(() => { if (activeView("spoof")) refreshSpoof(); }, 5000);
+}
+function stopSpoofPoll() { clearInterval(spoofPollTimer); spoofPollTimer = 0; }
+
+async function refreshSpoof() {
+  try {
+    const d = await api("/api/spoof");
+    renderSpoofPreflight(d);
+    renderSpoofList(d.tunnels);
+  } catch (e) { /* transient; keep last view */ }
+}
+
+function spoofBusy(btn, on, label) {
+  btn.disabled = on;
+  if (on) { btn.dataset.lbl = btn.textContent; btn.textContent = label || "Working…"; }
+  else if (btn.dataset.lbl) { btn.textContent = btn.dataset.lbl; }
+}
+
+async function spoofAction(name, action) {
+  try { await api("/api/spoof/tunnels/" + encodeURIComponent(name) + "/" + action, { method: "POST" }); toast("spoof " + action + " " + name, true); refreshSpoof(); }
+  catch (e) { toast(e.message); }
+}
+async function spoofDelete(name) {
+  if (!confirm("Delete spoof tunnel " + name + "? This stops it and removes its config.")) return;
+  try { await api("/api/spoof/tunnels/" + encodeURIComponent(name), { method: "DELETE" }); toast("deleted " + name, true); refreshSpoof(); }
+  catch (e) { toast(e.message); }
+}
+async function spoofCopyBundleFor(name) {
+  try {
+    const d = await api("/api/spoof/tunnels/" + encodeURIComponent(name) + "/bundle");
+    await navigator.clipboard.writeText(d.bundle).catch(() => {});
+    $("sp-bundle").value = d.bundle; toast("bundle copied", true, true);
+  } catch (e) { toast(e.message); }
+}
+
+function renderMatrix(rep) {
+  const box = $("sp-matrix"); box.textContent = "";
+  const table = el("table", "sp-table");
+  const head = el("tr"); ["Direction", "Transport", "Result"].forEach(h => head.appendChild(el("th", "", h)));
+  table.appendChild(head);
+  for (const d of rep.directions) for (const t of d.transports) {
+    const tr = el("tr");
+    tr.append(el("td", "mono", d.direction), el("td", "mono", t.transport));
+    const res = el("td", "", t.ok ? "pass" : t.supported ? "fail" : "n/a");
+    res.className = "sp-res " + (t.ok ? "ok" : t.supported ? "bad" : "na");
+    if (t.detail) res.title = t.detail;
+    tr.appendChild(res); table.appendChild(tr);
+  }
+  box.appendChild(table);
+  box.appendChild(el("p", rep.ok ? "sp-ok" : "sp-warn", rep.ok ? "Both directions can spoof. You can run the finder." : rep.reason));
+}
+
+function renderFinder(rep) {
+  const box = $("sp-finder"); box.textContent = "";
+  for (const d of rep.directions) {
+    box.appendChild(el("h4", "sp-dir", d.direction.toUpperCase() + " · best transport: " + (d.best_transport || "none")));
+    const table = el("table", "sp-table");
+    const head = el("tr"); ["IP", "Loss %", "RTT ms", "Mbps"].forEach(h => head.appendChild(el("th", "", h)));
+    table.appendChild(head);
+    for (const r of (d.ranked || [])) {
+      const tr = el("tr");
+      tr.append(el("td", "mono", r.ip), el("td", "mono", r.loss_pct.toFixed(1)), el("td", "mono", r.rtt_ms.toFixed(1)), el("td", "mono", r.throughput_mbps.toFixed(1)));
+      table.appendChild(tr);
+    }
+    box.appendChild(table);
+  }
+  box.appendChild(el("p", rep.ok ? "sp-ok" : "sp-warn", rep.ok ? ("Selected " + rep.spoof_ips.length + " send + " + rep.peer_spoof_ips.length + " recv IPs.") : rep.reason));
+}
+
+function wireSpoof() {
+  if (spoofWired) return; spoofWired = true;
+  $("sp-install-btn").onclick = async () => {
+    const b = $("sp-install-btn"); spoofBusy(b, true, "Installing…");
+    try { await api("/api/spoof/install", { method: "POST", timeout: 180000 }); toast("core installed", true); }
+    catch (e) { toast(e.message); } finally { spoofBusy(b, false); refreshSpoof(); }
+  };
+  $("sp-genkeys").onclick = async () => {
+    try { const d = await api("/api/spoof/keygen", { method: "POST" }); $("sp-wg-priv").value = d.private_key; $("sp-wg-pub").value = d.public_key; toast("keys generated", true); }
+    catch (e) { toast(e.message); }
+  };
+  $("sp-reach-btn").onclick = async () => {
+    const f = spoofForm();
+    if (!f.peer_ip || !f.server_port) { toast("set peer IP and server port first"); return; }
+    const b = $("sp-reach-btn"); spoofBusy(b, true, "Testing…");
+    try { renderMatrix(await api("/api/spoof/reachability", { method: "POST", body: JSON.stringify(f), timeout: 120000 })); }
+    catch (e) { toast(e.message); } finally { spoofBusy(b, false); }
+  };
+  $("sp-find-btn").onclick = async () => {
+    const f = spoofForm();
+    const cands = $("sp-cands").value.split(/[\s,]+/).map(x => x.trim()).filter(Boolean);
+    if (!cands.length) { toast("enter candidate IPs, a range or a CIDR"); return; }
+    const body = { ...f, candidates: cands, max_loss: Number($("sp-loss").value) || 20, top_n: Number($("sp-top").value) || 8 };
+    const b = $("sp-find-btn"); spoofBusy(b, true, "Scanning…");
+    try {
+      const rep = await api("/api/spoof/find", { method: "POST", body: JSON.stringify(body), timeout: 300000 });
+      spoofFinder = rep; renderFinder(rep); setHidden($("sp-apply-btn"), !rep.ok);
+    } catch (e) { toast(e.message); } finally { spoofBusy(b, false); }
+  };
+  $("sp-apply-btn").onclick = () => {
+    if (!spoofFinder) return;
+    $("sp-send").value = spoofFinder.send_transport || $("sp-send").value;
+    $("sp-recv").value = spoofFinder.recv_transport || $("sp-recv").value;
+    toast("applied best IPs and transports — now Save", true);
+  };
+  $("sp-save-btn").onclick = async () => {
+    const f = spoofForm();
+    if (!f.spoof_ips.length) { toast("run the finder and Apply best first"); return; }
+    const b = $("sp-save-btn"); spoofBusy(b, true, "Saving…");
+    try { await api("/api/spoof/tunnels", { method: "POST", body: JSON.stringify(f) }); toast("tunnel saved", true); refreshSpoof(); }
+    catch (e) { toast(e.message); } finally { spoofBusy(b, false); }
+  };
+  $("sp-bundle-btn").onclick = async () => {
+    const f = spoofForm();
+    try { const d = await api("/api/spoof/bundle", { method: "POST", body: JSON.stringify(f) }); $("sp-bundle").value = d.bundle; await navigator.clipboard.writeText(d.bundle).catch(() => {}); toast("bundle copied", true, true); }
+    catch (e) { toast(e.message); }
+  };
+  $("sp-import-btn").onclick = async () => {
+    const bundle = $("sp-import").value.trim();
+    if (!bundle) { toast("paste a spf1_ bundle first"); return; }
+    try {
+      const c = await api("/api/spoof/import", { method: "POST", body: JSON.stringify({ bundle }) });
+      $("sp-name").value = c.name; $("sp-role").value = c.role; $("sp-peer-ip").value = c.peer_ip;
+      $("sp-server-port").value = c.server_port; $("sp-client-port").value = c.client_port; $("sp-spoof-port").value = c.spoof_port;
+      $("sp-send").value = c.send_transport; $("sp-recv").value = c.recv_transport; $("sp-wg-peerpub").value = c.wg_peer_public;
+      spoofFinder = { spoof_ips: c.spoof_ips || [], peer_spoof_ips: [], send_transport: c.send_transport, recv_transport: c.recv_transport };
+      toast("bundle imported — generate your WG keys, then Save", true);
+    } catch (e) { toast(e.message); }
+  };
+}
 </script>
 </body>
 </html>
