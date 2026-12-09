@@ -27,6 +27,10 @@ var protectedRoutes = [][2]string{
 	{"GET", "/api/telegram"}, {"POST", "/api/telegram"}, {"POST", "/api/telegram/test"},
 	{"GET", "/api/bench"}, {"POST", "/api/bench"}, {"GET", "/api/settings"}, {"POST", "/api/settings"},
 	{"POST", "/api/deploy-best"},
+	{"GET", "/api/spoof"}, {"POST", "/api/spoof/install"}, {"POST", "/api/spoof/keygen"},
+	{"POST", "/api/spoof/reachability"}, {"POST", "/api/spoof/find"}, {"POST", "/api/spoof/bundle"}, {"POST", "/api/spoof/import"},
+	{"POST", "/api/spoof/tunnels"}, {"POST", "/api/spoof/tunnels/x/up"}, {"POST", "/api/spoof/tunnels/x/down"},
+	{"POST", "/api/spoof/tunnels/x/restart"}, {"GET", "/api/spoof/tunnels/x/bundle"}, {"DELETE", "/api/spoof/tunnels/x"},
 }
 
 func TestEveryRouteNeedsASession(t *testing.T) {

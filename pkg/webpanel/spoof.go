@@ -175,8 +175,16 @@ func (s *Server) handleSpoofCreate(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "name": c.Name})
 }
 
-func (s *Server) handleSpoofAction(w http.ResponseWriter, r *http.Request) {
-	name, action := r.PathValue("name"), r.PathValue("action")
+func (s *Server) handleSpoofUp(w http.ResponseWriter, r *http.Request) { s.spoofLifecycle(w, r, "up") }
+func (s *Server) handleSpoofDown(w http.ResponseWriter, r *http.Request) {
+	s.spoofLifecycle(w, r, "down")
+}
+func (s *Server) handleSpoofRestart(w http.ResponseWriter, r *http.Request) {
+	s.spoofLifecycle(w, r, "restart")
+}
+
+func (s *Server) spoofLifecycle(w http.ResponseWriter, r *http.Request, action string) {
+	name := r.PathValue("name")
 	if !spoof.ValidName(name) {
 		writeError(w, http.StatusBadRequest, errors.New("invalid tunnel name"))
 		return
