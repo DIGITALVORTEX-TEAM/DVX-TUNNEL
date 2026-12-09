@@ -49,13 +49,14 @@ func RunInteractiveMenu() {
 		Opt("4", "Web Panel", "address, login code, port")
 		Opt("5", "Optimize", "BBR, buffers, forwarding")
 		Opt("6", "Backup & Restore", "all tunnels in one file")
-		Opt("7", "Update", "latest GitHub release")
-		Opt("8", "Uninstall", "remove tunnels and DVX")
-		Opt("9", "Exit", "")
+		Opt("7", "Spoof \U0001F512", "spoofed-source pipe + WireGuard (needs root)")
+		Opt("8", "Update", "latest GitHub release")
+		Opt("9", "Uninstall", "remove tunnels and DVX")
+		Opt("10", "Exit", "")
 		fmt.Println()
 		Rule()
 
-		switch Ask("Enter your choice [0-9]", "") {
+		switch Ask("Enter your choice", "") {
 		case "0":
 			ConnectionTestScreen()
 		case "1":
@@ -71,10 +72,12 @@ func RunInteractiveMenu() {
 		case "6":
 			backupRestoreMenu()
 		case "7":
-			updateMenu()
+			SpoofMenu()
 		case "8":
+			updateMenu()
+		case "9":
 			uninstallScreen()
-		case "9", "q", "exit":
+		case "10", "q", "exit":
 			fmt.Println()
 			return
 		}

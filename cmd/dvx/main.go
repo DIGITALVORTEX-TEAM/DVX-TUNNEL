@@ -159,6 +159,9 @@ func main() {
 			log.Fatal(err)
 		}
 
+	case "spoof":
+		spoofCommand(args)
+
 	case "version", "-v", "--version":
 		fmt.Println("dvx", version.Version)
 
@@ -183,6 +186,7 @@ func main() {
   proxy-serve                  run the built-in SOCKS5/HTTP proxy (its service runs this)
   optimize                     apply BBR and buffer tuning
   catalog                      list tunnel methods
+  spoof <sub>                  spoof engine: install, reachability, find, up/down (see: dvx spoof)
   version
 `)
 	}
