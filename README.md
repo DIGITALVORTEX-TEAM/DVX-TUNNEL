@@ -31,7 +31,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
   sudo dvx
 ```
 
-The installer selects the latest stable release and checks downloads against its SHA256SUMS. To select this release explicitly, run `sudo bash install.sh v2.4.0`.
+The installer selects the latest stable release and checks downloads against its SHA256SUMS. To select this release explicitly, run `sudo bash install.sh v2.5.0`.
 
 ## Connect the two servers
 
@@ -62,6 +62,10 @@ Upgrade both ends of protected WS/WSS to 2.2.0 together. When moving a listener,
 ### Built-in proxy
 
 On Kharej, open **Manage → Built-in Proxy** for SOCKS5 (TCP/UDP) or HTTP/CONNECT. New proxies listen on loopback. Select **Loopback and tunnel IPs** for TUN forwarding. Set credentials before opening a forwarded proxy port to other users. SOCKS5 UDP needs both TCP and UDP forwarded on the same port number at both ends.
+
+### Spoof engine
+
+For whitelist-based Layer-3 firewalls, the **Spoof** tab runs a spoofed-source UDP pipe between your two servers with WireGuard on top. It bundles the Apache-2.0 [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) core (sha256-pinned, fail-closed, auto-rollback) and runs it under a `CAP_NET_RAW`-scoped `dvx-spoof@` unit with a standard `wg-quick@` unit on top. The panel walks both servers through four phases: **preflight** (root, `wg`, kernel module, core), a **reachability** go/no-go matrix (each direction × transport), a **spoof-IP finder** that ranks candidates by throughput and latency and auto-selects the best per direction, then **bring-up**. Paste the `spf1_` bundle on the second server to auto-configure it. Needs root / `CAP_NET_RAW` and `wireguard`. CLI: `dvx spoof install | reachability <name> | find <name> <cidr> | up <name>`.
 
 ## Web panel
 

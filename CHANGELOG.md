@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.5.0]
+
+### Added
+
+- New **Spoof** engine: a spoofed-source UDP pipe between two servers you control, with WireGuard layered on top, for bypassing whitelist-based Layer-3 censorship. Built as a separate subsystem (`pkg/spoof`), not part of the native tunnel catalog.
+- Bundles the Apache-2.0 [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) core, pinned to v3.0.2 and installed by sha256 (fail-closed, with auto-rollback). The core runs under a `CAP_NET_RAW`-scoped, hardened `dvx-spoof@` systemd unit; WireGuard runs as a standard `wg-quick@` unit. WireGuard keys are generated in Go.
+- Dedicated panel **Spoof** tab: a four-phase wizard — preflight, a direction×transport reachability go/no-go matrix, a spoof-IP finder that ranks candidates by throughput and latency and auto-selects the best per direction, then save/bring-up. Paste the `spf1_` setup bundle on the other server to auto-configure it.
+- CLI: `dvx spoof install | keygen | list | reachability | find | up | down | restart | status | bundle`, and a Spoof entry in the interactive menu.
+
 ## [2.4.0]
 
 ### Changed

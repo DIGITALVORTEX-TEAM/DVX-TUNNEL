@@ -9,6 +9,13 @@ the same GNU Affero General Public License v3.0 (AGPL-3.0).
   Based on C-Tunnel by CIAUB
   https://github.com/CIAUB/C-Tunnel
 
+The DVX Spoof engine downloads and runs, as a separate pinned binary, the
+spoof-tunnel core. It is not modified or linked into DVX; DVX only installs and
+invokes it.
+  spoof-tunnel — Copyright (c) ParsaKSH, licensed under Apache License 2.0
+  https://github.com/ParsaKSH/spoof-tunnel
+  License: https://www.apache.org/licenses/LICENSE-2.0
+
 Fonts embedded in the DVX web panel (SIL Open Font License 1.1):
   Space Grotesk — Copyright 2020 The Space Grotesk Project Authors
   JetBrains Mono — Copyright 2020 The JetBrains Mono Project Authors

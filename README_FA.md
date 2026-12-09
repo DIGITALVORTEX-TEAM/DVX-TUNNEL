@@ -31,7 +31,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
   sudo dvx
 ```
 
-نصاب آخرین انتشار پایدار را می‌گیرد و فایل‌ها را با SHA256SUMS همان انتشار می‌سنجد. برای نصب همین نسخه، `sudo bash install.sh v2.4.0` را اجرا کنید.
+نصاب آخرین انتشار پایدار را می‌گیرد و فایل‌ها را با SHA256SUMS همان انتشار می‌سنجد. برای نصب همین نسخه، `sudo bash install.sh v2.5.0` را اجرا کنید.
 
 ## اتصال دو سرور
 
@@ -64,6 +64,10 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
 ### پراکسی داخلی
 
 روی سرور خارج از **Manage → Built-in Proxy**، پراکسی SOCKS5 برای TCP/UDP یا HTTP/CONNECT را انتخاب کنید. پراکسی جدید روی loopback گوش می‌دهد. برای هدایت پورت در TUN، **Loopback and tunnel IPs** را انتخاب کنید. پیش از باز کردن پورت پراکسی به کاربران دیگر، نام کاربری و گذرواژه بگذارید. برای UDP در SOCKS5، در هر دو سمت TCP و UDP را روی همان شماره پورت هدایت کنید.
+
+### موتور Spoof
+
+برای فایروال‌های لایه-۳ مبتنی بر لیست سفید، تب **Spoof** یک لولهٔ UDP با منبع جعلی بین دو سرور شما می‌سازد و WireGuard را روی آن سوار می‌کند. هستهٔ Apache-2.0 به نام [spoof-tunnel](https://github.com/ParsaKSH/spoof-tunnel) را (با sha256 ثابت، fail-closed و بازگشت خودکار) دانلود می‌کند و آن را زیر یونیت `dvx-spoof@` با محدودیت `CAP_NET_RAW` و یک یونیت استاندارد `wg-quick@` اجرا می‌کند. پنل هر دو سرور را از چهار مرحله عبور می‌دهد: **پیش‌بررسی** (روت، `wg`، ماژول کرنل، هسته)، یک **ماتریس دسترس‌پذیری** برو/نرو (هر جهت × هر ترنسپورت)، یک **یابندهٔ IP جعلی** که کاندیداها را بر اساس سرعت و تأخیر رتبه‌بندی و بهترین‌ها را برای هر جهت انتخاب می‌کند، و سپس **بالا آوردن**. رشتهٔ `spf1_` را روی سرور دوم بچسبانید تا خودکار تنظیم شود. نیازمند روت / `CAP_NET_RAW` و `wireguard` است. خط فرمان: `dvx spoof install | reachability <name> | find <name> <cidr> | up <name>`.
 
 ## پنل وب
 

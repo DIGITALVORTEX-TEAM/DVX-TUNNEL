@@ -194,6 +194,9 @@ fetch_release() {
     if awk '$2 == "dvx-proxy.service" { found = 1 } END { exit !found }' "${WORK}/SHA256SUMS"; then
         ASSETS+=(dvx-proxy.service)
     fi
+    if awk '$2 == "dvx-spoof@.service" { found = 1 } END { exit !found }' "${WORK}/SHA256SUMS"; then
+        ASSETS+=("dvx-spoof@.service")
+    fi
     for a in "${ASSETS[@]}"; do
         curl -fsSL --retry 3 --connect-timeout 15 --max-time 300 "${base}/${a}" -o "${WORK}/${a}" \
             || die "download failed: ${base}/${a}"
@@ -402,15 +405,19 @@ rm -f /usr/local/bin/c-tunnel 2>/dev/null || true
 install -d -m 0755 /usr/local/lib/dvx
 sed 's/\r$//' "${WORK}/dvx-kernel.sh" > "${WORK}/kernel-normalized"
 atomic_binary "${WORK}/kernel-normalized" /usr/local/lib/dvx/dvx-kernel
-units=(dvx@.service dvx-engine@.service dvx-panel.service dvx-agent.service)
+units=(dvx@.service dvx-engine@.service dvx-panel.service dvx-agent.service dvx-spoof@.service)
 if [[ -f "${WORK}/dvx-proxy.service" ]]; then
     units+=(dvx-proxy.service)
+fi
+if [[ -f "${WORK}/dvx-spoof@.service" ]]; then
+    units+=("dvx-spoof@.service")
 fi
 for unit in "${units[@]}"; do
     sed 's/\r$//' "${WORK}/${unit}" > "${WORK}/unit-normalized"
     atomic_binary "${WORK}/unit-normalized" "/etc/systemd/system/${unit}" 0644
 done
-install -d -m 0700 /etc/dvx /etc/dvx/tunnels
+install -d -m 0700 /etc/dvx /etc/dvx/tunnels /etc/dvx/spoof
+install -d -m 0755 /opt/dvx/bin
 if command -v restorecon >/dev/null 2>&1; then
     restorecon -RF /usr/local/bin/dvx /usr/local/bin/dvx-engine /usr/local/bin/dvx /usr/local/lib/dvx /etc/systemd/system/dvx*.service 2>/dev/null || true
 fi
