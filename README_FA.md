@@ -31,7 +31,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
   sudo dvx
 ```
 
-نصاب آخرین انتشار پایدار را می‌گیرد و فایل‌ها را با SHA256SUMS همان انتشار می‌سنجد. برای نصب همین نسخه، `sudo bash install.sh v2.3.0` را اجرا کنید.
+نصاب آخرین انتشار پایدار را می‌گیرد و فایل‌ها را با SHA256SUMS همان انتشار می‌سنجد. برای نصب همین نسخه، `sudo bash install.sh v2.4.0` را اجرا کنید.
 
 ## اتصال دو سرور
 
@@ -70,6 +70,8 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
 در منوی `sudo dvx`، **Web Panel → Start** را بزنید. با نشانی و کدی که منو نمایش می‌دهد وارد شوید. پنل ابتدا با HTTP فعال می‌شود. برای ورود از شبکهٔ عمومی، ابتدا HTTPS را تنظیم کنید یا از یک اتصال مورداعتماد استفاده کنید.
 
 ### نمای کلی
+
+![صفحه ورود پنل DVX](assets/panel-login.png)
 
 ![نمای کلی مصرف منابع سرور و ترافیک](assets/panel-overview.png)
 

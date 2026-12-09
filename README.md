@@ -31,7 +31,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
   sudo dvx
 ```
 
-The installer selects the latest stable release and checks downloads against its SHA256SUMS. To select this release explicitly, run `sudo bash install.sh v2.3.0`.
+The installer selects the latest stable release and checks downloads against its SHA256SUMS. To select this release explicitly, run `sudo bash install.sh v2.4.0`.
 
 ## Connect the two servers
 
@@ -68,6 +68,8 @@ On Kharej, open **Manage → Built-in Proxy** for SOCKS5 (TCP/UDP) or HTTP/CONNE
 In `sudo dvx`, open **Web Panel → Start**. Use the URL and login code printed by the menu. The initial panel serves HTTP. Use a trusted connection or configure HTTPS before entering the code over a public network.
 
 ### Overview
+
+![DVX panel sign-in](assets/panel-login.png)
 
 ![Overview showing host metrics and traffic](assets/panel-overview.png)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.0]
+
+### Changed
+
+- New animated sign-in page: a tunnel of spectrum rings flying through a starfield, a glass sign-in card with a moving light border, and a DVX-TUNNEL intro beside it on wide screens.
+- Overview meters each have their own colour, glow and equaliser bars; the traffic card has a moving spectrum border, and a slow aurora sits behind the whole panel.
+- Glass cards, glowing hover states and softer dialogs throughout. Motion pauses when the panel is idle and respects reduced-motion settings.
+
 ## [2.3.0]
 
 ### Changed
