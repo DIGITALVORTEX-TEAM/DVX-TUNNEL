@@ -21,6 +21,8 @@
 
 Forward ports from one Iran server to one or more Kharej servers. Each peer has its own tunnel, routes and service. Set up both ends from the terminal, then use the web panel to check connectivity and traffic.
 
+[GRE with mutual TLS](docs/gre-tls.md) is available from source through the dvx gre-tls CLI for TCP forwarding.
+
 ## Quick install
 
 Run on **both servers**. Use Linux with systemd and root access. Allow the port or IP protocol required by your chosen transport at both ends.
