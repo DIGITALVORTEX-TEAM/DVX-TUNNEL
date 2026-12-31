@@ -206,6 +206,14 @@ func Normalize(tc *catalog.TunnelConfig, others []catalog.TunnelConfig) error {
 	if tc.Role != "iran" && tc.Role != "kharej" {
 		return fmt.Errorf("role must be iran or kharej")
 	}
+	if m.Name == catalog.MethodGRETLS {
+		if tc.Reverse || tc.Carrier || tc.NoInterface || tc.PathCount() > 1 {
+			return fmt.Errorf("gre-tls requires Direct mode and one IPv4 path")
+		}
+		if tc.MTU > 1472 {
+			return fmt.Errorf("gre-tls MTU must be at most 1472")
+		}
+	}
 	tc.LocalIP = strings.TrimSpace(tc.LocalIP)
 	tc.RemoteIP = strings.TrimSpace(tc.RemoteIP)
 	if tc.Index == 0 {
@@ -370,6 +378,10 @@ func Normalize(tc *catalog.TunnelConfig, others []catalog.TunnelConfig) error {
 		tc.Token = t
 	}
 	tc.Token = strings.ToLower(tc.Token)
+	if m.Name == catalog.MethodGRETLS {
+		k := crypto.DeriveSubkey(tc.Token, "dvx-gre-tls/key")
+		tc.GREKey = binary.BigEndian.Uint32(k[:4]) | 0x40000000
+	}
 	if tc.Method == "vxlan" || tc.Method == "geneve" {
 		if tc.VNI == 0 { // from the secret: a VXLAN packet without it never attaches
 			b, _ := hex.DecodeString(tc.Token[:6])
@@ -435,7 +447,7 @@ func Normalize(tc *catalog.TunnelConfig, others []catalog.TunnelConfig) error {
 		tc.QuotaStopped = false
 	}
 
-	if tc.Role != "iran" {
+	if tc.Role != "iran" && m.Name != catalog.MethodGRETLS {
 		tc.Ports = nil
 	}
 	if tc.BackupMethod = strings.TrimSpace(tc.BackupMethod); tc.BackupMethod != "" {
@@ -453,6 +465,9 @@ func Normalize(tc *catalog.TunnelConfig, others []catalog.TunnelConfig) error {
 			return fmt.Errorf("%s forwards ports without a tunnel IP; the backup of a %s tunnel must carry packets too", bm.Name, m.Name)
 		}
 		tc.BackupMethod = bm.Name
+		if m.Name == catalog.MethodGRETLS || bm.Name == catalog.MethodGRETLS {
+			return fmt.Errorf("gre-tls requires a dedicated tunnel to preserve mutual TLS")
+		}
 		if bm.Name == m.Name {
 			return fmt.Errorf("the backup method must differ from %s", m.Name)
 		}
@@ -509,6 +524,9 @@ func Normalize(tc *catalog.TunnelConfig, others []catalog.TunnelConfig) error {
 		}
 		if om, ok := catalog.LookupMethod(o.Method); ok && exclusivePort(o, om) && exclusivePort(*tc, m) && o.Port == tc.Port {
 			return fmt.Errorf("port %d is already used by tunnel %q", tc.Port, o.Name)
+		}
+		if tc.Role == "kharej" || o.Role == "kharej" {
+			continue
 		}
 		for _, p := range tc.Ports {
 			for _, q := range o.Ports {

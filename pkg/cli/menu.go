@@ -131,10 +131,10 @@ var methodMenu = []methodFamily{
 			{"Stealth Raw (FakeTCP / ICMP)", "faketcp (hand-built TCP segments) · icmp (emergency ping tunnel)", []string{"faketcp", "icmp"}},
 		}},
 	{catalog.FamilyKernelL3, "L3 kernel",
-		"xgre, xgre-ip, 6to4, ipip, gre (ECO raw kernel or TURBO/HYPER BBR carrier), ip6gre (IPv6)",
+		"gre-tls (mutual TLS), xgre, xgre-ip, 6to4, ipip, gre (ECO raw kernel or TURBO/HYPER BBR carrier), ip6gre (IPv6)",
 		"frp+ multi-stream TCP carrier: xgre, xgre-ip, 6to4, ipip, gre",
 		[]methodGroup{
-			{"GRE / xGRE", "xgre, xgre-ip, gre", []string{"xgre", "xgre-ip", "gre"}},
+			{"GRE / xGRE", "xgre, xgre-ip, gre, gre-tls (Direct)", []string{"xgre", "xgre-ip", "gre", catalog.MethodGRETLS}},
 			{"IPIP / 6to4", "ipip, 6to4", []string{"ipip", "6to4"}},
 			{"IPv6 underlay", "ip6gre: both servers need IPv6 (Direct only)", []string{"ip6gre"}},
 		}},
@@ -454,8 +454,12 @@ func setupWizard(role string) {
 	if (m.L4() && strings.HasPrefix(m.Name, "ws")) || m.Name == "stealth-ws" {
 		tc.SNI = Ask("Host / SNI (Enter = peer IP)", "")
 	}
-	if role == "iran" && !tunnel.IPv6Only(m.Name) {
-		Subtle("Ports users connect to on this server, sent to the kharej server.")
+	if (role == "iran" || m.Name == catalog.MethodGRETLS) && !tunnel.IPv6Only(m.Name) {
+		if m.Name == catalog.MethodGRETLS {
+			Subtle("TCP only. Match the Iran listen ports and Kharej localhost destinations on both peers.")
+		} else {
+			Subtle("Ports users connect to on this server, sent to the kharej server.")
+		}
 		Subtle("Example: 443, 8080, 2053=8443 (listen=target)")
 		if noIface {
 			Subtle("TCP and UDP; the target is a port on the kharej server's 127.0.0.1 (no TUN interface).")
@@ -1055,7 +1059,7 @@ func selectTestMethods() ([]string, bool) {
 			{"F1", catalog.FamilyReverseL4, "Layer-4 (tcp, tcpmux, pck, ws, wsmux, wss, wssmux, udp, udpmux)"},
 			{"F2", catalog.FamilyGaming, "Gaming (game-udp, game-fec, game-dup, game-kcp, game-dtls)"},
 			{"F3", catalog.FamilyStealth, "Stealth (faketcp, icmp, stealth-tcp, stealth-ws)"},
-			{"F4", catalog.FamilyKernelL3, "L3 Kernel (xgre, xgre-ip, 6to4, ipip, gre)"},
+			{"F4", catalog.FamilyKernelL3, "L3 Kernel (gre-tls, xgre, xgre-ip, 6to4, ipip, gre)"},
 			{"F5", catalog.FamilyKernelL2, "L2 Kernel (eoip, vxlan)"},
 			{"F6", catalog.FamilyUDPCrypt, "UDP-Crypt (wg-stealth, rudp-fec)"},
 		}

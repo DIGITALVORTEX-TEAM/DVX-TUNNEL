@@ -369,7 +369,7 @@ func (s *Server) runLinkTestJob(job *linkTestJob, ctx context.Context, link conn
 		}
 		s.jobMu.Unlock()
 	}
-	liveCtx := conntest.WithLive(ctx, func(lt conntest.LiveTelemetry) {
+	liveCtx := conntest.WithLive(s.withPairedGRE(ctx, link.Host), func(lt conntest.LiveTelemetry) {
 		s.jobMu.Lock()
 		if s.jobs[job.ID] == job && job.Status == "running" {
 			cp := lt
@@ -420,7 +420,7 @@ func (s *Server) runLinkTestJob(job *linkTestJob, ctx context.Context, link conn
 			LocalIP:  localIP, RemoteIP: link.Host,
 			Token: req.Token, Ports: req.Ports,
 		}
-		if tc.Role != "iran" {
+		if tc.Role != "iran" && tc.Method != catalog.MethodGRETLS {
 			tc.Ports = nil
 		}
 		id, err := s.addTestDeployment(job.Owner, tc, result)

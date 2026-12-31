@@ -57,6 +57,20 @@ try {
   await page.waitForFunction(expected => ['h-ver','f-ver'].every(id =>
     document.getElementById(id)?.textContent === expected
   ), label);
+  assert.ok(overview.new_methods.includes('gre-tls'));
+  await page.getByRole('tab', { name: 'Tunnels', exact: true }).click();
+  await page.getByRole('button', { name: 'New tunnel', exact: true }).click();
+  await page.locator('[data-tmode="0"]').click();
+  await page.locator('#proto-search').fill('gre-tls');
+  const gre = page.locator('#proto-grid .proto-card').filter({hasText:'gre-tls'});
+  await gre.click();
+  assert.equal(await page.locator('#f-method').inputValue(), 'gre-tls');
+  assert.match(await page.locator('#fwd-hint').textContent(), /TCP only/);
+  assert.equal(await page.locator('#port-wrap').isVisible(), false);
+  await page.keyboard.press('Escape');
+  await page.locator('#nav-test').click();
+  await page.locator('#t-mode-kharej').click();
+  assert.equal(await page.locator('#t-picker-grid code').filter({hasText:'gre-tls'}).count(), 1);
   await page.locator('#nav-manage').click();
   await page.locator('#view-manage').waitFor();
   assert.equal(await page.locator('#m-version').textContent(), 'Running ' + label);

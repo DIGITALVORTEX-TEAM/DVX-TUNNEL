@@ -10,9 +10,30 @@ import (
 	"time"
 
 	"dvx/pkg/agent"
+	"dvx/pkg/catalog"
+	"dvx/pkg/conntest"
+	"dvx/pkg/gretls"
 	"dvx/pkg/speedtest"
 	"dvx/pkg/tunnel"
 )
+
+// A paired test must use a stored tunnel to this exact peer, never a remote
+// address or a credential supplied by the test link for its TLS connection.
+func (s *Server) withPairedGRE(ctx context.Context, host string) context.Context {
+	st, err := s.store()
+	if err != nil {
+		return ctx
+	}
+	for _, tc := range st.Tunnels {
+		if tc.Method == catalog.MethodGRETLS && tc.RemoteIP == host && tunnel.GetStatus(tc).Up() {
+			cfg, err := gretls.Config(tc.Token, tc.Role)
+			if err == nil {
+				return conntest.WithPairedGRE(ctx, net.JoinHostPort(tc.TunRemote4, gretls.BenchPort), cfg)
+			}
+		}
+	}
+	return ctx
+}
 
 // The tunnel benchmark measures every running tunnel through itself, against
 // the agent on the other server (port agent.BenchPort on its tunnel IP), one
@@ -99,10 +120,22 @@ func (s *Server) handleBench(w http.ResponseWriter, r *http.Request) {
 				b.mu.Lock()
 				b.Current = tc.Name
 				b.mu.Unlock()
-				res := RunBench(ctx, net.JoinHostPort(tc.TunRemote4, strconv.Itoa(agent.BenchPort)))
+				var res speedtest.Result
+				if tc.Method == catalog.MethodGRETLS {
+					cfg, err := gretls.Config(tc.Token, tc.Role)
+					if err != nil {
+						res.SpeedError = err.Error()
+					} else {
+						res = speedtest.RunTLS(ctx, net.JoinHostPort(tc.TunRemote4, gretls.BenchPort), 10, cfg)
+					}
+				} else {
+					res = RunBench(ctx, net.JoinHostPort(tc.TunRemote4, strconv.Itoa(agent.BenchPort)))
+				}
 				row := benchRow{Name: tc.Name, Method: statuses[i].Method, RTTMs: res.AvgMs, JitterMs: res.JitterMs,
 					LossPct: res.LossPct, Down: res.DownloadMbps, Up: res.UploadMbps, Error: res.SpeedError}
-				if res.LossPct >= 100 {
+				if res.LossPct >= 100 && tc.Method == catalog.MethodGRETLS {
+					row.Error = "GRE mTLS peer unreachable. Check both setup links and IP protocol 47."
+				} else if res.LossPct >= 100 {
 					row.Error = "the other server does not answer on port " + strconv.Itoa(agent.BenchPort) + " (DVX 1.0 or newer runs dvx-agent there)"
 				}
 				b.mu.Lock()

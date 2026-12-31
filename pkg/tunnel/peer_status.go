@@ -1,7 +1,11 @@
 package tunnel
 
 import (
+	"crypto/tls"
+	"dvx/pkg/gretls"
+	"dvx/pkg/speedtest"
 	"encoding/json"
+	"io"
 	"net"
 	"path/filepath"
 	"sync"
@@ -31,6 +35,33 @@ func VerifiedPeer(tc catalog.TunnelConfig, local Status) bool {
 	}
 	ip := net.ParseIP(tc.TunRemote4)
 	if ip == nil || ip.To4() == nil || ip.IsUnspecified() || ip.IsLoopback() {
+		return false
+	}
+	if tc.Method == catalog.MethodGRETLS {
+		cfg, err := gretls.Config(tc.Token, tc.Role)
+		src := net.ParseIP(tc.TunLocal4).To4()
+		if err != nil || src == nil || src.IsUnspecified() {
+			return false
+		}
+		// Confirm an application reply: a TCP accept or GRE ping alone cannot
+		// verify the remote TLS engine or its client certificate policy.
+		for range 2 {
+			d := net.Dialer{LocalAddr: &net.TCPAddr{IP: src}, Timeout: 1200 * time.Millisecond}
+			c, e := tls.DialWithDialer(&d, "tcp4", net.JoinHostPort(ip.String(), gretls.BenchPort), cfg)
+			if e != nil {
+				continue
+			}
+			c.SetDeadline(time.Now().Add(time.Second))
+			_, e = io.WriteString(c, speedtest.EchoMagic+"dvx")
+			var reply [3]byte
+			if e == nil {
+				_, e = io.ReadFull(c, reply[:])
+			}
+			c.Close()
+			if e == nil && string(reply[:]) == "dvx" {
+				return true
+			}
+		}
 		return false
 	}
 	// Pin the probe to the device so a route on another tunnel cannot confirm this one.

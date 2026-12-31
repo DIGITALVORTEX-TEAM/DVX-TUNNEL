@@ -133,6 +133,8 @@ type MethodSpec struct {
 	Legacy        bool // deprecated for new tunnels; existing tunnels remain manageable
 }
 
+const MethodGRETLS = "gre-tls"
+
 const MethodQUICDatagram = "quic-datagram"
 
 const (
@@ -198,6 +200,7 @@ var Methods = []MethodSpec{
 	{ID: 48, Name: "game-dup", Title: "Gaming Dual-Send (Zero-Spike Redundant UDP + Dedup)", Summary: "Best for severe bursty packet loss. Duplicates small game packets (<=300B) and delivers the first arriving copy with zero FEC grouping wait.", Family: FamilyGaming, Overhead: 59, NeedsPort: true, Userspace: true},
 	{ID: 49, Name: "game-kcp", Title: "Gaming Fast-KCP L4 (NoDelay Port-Forward · No TUN)", Summary: "Best for Direct/Reverse game port forwarding without TUN interfaces on lossy paths. Tuned NoDelay KCP + fast UDP forwarding + DSCP EF.", Family: FamilyGaming, NeedsPort: true, Userspace: true},
 	{ID: 21, Name: "game-dtls", Title: "Gaming DTLS 1.3 (Encrypted Stealth UDP · Anti-DPI Low-Jitter)", Summary: "Best when plain game UDP is throttled by DPI. Real DTLS 1.3 ciphertext framing + AES-256-GCM + DSCP EF QoS with zero batching.", Family: FamilyGaming, Overhead: 66, NeedsPort: true, Userspace: true},
+	{ID: 53, Name: MethodGRETLS, Title: "GRE + mTLS (TCP)", Summary: "Keyed GRE with a separate mutual TLS 1.3 connection per TCP stream. IPv4 protocol 47 required. Import the setup link on the peer.", Family: FamilyKernelL3, Overhead: 28, Userspace: true},
 }
 
 // L4 reports whether m is a layer-4 port-forwarding transport (no tunnel

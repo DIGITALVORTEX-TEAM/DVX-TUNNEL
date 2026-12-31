@@ -35,6 +35,9 @@ func RecommendedMTU(m catalog.MethodSpec, pathMTU, port, padding, lanes int, rev
 	if base <= 0 {
 		base = defaultInternetMTU
 	}
+	if m.Name == catalog.MethodGRETLS {
+		base = min(base, 1400)
+	}
 	if padding < 0 {
 		padding = 0
 	}

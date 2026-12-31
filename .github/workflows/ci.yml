@@ -61,10 +61,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --prefix "$RUNNER_TEMP/panel-browser" --no-audit --no-fund playwright@1.56.1
+      - name: Check live panel API and GRE mTLS picker
+        run: go test -tags browser -run '^TestBrowserPanelAPI$' ./pkg/webpanel
+        env:
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/panel-browser/node_modules/playwright
+          CHROMIUM_PATH: /usr/bin/google-chrome
       - run: node tests/panel-browser.mjs
         env:
           PLAYWRIGHT_PATH: ${{ runner.temp }}/panel-browser/node_modules/playwright

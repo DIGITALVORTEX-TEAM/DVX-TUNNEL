@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"crypto/tls"
 	"encoding/binary"
 	"errors"
 	"fmt"
@@ -335,7 +336,7 @@ func runDirectionN(parent context.Context, targetAddr string, dir byte, numStrea
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			c, err := dialer.DialContext(ctx, "tcp", targetAddr)
+			c, err := dialBench(ctx, &dialer, targetAddr)
 			if err != nil {
 				ready <- err
 				return
@@ -628,6 +629,24 @@ func ProbeEcho(targetAddr string, count int, onStep func(tried, okCount int)) (o
 // ProbeRTTAndLoss measures TCP connect time (one round trip) count times.
 // A connect that does not finish within timeout counts as lost.
 func ProbeRTTAndLoss(targetAddr string, count int, timeout time.Duration) (minMs, avgMs, maxMs, jitterMs, lossPct float64) {
+	return probeWithContext(context.Background(), targetAddr, count, timeout)
+}
+
+type benchTLSKey struct{}
+
+// RunTLS measures a paired responder with mutual authentication on every connection.
+func RunTLS(ctx context.Context, target string, probes int, cfg *tls.Config) Result {
+	return Run(context.WithValue(ctx, benchTLSKey{}, cfg), target, probes)
+}
+
+func dialBench(ctx context.Context, d *net.Dialer, addr string) (net.Conn, error) {
+	if cfg, ok := ctx.Value(benchTLSKey{}).(*tls.Config); ok {
+		return (&tls.Dialer{NetDialer: d, Config: cfg}).DialContext(ctx, "tcp", addr)
+	}
+	return d.DialContext(ctx, "tcp", addr)
+}
+
+func probeWithContext(ctx context.Context, targetAddr string, count int, timeout time.Duration) (minMs, avgMs, maxMs, jitterMs, lossPct float64) {
 	if count <= 0 {
 		count = 20
 	}
@@ -635,7 +654,7 @@ func ProbeRTTAndLoss(targetAddr string, count int, timeout time.Duration) (minMs
 	lost := 0
 	for i := 0; i < count; i++ {
 		t0 := time.Now()
-		c, err := net.DialTimeout("tcp", targetAddr, timeout)
+		c, err := dialBench(ctx, &net.Dialer{Timeout: timeout}, targetAddr)
 		if err != nil {
 			lost++
 			continue
@@ -697,7 +716,7 @@ func Run(ctx context.Context, target string, probes int) Result {
 // RunLive probes target and streams live download/upload samples via onSample.
 func RunLive(ctx context.Context, target string, probes int, onSample func(dir byte, mbps float64)) Result {
 	r := Result{Target: target}
-	r.MinMs, r.AvgMs, r.MaxMs, r.JitterMs, r.LossPct = ProbeRTTAndLoss(target, probes, 1500*time.Millisecond)
+	r.MinMs, r.AvgMs, r.MaxMs, r.JitterMs, r.LossPct = probeWithContext(ctx, target, probes, 1500*time.Millisecond)
 	if r.LossPct < 100 {
 		st, err := MeasureSpeedStagedLive(ctx, target, ctSpeedWarmup, ctSpeedDuration, onSample)
 		r.DownloadMbps, r.DownloadPeakMbps = st.DownloadMbps, st.DownloadPeakMbps

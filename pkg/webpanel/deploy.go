@@ -162,6 +162,7 @@ func (s *Server) handleLinkTest(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Minute)
 	defer cancel()
+	ctx = s.withPairedGRE(ctx, link.Host)
 	var rows []conntest.Result
 	if len(only) > 0 {
 		rows, err = runMethodTestOnly(ctx, link, nil, only)
@@ -194,7 +195,7 @@ func (s *Server) handleLinkTest(w http.ResponseWriter, r *http.Request) {
 			Profile:  prof,
 			LocalIP:  req.LocalIP, RemoteIP: link.Host, Token: req.Token, Ports: req.Ports,
 		}
-		if tc.Role != "iran" {
+		if tc.Role != "iran" && tc.Method != catalog.MethodGRETLS {
 			tc.Ports = nil
 		}
 		s.mu.Lock()
