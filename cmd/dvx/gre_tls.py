@@ -27,7 +27,7 @@ def address(value):
     return str(ip)
 
 
-def render(role, local, remote, network, key, mappings, base, mtu, loopback, bbr):
+def render(role, local, remote, network, key, mappings, base, mtu, loopback, bbr, window=0):
     local, remote = address(local), address(remote)
     net = ipaddress.IPv4Network(network)
     if net.prefixlen != 30 or not net.subnet_of(ipaddress.IPv4Network("10.0.0.0/8")):
@@ -45,7 +45,15 @@ def render(role, local, remote, network, key, mappings, base, mtu, loopback, bbr
     root = f"/etc/{unit}"
     span = f"{base}:{base + len(mappings) - 1}"
     match = f"--sport {span} -m conntrack --ctstate ESTABLISHED" if iran else f"--dport {span}"
-    route = f"ip route add {dst}/32 dev {dev} src {src} congctl bbr" if bbr else ":"
+    if window and not 2 <= window <= 32:
+        raise ValueError("initial window must be 0 or 2..32")
+    route = ":"
+    if window or bbr:
+        route = f"ip route add {dst}/32 dev {dev} src {src}"
+        if window:
+            route += f" initcwnd {window} initrwnd {window}"
+        if bbr:
+            route += " congctl bbr"
     hook = f"""#!/bin/bash
 set -eu
 dev={dev}
@@ -127,6 +135,7 @@ def main():
     p.add_argument("--base", type=int, default=35440)
     p.add_argument("--mtu", type=int, default=1340)
     p.add_argument("--loopback", action="store_true")
+    p.add_argument("--window", type=int, default=0)
     p.add_argument("--bbr", action="store_true")
     p.add_argument("--peer", type=Path)
     a = p.parse_args()
@@ -157,7 +166,7 @@ def main():
         p.error("run init first and specify --role --local --remote --ports --peer")
     try:
         hook, config, service = render(a.role, a.local, a.remote, a.network, a.key,
-                                       a.ports, a.base, a.mtu, a.loopback, a.bbr)
+                                       a.ports, a.base, a.mtu, a.loopback, a.bbr, a.window)
     except ValueError as err:
         p.error(str(err))
     path = Path("/etc/systemd/system") / (unit + ".service")

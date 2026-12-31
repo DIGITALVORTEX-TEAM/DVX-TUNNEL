@@ -16,7 +16,7 @@ sudo dvx gre-tls install --key 913 --role kharej --local 192.0.2.20 --remote 192
 sudo dvx gre-tls install --key 913 --role iran --local 192.0.2.10 --remote 192.0.2.20 --ports 443,8443 --peer /root/peer.pem
 ```
 
-Use `--loopback` on Iran to test only on 127.0.0.1. The default MTU is 1340. Set `--mtu` on both ends to fit the path with 28 bytes of outer IPv4 and keyed GRE overhead. Optional `--bbr` requires kernel BBR support and changes only the route to the peer. Compare actual transfer rates under similar load before choosing it.
+Use `--loopback` on Iran to test only on 127.0.0.1. The default MTU is 1340. Set `--mtu` on both ends to fit the path with 28 bytes of outer IPv4 and keyed GRE overhead. For paths with a verified 1400-byte outer MTU, try `--mtu 1372 --window 16` on both hosts. This sets the initial congestion and receive windows for the peer route only. Omit the window option to keep kernel defaults. Optional `--bbr` requires kernel BBR support and changes only the route to the peer. Compare actual transfer rates under similar load before choosing it.
 
 ## Verify and maintain
 

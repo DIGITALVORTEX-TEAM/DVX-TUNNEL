@@ -38,6 +38,12 @@ class GreTlsTest(unittest.TestCase):
         self.assertIn("bind 127.0.0.1:443", cfg)
         self.assertNotIn("congctl", hook)
 
+    def test_window(self):
+        hook, _, _ = self.render(window=16, bbr=False)
+        self.assertIn('initcwnd 16 initrwnd 16', hook)
+        with self.assertRaises(ValueError):
+            self.render(window=33)
+
     def test_reject(self):
         for val in ["0", "-1", "1,1", "1,", "80;id", "65536"]:
             with self.assertRaises(ValueError):
