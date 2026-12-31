@@ -337,6 +337,24 @@ cmd_up() {
             ip link add name "${DEV}" type ipip local "${LOCAL_IP}" remote "${REMOTE_IP}" ttl 255 ${fou}
             tune_dev "${DEV}"; addr4 "${DEV}"
             ;;
+        gre-tls)
+            [[ "${GRE_KEY}" -gt 0 ]] || die "gre-tls requires a nonzero key"
+            ip tunnel add "${DEV}" mode gre local "${LOCAL_IP}" remote "${REMOTE_IP}" key "${GRE_KEY}" ttl 64
+            local tag
+            tag="$(fw_comment)"
+            iptables -I FORWARD -i "${DEV}" -m comment --comment "${tag}" -j DROP
+            iptables -I INPUT -i "${DEV}" -m comment --comment "${tag}" -j DROP
+            local rule=(-i "${DEV}" -s "${TUN_REMOTE4}/32" -d "${TUN_LOCAL4}/32" -m comment --comment "${tag}")
+            iptables -I INPUT "${rule[@]}" -p icmp -j ACCEPT
+            iptables -I INPUT "${rule[@]}" -p tcp -m conntrack --ctstate ESTABLISHED -j ACCEPT
+            iptables -I INPUT "${rule[@]}" -p tcp --dport 7719 -j ACCEPT
+            iptables -I INPUT "${rule[@]}" -p tcp --dport 35440:35441 -j ACCEPT
+            tune_dev "${DEV}"
+            addr4 "${DEV}"
+            ip route change "${TUN_REMOTE4}/32" dev "${DEV}" scope link src "${TUN_LOCAL4}" initcwnd 16 initrwnd 16
+            log "${NAME} keyed GRE up; TCP forwarding handled by the mTLS engine"
+            return 0
+            ;;
         gre|xgre|fou-gre|ecmp-lanes|xfrm-ipsec) gre_up gre ;;
         xgre-ip) xgre_ip_up ;;
         gretap) gre_up gretap ;;

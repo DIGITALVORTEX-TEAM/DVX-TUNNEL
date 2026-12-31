@@ -1714,7 +1714,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
           <label>Methods to test</label>
           <div class="scope-tabs">
             <button type="button" class="scope-btn" data-scope="all" aria-pressed="true"><b>1 · All methods</b><span>Every Direct, Reverse, Fast Direct L4 &amp; Turbo method (45 protocols)</span></button>
-            <button type="button" class="scope-btn" data-scope="v2" aria-pressed="false"><b>2 · New in 2.0</b><span>All v2.0+ additions: xGRE, xGRE-IP, Fast Direct L4, Turbo, Layer-4, Stealth &amp; UDP-Crypt</span></button>
+            <button type="button" class="scope-btn" data-scope="v2" aria-pressed="false"><b>2 · New in 2.0</b><span>All v2.0+ additions: GRE + mTLS, xGRE, xGRE-IP, Fast Direct L4, Turbo, Layer-4, Stealth &amp; UDP-Crypt</span></button>
             <button type="button" class="scope-btn" data-scope="custom" aria-pressed="false"><b>3 · Select methods</b><span>Pick specific families or individual protocols</span></button>
           </div>
           <div id="t-v2-box" class="v2-pills" hidden></div>
@@ -2121,7 +2121,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
         <select id="f-reverse" class="sr" aria-labelledby="f-reverse-l"><option value="1" selected>1 · REVERSE — kharej dials in</option><option value="0">2 · DIRECT — iran dials kharej</option></select>
         <div class="mode-switch" role="group" aria-labelledby="f-reverse-l">
           <button type="button" class="mode-card" data-tmode="1" aria-pressed="true"><b>1 · REVERSE <span class="proto-tag v2">Anti-DPI</span></b><span>Kharej dials into Iran (L4 / Gaming / Stealth / frp+)</span></button>
-          <button type="button" class="mode-card" data-tmode="0" aria-pressed="false"><b>2 · DIRECT <span class="proto-tag fast">Direct</span></b><span>Iran dials Kharej (Direct L4, xGRE, Stealth, Gaming, MikroTik)</span></button>
+          <button type="button" class="mode-card" data-tmode="0" aria-pressed="false"><b>2 · DIRECT <span class="proto-tag fast">Direct</span></b><span>Iran dials Kharej (GRE + mTLS, Direct L4, xGRE, Stealth, Gaming, MikroTik)</span></button>
         </div>
       </div>
     </div>
@@ -2133,7 +2133,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--scrim) 100%,transparent);-we
       </div>
       <div class="proto-top">
         <div id="proto-tabs" class="proto-tabs" role="group" aria-label="Protocol family filter"></div>
-        <input id="proto-search" class="proto-search" type="search" placeholder="Search protocol (xgre, stealth-ws, game…)" aria-label="Search protocol" autocomplete="off">
+        <input id="proto-search" class="proto-search" type="search" placeholder="Search protocol (gre-tls, xgre, game…)" aria-label="Search protocol" autocomplete="off">
       </div>
       <div id="proto-grid" class="proto-grid" role="listbox" aria-label="Protocols"></div>
       <select id="f-method" class="sr" aria-label="Method"></select>
@@ -4188,7 +4188,7 @@ function validateForm(form, errorID) {
 function num(id) { const v = $(id).value.trim(); return v === "" ? 0 : Number(v); }
 
 let protoFamFilter = "all", protoSearchQuery = "", tunnelProfile = "auto", editingLegacyMethod = "";
-const V2_METHOD_SET = new Set(["tcp", "tcpmux", "pck", "ws", "wsmux", "wss", "wssmux", "udp", "udpmux", "faketcp", "icmp", "stealth-tcp", "stealth-ws", "xgre", "xgre-ip", "game-udp", "game-fec", "game-dup", "game-kcp", "game-dtls"]);
+const V2_METHOD_SET = new Set(["tcp", "tcpmux", "pck", "ws", "wsmux", "wss", "wssmux", "udp", "udpmux", "faketcp", "icmp", "stealth-tcp", "stealth-ws", "xgre", "xgre-ip", "gre-tls", "game-udp", "game-fec", "game-dup", "game-kcp", "game-dtls"]);
 
 function testableMethods() { return methods.filter(m => !m.Legacy && !m.IPv6Underlay && m.Name !== "quic-datagram"); }
 function supportsFRP(m) {
@@ -4279,6 +4279,7 @@ function renderMethodPicker() {
       updatePickerCount();
     };
     const code = el("code", "", m.Name);
+    if (m.Name === "gre-tls") code.title = "Keyed GRE probe before setup. Paired tunnels use the encrypted benchmark.";
     const fam = el("small", "", (V2_METHOD_SET.has(m.Name) ? "v2 · " : "") + m.Family.replace("Reverse-", "").replace("-Direct", ""));
     lbl.append(cb, code, fam);
     lbl.title = m.Title;
@@ -4319,7 +4320,7 @@ const familyLabel = {
   "Gaming": "Gaming — game-udp, game-fec, game-dup, game-dtls (anti-DPI), game-kcp (no-TUN L4)",
   "Stealth": "Stealth — stealth-tcp (TLS-shaped TCP), stealth-ws (WebSocket), faketcp, icmp",
   "Reverse-L4": "Layer 4 — port forwarding (tcp, tcpmux, pck, ws, wsmux, wss, wssmux, udp, udpmux, quic-datagram)",
-  "L3-Direct": "L3 Kernel — xgre, xgre-ip, 6to4, ipip, gre, ip6gre",
+  "L3-Direct": "L3 Kernel — gre-tls, xgre, xgre-ip, 6to4, ipip, gre, ip6gre",
   "L2-Direct": "L2 Kernel (MikroTik) — eoip, vxlan",
   "UDP-Crypt": "UDP-Crypt — wg-stealth, rudp-fec",
 };
@@ -4344,6 +4345,7 @@ function setProfile(prof) {
 document.querySelectorAll("[data-prof]").forEach(b => { b.onclick = () => setProfile(b.dataset.prof); });
 
 function profileHintText(m, rev, l4, prof) {
+  if (m?.Name === "gre-tls") return "Independent TLS 1.3 streams · initial TCP window 16 · profile controls the GRE transmit queue.";
   if (prof === "auto") {
     if (!rev && m && supportsFRP(m)) return "Adaptive: raw kernel ECO when idle · scales txqueuelen live under load on both servers";
     return "Adaptive: ECO when idle (<5 Mbps) · auto-boosts to TURBO (≥15 Mbps) or HYPER (≥120 Mbps, 4+ CPU) on both servers";
@@ -4402,7 +4404,7 @@ function renderProtoPicker() {
         ["Reverse-L4", "Direct Layer 4"],
         ["Gaming", "🎮 Gaming"],
         ["Stealth", "Stealth (TCP / WS / Raw)"],
-        ["L3-Direct", "L3 Kernel (xGRE / GRE)"],
+        ["L3-Direct", "L3 Kernel (GRE / mTLS)"],
         ["L2-Direct", "L2 Kernel (MikroTik)"],
         ["UDP-Crypt", "UDP-Crypt"]
       ];
@@ -4434,11 +4436,12 @@ function renderProtoPicker() {
     const code = rev
       ? (mGame ? "rev+" + m.Name : (mL4 ? m.Name : (isCryptMethod(m) || m.Name === "wireguard" ? "rev+" + m.Name : "frp+" + m.Name)))
       : (mL4 ? "direct+" + m.Name : m.Name);
-    const badge = m.Legacy ? "LEGACY" : mGame ? gameBadge(m.Name) : isStreamStealth(m.Name) ? "STEALTH" : (m.Name === "xgre" || m.Name === "xgre-ip") ? "xGRE" : mL4 && !rev ? "DIRECT L4" : V2_METHOD_SET.has(m.Name) ? "MODERN" : m.MikroTik ? "MIKROTIK" : m.Family.replace("Reverse-", "").replace("-Direct", "");
-    const badgeCls = m.Legacy ? "legacy" : mGame ? "game" : (isStreamStealth(m.Name) || m.Name === "xgre" || m.Name === "xgre-ip" || (mL4 && !rev)) ? "fast" : V2_METHOD_SET.has(m.Name) ? "v2" : "";
+    const badge = m.Name === "gre-tls" ? "mTLS 1.3" : m.Legacy ? "LEGACY" : mGame ? gameBadge(m.Name) : isStreamStealth(m.Name) ? "STEALTH" : (m.Name === "xgre" || m.Name === "xgre-ip") ? "xGRE" : mL4 && !rev ? "DIRECT L4" : V2_METHOD_SET.has(m.Name) ? "MODERN" : m.MikroTik ? "MIKROTIK" : m.Family.replace("Reverse-", "").replace("-Direct", "");
+    const badgeCls = m.Name === "gre-tls" ? "fast" : m.Legacy ? "legacy" : mGame ? "game" : (isStreamStealth(m.Name) || m.Name === "xgre" || m.Name === "xgre-ip" || (mL4 && !rev)) ? "fast" : V2_METHOD_SET.has(m.Name) ? "v2" : "";
     entries.push({ m, code, badge, badgeCls, desc: m.Summary || m.Title });
   }
 
+  if (!rev) entries.sort((a,b) => Number(b.m.Name === "gre-tls") - Number(a.m.Name === "gre-tls"));
   const filtered = entries.filter(e => !q || [e.code, e.m.Name, e.m.Family, e.desc, e.badge].join(" ").toLowerCase().includes(q));
   grid.replaceChildren();
   for (const item of filtered) {
@@ -4506,7 +4509,7 @@ function syncForm() {
     const mm = methods.find(x => x.Name === o.value);
     const incompatibleTLS = (quic && !supportsStreamTLS(mm, rev, carrierOn)) ||
       (o.value === "quic-datagram" && ($("f-stream-tls").disabled || !$("f-stream-tls").checked));
-    o.hidden = o.disabled = !!o.value && (o.value === method || !!(mm && mm.Legacy) || incompatibleTLS ||
+    o.hidden = o.disabled = !!o.value && (o.value === method || method === "gre-tls" || o.value === "gre-tls" || !!(mm && mm.Legacy) || incompatibleTLS ||
       (rev && !!(mm && (mm.IPv6Underlay || (!isL4(mm.Name) && !isCryptMethod(mm) && !supportsFRP(mm))))) || isL4(o.value) !== l4);
   }
   if ($("f-backup").selectedOptions[0] && $("f-backup").selectedOptions[0].disabled) $("f-backup").value = "";
@@ -4524,7 +4527,7 @@ function syncForm() {
   $("sni-wrap").hidden = !showSNI;
   $("f-l4port").required = l4 && !iran;
   $("f-l4port").placeholder = iran ? "3080 + index" : "the Iran tunnel port";
-  $("port-wrap").hidden = l4 || method === "icmp";
+  $("port-wrap").hidden = l4 || method === "icmp" || method === "gre-tls";
   $("f-port-l").textContent = method === "faketcp" ? "Port (TCP look)" : isStreamStealth(method) ? "Stealth TCP/WS Port" : carrierOn ? "BBR Carrier TCP Port (" + tunnelProfile.toUpperCase() + ")" : "Port (UDP or Reverse TCP)";
   $("f-l4port-l").textContent = quic || method === "udp" || method === "udpmux" || method === "game-kcp" ? "Tunnel port (UDP)" : "Tunnel port (TCP)";
   $("tunip-wrap").hidden = noIface;
@@ -4534,8 +4537,8 @@ function syncForm() {
     const est = calcRecommendedMTU(m, 1500, num("f-port"), num("f-padding"), num("f-lanes") || 1, rev, carrierOn, fecMode);
     $("f-mtu").placeholder = est > 0 ? ("Auto (" + est + ")") : "Auto";
   }
-  $("fwd-hint").textContent = noIface ? "TCP and UDP. listen=target: users connect to the first port here and reach the second on the Kharej server's 127.0.0.1 (no TUN interface)." : "listen=target. Leave empty to forward nothing.";
-  $("fwd-wrap").hidden = !iran || ["sit", "ip6ip6"].includes(method);
+  $("fwd-hint").textContent = method === "gre-tls" ? "TCP only · listen=target on Kharej localhost. Import the setup link again after changing ports. Mutual TLS is always on." : noIface ? "TCP and UDP. listen=target: users connect to the first port here and reach the second on the Kharej server's 127.0.0.1 (no TUN interface)." : "listen=target. Leave empty to forward nothing.";
+  $("fwd-wrap").hidden = (!iran && method !== "gre-tls") || ["sit", "ip6ip6"].includes(method);
   $("pad-wrap").hidden = !(m && isCryptMethod(m) && !l4);
   $("lanes-wrap").hidden = !(m && m.SupportsLanes);
   $("tid-wrap").hidden = !(m && ["eoip", "l2tpv3"].includes(m.Name));
@@ -4548,6 +4551,7 @@ function supportsNoInterface(name) {
 }
 function calcRecommendedMTU(m, pathMTU, port, padding, lanes, rev, carrier, fecMode = "fixed") {
   if (!m || isL4(m.Name)) return 0;
+  if (m.Name === "gre-tls") return Math.max(576, Math.min(1400, pathMTU || 1500) - 28);
   const base = pathMTU > 0 ? pathMTU : 1500;
   const floor = (m.IPv6Underlay || m.Name.startsWith("6to4") || m.Name === "sit") ? 1280 : 576;
   const pad = padding > 0 ? padding : (isCryptMethod(m) ? 16 : 0);
@@ -4818,7 +4822,7 @@ $("create-form").addEventListener("submit", async e => {
     quota_gb: (limitMode === "quota" || limitMode === "both") ? (parseFloat($("f-quota").value) || 0) : 0,
     lanes: num("f-lanes"), tunnel_id: num("f-tid"), padding: num("f-padding"),
     sni: (l4 || method === "stealth-ws") ? $("f-sni").value.trim() : "",
-    ports: iran ? $("f-ports").value.split(/[\s,]+/).filter(Boolean) : [],
+    ports: (iran || method === "gre-tls") ? $("f-ports").value.split(/[\s,]+/).filter(Boolean) : [],
     local_alternates: $("f-local-alts").value.trim().split(/[\s,]+/).filter(Boolean),
     remote_alternates: $("f-remote-alts").value.trim().split(/[\s,]+/).filter(Boolean),
     backup_method: $("f-backup").value, backup_port: $("f-backup").value ? num("f-bport") : 0,

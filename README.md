@@ -21,7 +21,7 @@
 
 Forward ports from one Iran server to one or more Kharej servers. Each peer has its own tunnel, routes and service. Set up both ends from the terminal, then use the web panel to check connectivity and traffic.
 
-[GRE with mutual TLS](docs/gre-tls.md) is available from source through the dvx gre-tls CLI for TCP forwarding.
+For [GRE with mutual TLS](docs/gre-tls.md), update both peers and select **New tunnel → Direct → gre-tls**. Use the setup link to pair them.
 
 ## Quick install
 
@@ -33,7 +33,7 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/DIGITALVORTEX-TEAM/DVX-
   sudo dvx
 ```
 
-The installer selects the latest stable release and checks downloads against its SHA256SUMS. To select this release explicitly, run `sudo bash install.sh v2.5.0`.
+The installer selects the latest stable release and checks downloads against its SHA256SUMS. To select this release explicitly, run `sudo bash install.sh v2.7.0`.
 
 ## Connect the two servers
 

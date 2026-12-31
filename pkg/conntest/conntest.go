@@ -13,6 +13,7 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/subtle"
+	"crypto/tls"
 	"encoding/base64"
 	"encoding/binary"
 	"encoding/hex"
@@ -958,6 +959,8 @@ func probes() []probe {
 		switch m.Name {
 		case "gre", "ecmp-lanes":
 			p.proto, p.header = 47, func() []byte { return append(greHeader(0x0800), ipv4Inner(bodyLen)...) }
+		case catalog.MethodGRETLS:
+			p.proto, p.header = 47, func() []byte { return append(greKeyHeader(0x0800, 0x7702), ipv4Inner(bodyLen)...) }
 		case "xgre":
 			p.proto, p.header = 47, func() []byte { return append(greKeyHeader(0x0800, 0x7700), ipv4Inner(bodyLen)...) }
 		case "xgre-ip":
@@ -1117,7 +1120,7 @@ func Run(ctx context.Context, l Link, progress Progress) ([]Result, error) {
 var NewMethods = []string{
 	"tcp", "tcpmux", "pck", "ws", "wsmux", "wss", "wssmux", "udp", "udpmux",
 	"faketcp", "icmp", "stealth-tcp", "stealth-ws",
-	"xgre", "xgre-ip",
+	"xgre", "xgre-ip", catalog.MethodGRETLS,
 	"game-udp", "game-fec", "game-dup", "game-kcp", "game-dtls",
 }
 
@@ -1144,6 +1147,17 @@ func CheckOnly(only []string) error {
 		}
 	}
 	return nil
+}
+
+type pairedGREKey struct{}
+type pairedGRE struct {
+	addr string
+	cfg  *tls.Config
+}
+
+// WithPairedGRE selects the encrypted benchmark for an existing peer.
+func WithPairedGRE(ctx context.Context, addr string, cfg *tls.Config) context.Context {
+	return context.WithValue(ctx, pairedGREKey{}, pairedGRE{addr, cfg})
 }
 
 // RunOnly is Run limited to the methods in only, in every mode they have
@@ -1474,10 +1488,31 @@ func RunOnly(ctx context.Context, l Link, progress Progress, only []string) ([]R
 	}
 	notify()
 
+	paired, hasPair := ctx.Value(pairedGREKey{}).(pairedGRE)
+	if hasPair && wanted(catalog.MethodGRETLS) {
+		for ri := range rows {
+			if rows[ri].Method != catalog.MethodGRETLS {
+				continue
+			}
+			set(ri, func(r *Result) { r.Phase = "speed"; r.Skipped = ""; r.Error = "" })
+			emitLive(ri, "speed", 0, 0)
+			result := speedtest.RunTLS(ctx, paired.addr, Probes, paired.cfg)
+			set(ri, func(r *Result) {
+				r.Sent = Probes
+				r.Received = Probes - int(result.LossPct*Probes/100+0.5)
+				r.RTTms, r.JitterMs = result.AvgMs, result.JitterMs
+				r.setThroughput(result.DownloadMbps, result.UploadMbps)
+				r.UpPeakMbps, r.DownPeakMbps = result.UploadPeakMbps, result.DownloadPeakMbps
+				r.Phase = ""
+			})
+			push(ri)
+			notify()
+		}
+	}
 	// Phase 3: speed, measured separately for every passing DIRECT and REVERSE row
 	// (DIRECT uses the Iran-initiated ping port; REVERSE uses the Kharej-initiated UDP port).
 	for i := range s.ps {
-		if !udpOpen || !usable(i) {
+		if !udpOpen || !usable(i) || (hasPair && s.ps[i].method == catalog.MethodGRETLS) {
 			continue
 		}
 		type speedTarget struct {

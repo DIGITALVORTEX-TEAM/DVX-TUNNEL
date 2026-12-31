@@ -23,32 +23,33 @@ import (
 )
 
 type config struct {
-	kind, role, dev        string
-	name                   string
-	localIP, remoteIP      string
-	path                   hostip.Path
-	port                   int
-	secret                 string
-	tunnelID               uint16
-	padding                uint8
-	rateMbps               int
-	profile                string
-	reverse                bool
-	carrier                bool
-	noInterface            bool
-	forwards, sni          string // layer-4 transports, zero-interface mode, and stealth-ws
-	sendRealClientIP       bool
-	streamTLS              bool
-	streamPin              string
-	streamIdentityPath     string
-	streamPadding          int
-	streamJitter           time.Duration
-	streamEdge             string
-	quicObfuscate          bool
-	quicCongestion         string
-	fecMode                string
-	fakeTCPHandshake       bool
-	fakeTCPDisableRSTGuard bool
+	kind, role, dev         string
+	name                    string
+	localIP, remoteIP       string
+	innerLocal, innerRemote string
+	path                    hostip.Path
+	port                    int
+	secret                  string
+	tunnelID                uint16
+	padding                 uint8
+	rateMbps                int
+	profile                 string
+	reverse                 bool
+	carrier                 bool
+	noInterface             bool
+	forwards, sni           string // layer-4 transports, zero-interface mode, and stealth-ws
+	sendRealClientIP        bool
+	streamTLS               bool
+	streamPin               string
+	streamIdentityPath      string
+	streamPadding           int
+	streamJitter            time.Duration
+	streamEdge              string
+	quicObfuscate           bool
+	quicCongestion          string
+	fecMode                 string
+	fakeTCPHandshake        bool
+	fakeTCPDisableRSTGuard  bool
 }
 
 func isStreamStealth(kind string) bool {
@@ -115,6 +116,8 @@ func main() {
 	log.Printf("dvx-engine %s: %s [%s] tunnel %s, role %s, peer %s", version.Version, cfg.kind, catalog.ProfileLabel(cfg.profile), cfg.dev, cfg.role, cfg.remoteIP)
 
 	switch {
+	case cfg.kind == catalog.MethodGRETLS:
+		err = runGRETLS(cfg)
 	case catalog.IsL4(cfg.kind) || cfg.noInterface:
 		err = runL4(cfg)
 	case isStreamStealth(cfg.kind) || ((cfg.reverse || cfg.carrier) && !isUDPCrypt(cfg.kind) && cfg.kind != "wireguard"):
@@ -175,6 +178,8 @@ func loadConfigWithOverrides(path string, overrides map[string]string) (config, 
 		name:        env["NAME"],
 		role:        env["ROLE"],
 		dev:         env["DEV"],
+		innerLocal:  env["TUN_LOCAL4"],
+		innerRemote: env["TUN_REMOTE4"],
 		localIP:     env["LOCAL_IP"],
 		remoteIP:    env["REMOTE_IP"],
 		port:        port,

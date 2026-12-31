@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.7.0]
+
+### GRE + mutual TLS
+
+- Choose Direct → gre-tls in New tunnel. Each forwarded TCP connection uses an independent TLS 1.3 session over keyed IPv4 GRE. Upgrade both servers, allow IP protocol 47 between them and import the setup link on the peer. Port changes require reimporting the link.
+- Connection Test includes gre-tls in All, New and Custom. Before pairing the test probes the GRE path. For an active pair, the web panel measures the authenticated TLS path. Tunnel Benchmark also measures through mutual TLS.
+- Includes traffic counters, systemd lifecycle, MTU and queue settings. The native engine does not require HAProxy. Existing standalone GRE services remain separate and are not migrated automatically. Avoid reusing their listening ports.
+- The optional standalone CLI remains available as dvx gre-tls.
+
 ## [2.6.1]
 
 ### Fixed
