@@ -51,6 +51,9 @@ func echoRTTs(ctx context.Context, addr string, n int) ([]float64, error) {
 	}()
 	var msg, reply [32]byte
 	for i := 0; i < n && ctx.Err() == nil; i++ {
+		if i >= 3 && len(out) == 0 {
+			break
+		}
 		if c == nil {
 			d := net.Dialer{Timeout: 3 * time.Second}
 			conn, err := d.DialContext(ctx, "tcp", addr)
@@ -161,7 +164,7 @@ func benchPreflight(ctx context.Context, l *benchLink) error {
 
 // allFailedNote adds the Iran core's log when no candidate passed.
 func allFailedNote(ctx context.Context) string {
-	note := "every mode failed after the connection check passed, so the problem is in this server's WaterWall core"
+	note := "No mode completed both directions. Check the per-mode results, network path and both WaterWall logs"
 	if logs := benchJournal(ctx); logs != "" {
 		note += ". Core log:\n" + logs
 	}
@@ -235,7 +238,7 @@ func pickBenchPorts(host, iranIP string, base int, sec Secrets, dir string, spee
 		if lo, hi := benchSpan(b, len(cands)); lo < 1024 || hi > 65535 {
 			return nil, nil, NodeFile{}, nil, fmt.Errorf("first test port %d must leave room for %d ports below 65535", b, hi-lo+1)
 		}
-		l := &benchLink{V: 1, Host: host, IranIP: iranIP, Base: b, Secrets: sec, Candidates: cands, Expires: time.Now().Add(benchTTL).Unix()}
+		l := &benchLink{Compact: true, V: 1, Host: host, IranIP: iranIP, Base: b, Secrets: sec, Candidates: cands, Expires: time.Now().Add(benchTTL).Unix()}
 		userPorts := make([]int, len(cands))
 		for i := range userPorts {
 			userPorts[i] = 10000 + i // only names Kharej nodes; nothing listens here

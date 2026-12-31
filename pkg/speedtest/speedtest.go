@@ -27,6 +27,7 @@ const EchoMagic = ctEchoMagic
 
 const (
 	DefaultSpeedPort = 7711
+	ctCompactMagic   = "CT-SPEED/2\n"
 	ctSpeedMagic     = "CT-SPEED/1\n"
 	ctSpeedAck       = "CT-SPEED/1 OK\n"
 	ctSpeedAckWindow = "CT-SPEED/1 FC\n"
@@ -128,7 +129,8 @@ func serveSpeedOrEcho(c net.Conn) {
 			}
 		}
 	}
-	if string(head) != ctSpeedMagic {
+	compact := string(head) == ctCompactMagic
+	if !compact && string(head) != ctSpeedMagic {
 		return
 	}
 	var direction [1]byte
@@ -136,7 +138,14 @@ func serveSpeedOrEcho(c net.Conn) {
 		return
 	}
 	payload := make([]byte, ctSpeedBlock)
-	if _, err := io.ReadFull(c, payload); err != nil {
+	if compact {
+		if direction[0] == 'D' {
+			_, _ = rand.Read(payload)
+			copy(payload, ctSpeedWindowTag)
+		} else if direction[0] != 'U' {
+			return
+		}
+	} else if _, err := io.ReadFull(c, payload); err != nil {
 		return
 	}
 	// Older clients send a random block and expect the original ACK. Older
@@ -310,6 +319,17 @@ func isLoopbackTarget(addr string) bool {
 }
 
 func runDirectionN(parent context.Context, targetAddr string, dir byte, numStreams int, warmup, duration time.Duration, onSample func(dir byte, mbps float64)) (avgMbps, peakMbps float64, err error) {
+	return runSpeedStreams(parent, targetAddr, dir, numStreams, warmup, duration, onSample, false)
+}
+
+// MeasureCompactDirection uses a header-only handshake with a v2 responder.
+// The download responder generates its own data instead of waiting for an upload.
+func MeasureCompactDirection(ctx context.Context, addr string, dir byte, n int, warmup, duration time.Duration) (float64, error) {
+	avg, _, err := runSpeedStreams(ctx, addr, dir, n, warmup, duration, nil, true)
+	return avg, err
+}
+
+func runSpeedStreams(parent context.Context, targetAddr string, dir byte, numStreams int, warmup, duration time.Duration, onSample func(dir byte, mbps float64), compact bool) (avgMbps, peakMbps float64, err error) {
 	if numStreams <= 0 {
 		numStreams = ctSpeedStreams
 	}
@@ -356,7 +376,11 @@ func runDirectionN(parent context.Context, targetAddr string, dir byte, numStrea
 				copy(payload, ctSpeedWindowTag)
 			}
 			_ = c.SetDeadline(time.Now().Add(8 * time.Second))
-			_, err = c.Write(append([]byte(ctSpeedMagic+string(dir)), payload...))
+			if compact {
+				_, err = io.WriteString(c, ctCompactMagic+string(dir))
+			} else {
+				_, err = c.Write(append([]byte(ctSpeedMagic+string(dir)), payload...))
+			}
 			ack := make([]byte, len(ctSpeedAck))
 			if err == nil {
 				_, err = io.ReadFull(c, ack)

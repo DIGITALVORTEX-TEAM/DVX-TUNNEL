@@ -225,3 +225,28 @@ func TestPickBenchPortsRejectsRangePast65535(t *testing.T) {
 		t.Fatalf("err = %v", err)
 	}
 }
+
+func TestPartialBench(t *testing.T) {
+	r, err := measureBoth(context.Background(), BenchRow{RTTMs: 8}, func(dir byte) (float64, error) {
+		if dir == 'U' {
+			return 0, io.EOF
+		}
+		return 17, nil
+	})
+	if err == nil || !strings.Contains(err.Error(), "upload") || r.DownMbps != 17 || r.RTTMs != 8 {
+		t.Fatal(r, err)
+	}
+}
+func TestCompactBenchDirections(t *testing.T) {
+	addr, stop, err := speedtest.StartServer("127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stop()
+	for _, dir := range []byte{'U', 'D'} {
+		v, err := speedtest.MeasureCompactDirection(context.Background(), addr, dir, 1, time.Millisecond*50, time.Millisecond*250)
+		if err != nil || v <= 0 {
+			t.Fatalf("%c %v %v", dir, v, err)
+		}
+	}
+}

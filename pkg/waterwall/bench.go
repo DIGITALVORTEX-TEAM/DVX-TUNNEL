@@ -79,6 +79,7 @@ func BenchCandidates(base int) []Candidate {
 func benchSpan(base int, n int) (lo, hi int) { return base, base + n*benchStride + innerOffset + 1 }
 
 type benchLink struct {
+	Compact    bool        `json:"compact,omitempty"`
 	V          int         `json:"v"`
 	Host       string      `json:"host"`    // Kharej public IP
 	IranIP     string      `json:"iran_ip"` // Iran public IP (whitelisted on Kharej)
@@ -365,7 +366,7 @@ func (j *BenchJob) snapshot() BenchView {
 }
 
 // measure is the per-candidate measurement; a variable so tests can stub it.
-var measure = func(ctx context.Context, addr string) (BenchRow, error) {
+var measure = func(ctx context.Context, addr string, compact bool) (BenchRow, error) {
 	var r BenchRow
 	rtts, err := echoRTTs(ctx, addr, benchEchoes+benchEchoWarmup)
 	if err != nil {
@@ -380,13 +381,28 @@ var measure = func(ctx context.Context, addr string) (BenchRow, error) {
 	}
 	r.LossPct = math.Max(0, float64(benchEchoes+benchEchoWarmup-len(rtts))/float64(benchEchoes+benchEchoWarmup)*100)
 	r.RTTMs, r.MinMs, r.JitterMs = rttStats(samples)
-	if r.UpMbps, err = speedtest.MeasureDirectionNLive(ctx, addr, 'U', benchStreams, benchWarmup, benchDuration, nil); err != nil {
-		return r, fmt.Errorf("upload: %w", err)
+	return measureBoth(ctx, r, func(dir byte) (float64, error) {
+		if compact {
+			return speedtest.MeasureCompactDirection(ctx, addr, dir, benchStreams, benchWarmup, benchDuration)
+		}
+		return speedtest.MeasureDirectionNLive(ctx, addr, dir, benchStreams, benchWarmup, benchDuration, nil)
+	})
+}
+
+func measureBoth(ctx context.Context, r BenchRow, run func(byte) (float64, error)) (BenchRow, error) {
+	var up, down error
+	r.UpMbps, up = run('U')
+	if up != nil {
+		up = fmt.Errorf("upload: %w", up)
 	}
-	if r.DownMbps, err = speedtest.MeasureDirectionNLive(ctx, addr, 'D', benchStreams, benchWarmup, benchDuration, nil); err != nil {
-		return r, fmt.Errorf("download: %w", err)
+	if ctx.Err() != nil {
+		return r, ctx.Err()
 	}
-	return r, nil
+	r.DownMbps, down = run('D')
+	if down != nil {
+		down = fmt.Errorf("download: %w", down)
+	}
+	return r, errors.Join(up, down)
 }
 
 func rttStats(s []float64) (avg, minV, jitter float64) {
@@ -527,7 +543,7 @@ func runBench(ctx context.Context, job *BenchJob, l *benchLink, cands []Candidat
 		job.Current = i
 		job.Rows[i].State = "running"
 		job.mu.Unlock()
-		r, err := measure(ctx, fmt.Sprintf("127.0.0.1:%d", ports[i]))
+		r, err := measure(ctx, fmt.Sprintf("127.0.0.1:%d", ports[i]), l.Compact)
 		job.mu.Lock()
 		row := &job.Rows[i]
 		row.RTTMs, row.MinMs, row.JitterMs, row.LossPct = r.RTTMs, r.MinMs, r.JitterMs, r.LossPct

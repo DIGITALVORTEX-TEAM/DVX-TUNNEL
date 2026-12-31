@@ -7006,8 +7006,13 @@ function wwRenderBench(job) {
   for (const r of rows) {
     const tr = el("tr", r.key === job.best ? "win" : "");
     tr.appendChild(el("td", "name", r.name));
-    if (r.state === "done") {
-      for (const [v, d] of [[r.rtt_ms, 1], [r.jitter_ms, 1], [r.loss_pct, 0], [r.down_mbps, 0], [r.up_mbps, 0]]) tr.appendChild(el("td", "", wwFmt(v, d)));
+    if (r.state === "done" || (r.state === "failed" && r.rtt_ms > 0)) {
+      for (const [v, d] of [[r.rtt_ms, 1], [r.jitter_ms, 1], [r.loss_pct, 0], [r.down_mbps || null, 2], [r.up_mbps || null, 2]]) tr.appendChild(el("td", "", wwFmt(v, d)));
+      if (r.state === "failed") {
+        tr.appendChild(el("td", "bad", r.error || "failed"));
+        t.appendChild(tr);
+        continue;
+      }
       const td = el("td"), b = el("button", "btn sm", "Use"); b.type = "button"; b.onclick = () => wwUseKey(r.key); td.appendChild(b); tr.appendChild(td);
     } else {
       const td = el("td", r.state === "failed" ? "bad" : r.state === "running" ? "run" : "dim", r.state === "failed" ? (r.error || "failed") : r.state === "running" ? "measuring…" : "waiting");
