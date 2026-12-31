@@ -162,6 +162,9 @@ func main() {
 	case "spoof":
 		spoofCommand(args)
 
+	case "gre-tls":
+		greTLSCommand(args)
+
 	case "waterwall", "ww":
 		waterwallCommand(args)
 
@@ -190,6 +193,7 @@ func main() {
   optimize                     apply BBR and buffer tuning
   catalog                      list tunnel methods
   spoof <sub>                  spoof engine: install, reachability, find, up/down (see: dvx spoof)
+  gre-tls <action>             GRE with mutual TLS for TCP ports (dvx gre-tls --help)
   waterwall <sub>              WaterWall tunnels: install, list, up/down, bundle, import (see: dvx waterwall)
   version
 `)
