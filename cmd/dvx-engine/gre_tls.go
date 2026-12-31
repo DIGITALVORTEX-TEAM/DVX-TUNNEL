@@ -95,8 +95,14 @@ func runGRETLS(c config) error {
 func greConnect(c config, cfg *tls.Config, raw net.Conn, target uint16, allowed map[uint16]bool) (net.Conn, net.Conn, error) {
 	var hdr [2]byte
 	if c.role == "iran" {
-		d := net.Dialer{Timeout: 8 * time.Second, LocalAddr: &net.TCPAddr{IP: net.ParseIP(c.innerLocal)}}
+		d := net.Dialer{Timeout: 3 * time.Second, LocalAddr: &net.TCPAddr{IP: net.ParseIP(c.innerLocal)}}
 		wire, err := tls.DialWithDialer(&d, "tcp4", net.JoinHostPort(c.innerRemote, gretls.DataPort), cfg)
+		// Retry a timed-out handshake only before any client data is read.
+		// Certificate and protocol failures must fail immediately.
+		if ne, ok := err.(net.Error); ok && ne.Timeout() {
+			d.Timeout = 5 * time.Second
+			wire, err = tls.DialWithDialer(&d, "tcp4", net.JoinHostPort(c.innerRemote, gretls.DataPort), cfg)
+		}
 		if err != nil {
 			return nil, nil, err
 		}

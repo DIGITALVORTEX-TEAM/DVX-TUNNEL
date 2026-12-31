@@ -4513,6 +4513,7 @@ function syncForm() {
       (rev && !!(mm && (mm.IPv6Underlay || (!isL4(mm.Name) && !isCryptMethod(mm) && !supportsFRP(mm))))) || isL4(o.value) !== l4);
   }
   if ($("f-backup").selectedOptions[0] && $("f-backup").selectedOptions[0].disabled) $("f-backup").value = "";
+  $("backup-wrap").hidden = method === "gre-tls";
   $("bport-wrap").hidden = !$("f-backup").value;
   const iran = $("f-role").value === "iran", revIran = rev && iran;
   const passiveKharej = !rev && !iran && (noIface || carrierOn || isStreamStealth(method));
