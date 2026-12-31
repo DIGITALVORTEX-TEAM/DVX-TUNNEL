@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.7.1]
+
+- WaterWall speed tests negotiate a compact handshake when both panels are updated. Generate a fresh test link to use it. Older links still work.
+- Measure download even when upload fails. Keep latency and confirmed results visible on partial failures and exclude those modes from recommendations. Stop retrying after three unanswered initial probes.
+
 ## [2.7.0]
 
 ### GRE + mutual TLS
